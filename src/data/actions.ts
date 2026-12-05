@@ -6,7 +6,7 @@ export const ACTIONS: ActionDef[] = [
     id: 'study_focus',
     name: '单科精研',
     category: 'study',
-    energyCost: 24,
+    energyCost: 26,
     needsSubject: true,
     desc: '点选一门当前学科深入钻研，切换不同学科可触发「举一反三」效率加成。',
     effectHint: '目标科提升 · 偶发随堂提问'
@@ -15,9 +15,9 @@ export const ACTIONS: ActionDef[] = [
     id: 'study_balanced',
     name: '均衡复习',
     category: 'study',
-    energyCost: 26,
+    energyCost: 28,
     desc: '稳住最薄弱的 3 门学科，防止偏科与遗忘。',
-    effectHint: '最低 3 科 +4~6 · 防偏科'
+    effectHint: '最低 3 科 +1~1.8 · 防偏科'
   },
   {
     id: 'elem_drill',
@@ -27,7 +27,7 @@ export const ACTIONS: ActionDef[] = [
     maxStage: 'elementary',
     energyCost: 20,
     desc: '默写字词、重算易错应用题，把小学底子打牢。',
-    effectHint: '弱科 +4.5 · 自律 +2 · 智力 +1'
+    effectHint: '弱科 +2.4 · 自律 +2 · 智力 +1'
   },
   {
     id: 'squeeze_water',
@@ -36,7 +36,7 @@ export const ACTIONS: ActionDef[] = [
     minStage: 'middle',
     energyCost: 22,
     desc: '合上搜题工具自己重推，清理虚假掌握度并巩固最弱科。',
-    effectHint: '清虚高水分 · 弱科 +3 · 自律 +2'
+    effectHint: '清虚高水分 · 弱科 +1.8 · 自律 +2'
   },
   {
     id: 'ai_debug',
@@ -65,7 +65,7 @@ export const ACTIONS: ActionDef[] = [
     maxStage: 'middle',
     energyCost: 24,
     desc: '长跑、实心球与跳绳达标特训，备战体育中考并大幅提升体魄与体力上限。',
-    effectHint: '体育 +11 · 体魄 +7 · 体力上限↑'
+    effectHint: '体育 +5.5 · 体魄 +5 · 体力上限↑'
   },
 
   // 放松与成长
@@ -73,7 +73,7 @@ export const ACTIONS: ActionDef[] = [
     id: 'read_book',
     name: '阅读书本',
     category: 'relax',
-    energyCost: 18,
+    energyCost: 20,
     desc: '读完 1 节书架藏书，稳步涨智力、情商、体魄与学科领悟。',
     effectHint: '涨三维属性与对应学科 · 攒珍视物'
   },
@@ -83,7 +83,7 @@ export const ACTIONS: ActionDef[] = [
     category: 'relax',
     energyCost: 18,
     desc: '去球场或跑道出出汗，增强体魄并提升体力上限与回体速度。',
-    effectHint: '体魄 +6（加体力上限）· 压力 -16'
+    effectHint: '体魄 +4（加体力上限）· 压力 -14'
   },
   {
     id: 'sleep_recover',
@@ -91,7 +91,7 @@ export const ACTIONS: ActionDef[] = [
     category: 'relax',
     energyCost: 0,
     desc: '每回合限 1 次深睡回血，回复体力、减压并滋养体魄。',
-    effectHint: '体力 +34 · 体魄 +3 · 压力 -10'
+    effectHint: '体力 +26 · 体魄 +2 · 压力 -10'
   },
   {
     id: 'citywalk_anime',
@@ -148,6 +148,16 @@ export const ACTIONS: ActionDef[] = [
     effectHint: '好感 +11 · 心情 +13 · 压力 -11'
   },
   {
+    id: 'date_partner',
+    name: '约会',
+    category: 'social',
+    minStage: 'high',
+    energyCost: 20,
+    moneyCost: 25,
+    desc: '和心动同行的 TA 单独待一会儿（每回合限 1 次，确认关系后解锁）。',
+    effectHint: '亲密度 +7 · 心情 +12 · 压力 -9'
+  },
+  {
     id: 'exchange_notes',
     name: '互讲错题',
     category: 'social',
@@ -155,7 +165,7 @@ export const ACTIONS: ActionDef[] = [
     energyCost: 20,
     needsClassmate: true,
     desc: '用费曼法互讲错题并对照笔记，清理薄弱盲区。',
-    effectHint: '弱科 +6 · 清水分 · 好感↑'
+    effectHint: '弱科 +3 · 清水分 · 好感↑'
   }
 ]
 

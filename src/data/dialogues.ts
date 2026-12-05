@@ -99,6 +99,11 @@ export function getActionSpokenBubble(
       : `和${m}捧着热奶茶聊了好多悄悄话，心情瞬间变好了~`
   }
 
+  if (actionId === 'date_partner') {
+    const m = mateName || 'TA'
+    return `和${m}并肩走了一段路，什么都没说，却什么都懂了。`
+  }
+
   if (actionId === 'exchange_notes') {
     const m = mateName || '朋友'
     return `借了${m}的笔记顺便给对方讲了一道卡壳题，自己反而更透彻了！`

@@ -5,6 +5,7 @@ import { BOOKS, BOOK_MAP } from '../data/booksAndKeepsakes'
 import { CLASSMATES } from '../data/characters'
 import { EXAM_QUIZ_BANK } from '../data/minigameBank'
 import { SUBJECT_META, TOTAL_TURNS, getStageOrder } from '../data/phases'
+import { getRomancePartnerId } from '../data/romance'
 import { getMasteryTier } from '../engine/academicEngine'
 import { useGameStore } from '../store/useGameStore'
 import type { ActionCategory, ActionDef } from '../types/game'
@@ -26,6 +27,7 @@ const filteredActions = computed(() => {
     if (a.category !== activeTab.value) return false
     if (a.minStage && stageOrder < getStageOrder(a.minStage)) return false
     if (a.maxStage && stageOrder > getStageOrder(a.maxStage)) return false
+    if (a.id === 'date_partner' && !getRomancePartnerId(store.state)) return false
     return true
   })
 })
@@ -40,6 +42,9 @@ function getDisabledReason(action: ActionDef): string | null {
   }
   if (action.id === 'talk_parents' && store.state.parentTalkedThisTurn) {
     return '本回合已交流'
+  }
+  if (action.id === 'date_partner' && store.state.dateThisTurn) {
+    return '本回合已约会'
   }
   const cost = store.actionEnergyCost(action.id)
   if (cost > 0 && store.state.vitals.energy < cost) {
@@ -138,7 +143,7 @@ function getActionIcon(act: ActionDef): string {
             store.selectedSubject === sid ? 'selected' : '',
             (store.state.turnHotSubjects ?? []).includes(sid) ? 'hot-sub' : ''
           ]"
-          :title="`${SUBJECT_META[sid].name}（Lv.${getMasteryTier(store.state.subjects[sid].mastery).level} ${getMasteryTier(store.state.subjects[sid].mastery).label}）：真实 ${store.state.subjects[sid].mastery.toFixed(0)}%${(store.state.turnHotSubjects ?? []).includes(sid) ? ' · 今日灵感 +25%' : ''}${store.currentStage !== 'elementary' && store.state.subjects[sid].inflated >= 1 ? ` · AI水分 ${store.state.subjects[sid].inflated.toFixed(0)}` : ''}`"
+          :title="`${SUBJECT_META[sid].name}（Lv.${getMasteryTier(store.state.subjects[sid].mastery).level} ${getMasteryTier(store.state.subjects[sid].mastery).label}）：真实 ${store.state.subjects[sid].mastery.toFixed(0)}%${(store.state.turnHotSubjects ?? []).includes(sid) ? ' · 今日灵感 +15%' : ''}${store.currentStage !== 'elementary' && store.state.subjects[sid].inflated >= 1 ? ` · AI水分 ${store.state.subjects[sid].inflated.toFixed(0)}` : ''}`"
           @click="store.selectedSubject = sid"
         >
           <div class="sub-top">

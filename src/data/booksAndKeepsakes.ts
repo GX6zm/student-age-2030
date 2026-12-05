@@ -10,12 +10,12 @@ export const BOOKS: BookDef[] = [
     price: 32,
     totalChapters: 2,
     desc: '从小天为什么蓝到蚂蚁怎么认路，激发最早的好奇心。',
-    perReadHint: '每节：智力 +2，科学综合 +2.5，压力 -2',
+    perReadHint: '每节：智力 +2，科学综合 +1.4，压力 -2',
     finishHint: '读完：智力 +3，抗压 +2，心情 +5',
     perReadEffects: {
       logic: 2,
       stress: -2,
-      subject: { id: 'general', amount: 2.5 }
+      subject: { id: 'general', amount: 1.4 }
     },
     finishEffects: {
       logic: 3,
@@ -31,16 +31,16 @@ export const BOOKS: BookDef[] = [
     price: 28,
     totalChapters: 2,
     desc: '睡前读半章故事，文字想象力和共情力悄悄发芽。',
-    perReadHint: '每节：情商 +2，语文 +2.5，心情 +4',
-    finishHint: '读完：情商 +3，语文 +3',
+    perReadHint: '每节：情商 +2，语文 +1.4，心情 +4',
+    finishHint: '读完：情商 +3，语文 +2',
     perReadEffects: {
       eq: 2,
       mood: 4,
-      subject: { id: 'chinese', amount: 2.5 }
+      subject: { id: 'chinese', amount: 1.4 }
     },
     finishEffects: {
       eq: 3,
-      subject: { id: 'chinese', amount: 3 }
+      subject: { id: 'chinese', amount: 2 }
     }
   },
   {
@@ -51,11 +51,11 @@ export const BOOKS: BookDef[] = [
     price: 36,
     totalChapters: 2,
     desc: '用切蛋糕与棋盘游戏讲透盈亏、鸡兔同笼与推理入门。',
-    perReadHint: '每节：智力 +2，数学 +2.5',
+    perReadHint: '每节：智力 +2，数学 +1.4',
     finishHint: '读完：智力 +4，自律 +2',
     perReadEffects: {
       logic: 2,
-      subject: { id: 'math', amount: 2.5 }
+      subject: { id: 'math', amount: 1.4 }
     },
     finishEffects: {
       logic: 4,
@@ -72,17 +72,17 @@ export const BOOKS: BookDef[] = [
     price: 68,
     totalChapters: 3,
     desc: '从红岸基地到黑暗森林，无数中国理科生青春里的星辰震撼。',
-    perReadHint: '每节：智力 +2，抗压 +2，物理 +2，心情 +3',
-    finishHint: '读完：智力 +4，物理 +4，解锁珍视物「水滴金属书签」',
+    perReadHint: '每节：智力 +2，抗压 +2，物理 +1.4，心情 +3',
+    finishHint: '读完：智力 +4，物理 +2.4，解锁珍视物「水滴金属书签」',
     perReadEffects: {
       logic: 2,
       grit: 2,
       mood: 3,
-      subject: { id: 'physics', amount: 2 }
+      subject: { id: 'physics', amount: 1.4 }
     },
     finishEffects: {
       logic: 4,
-      subject: { id: 'physics', amount: 4 },
+      subject: { id: 'physics', amount: 2.4 },
       grantKeepsake: 'ks_threebody_mark'
     }
   },
@@ -94,17 +94,17 @@ export const BOOKS: BookDef[] = [
     price: 52,
     totalChapters: 3,
     desc: '站在宏观视角回望农业革命、货币、文字与科技演变。',
-    perReadHint: '每节：智力 +2，情商 +1，历史 +2.5',
-    finishHint: '读完：情商 +3，历史 +4，信息素养 +2',
+    perReadHint: '每节：智力 +2，情商 +1，历史 +1.5',
+    finishHint: '读完：情商 +3，历史 +2.5，信息素养 +2',
     perReadEffects: {
       logic: 2,
       eq: 1,
-      subject: { id: 'history', amount: 2.5 }
+      subject: { id: 'history', amount: 1.5 }
     },
     finishEffects: {
       eq: 3,
       tech: 2,
-      subject: { id: 'history', amount: 4 }
+      subject: { id: 'history', amount: 2.5 }
     }
   },
   {
@@ -115,12 +115,12 @@ export const BOOKS: BookDef[] = [
     price: 46,
     totalChapters: 2,
     desc: '看物理学顽童怎么把学习拆成好玩的“费曼讲解法”。',
-    perReadHint: '每节：智力 +3，压力 -3，物理 +2.5',
+    perReadHint: '每节：智力 +3，压力 -3，物理 +1.5',
     finishHint: '读完：智力 +4，心情 +6',
     perReadEffects: {
       logic: 3,
       stress: -3,
-      subject: { id: 'physics', amount: 2.5 }
+      subject: { id: 'physics', amount: 1.5 }
     },
     finishEffects: {
       logic: 4,
@@ -135,13 +135,13 @@ export const BOOKS: BookDef[] = [
     price: 44,
     totalChapters: 2,
     desc: '长跑和考试其实一样：与其跟别人较劲，不如稳住自己的配速。',
-    perReadHint: '每节：体魄 +3，抗压 +2，体育 +3，压力 -4',
+    perReadHint: '每节：体魄 +3，抗压 +2，体育 +1.8，压力 -4',
     finishHint: '读完：体魄 +5，自律 +4，抗压 +3',
     perReadEffects: {
       health: 3,
       grit: 2,
       stress: -4,
-      subject: { id: 'pe', amount: 3 }
+      subject: { id: 'pe', amount: 1.8 }
     },
     finishEffects: {
       health: 5,
@@ -159,17 +159,17 @@ export const BOOKS: BookDef[] = [
     price: 64,
     totalChapters: 3,
     desc: '拆解直觉陷阱（系统1）与审慎推理（系统2），考场防粗心神书。',
-    perReadHint: '每节：智力 +3，自律 +2，数学 +2',
-    finishHint: '读完：智力 +5，数学 +4，抗压 +3',
+    perReadHint: '每节：智力 +3，自律 +2，数学 +1.4',
+    finishHint: '读完：智力 +5，数学 +2.5，抗压 +3',
     perReadEffects: {
       logic: 3,
       discipline: 2,
-      subject: { id: 'math', amount: 2 }
+      subject: { id: 'math', amount: 1.4 }
     },
     finishEffects: {
       logic: 5,
       grit: 3,
-      subject: { id: 'math', amount: 4 }
+      subject: { id: 'math', amount: 2.5 }
     }
   },
   {
@@ -180,17 +180,17 @@ export const BOOKS: BookDef[] = [
     price: 58,
     totalChapters: 2,
     desc: '写给第一批与生成式大模型共同长大的 2030 届高中生。',
-    perReadHint: '每节：信息素养 +4，智力 +2，英语 +2',
-    finishHint: '读完：信息素养 +6，智力 +3，政治 +3',
+    perReadHint: '每节：信息素养 +4，智力 +2，英语 +1.4',
+    finishHint: '读完：信息素养 +6，智力 +3，政治 +2.2',
     perReadEffects: {
       tech: 4,
       logic: 2,
-      subject: { id: 'english', amount: 2 }
+      subject: { id: 'english', amount: 1.4 }
     },
     finishEffects: {
       tech: 6,
       logic: 3,
-      subject: { id: 'politics', amount: 3 }
+      subject: { id: 'politics', amount: 2.2 }
     }
   },
   {
@@ -201,18 +201,18 @@ export const BOOKS: BookDef[] = [
     price: 62,
     totalChapters: 3,
     desc: '越是在高三喘不过气的黄昏，越能从中读出咬牙走下去的力量。',
-    perReadHint: '每节：情商 +3，抗压 +3，语文 +2.5，压力 -3',
-    finishHint: '读完：情商 +4，抗压 +5，语文 +4',
+    perReadHint: '每节：情商 +3，抗压 +3，语文 +1.5，压力 -3',
+    finishHint: '读完：情商 +4，抗压 +5，语文 +2.4',
     perReadEffects: {
       eq: 3,
       grit: 3,
       stress: -3,
-      subject: { id: 'chinese', amount: 2.5 }
+      subject: { id: 'chinese', amount: 1.5 }
     },
     finishEffects: {
       eq: 4,
       grit: 5,
-      subject: { id: 'chinese', amount: 4 }
+      subject: { id: 'chinese', amount: 2.4 }
     }
   }
 ]

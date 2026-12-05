@@ -20,7 +20,7 @@ export const SHOP_ITEMS: ShopItem[] = [
     minStage: 'middle',
     once: true,
     desc: '厚实得能当哑铃，但每道母题都标得明明白白。',
-    effectHint: '永久生效：全科学习真实收益 +8%，自律 +3'
+    effectHint: '永久生效：全科学习真实收益 +6%，自律 +3'
   },
   {
     id: 'gear_tablet_pen',

@@ -26,10 +26,10 @@ export function createInitialState(config: NewGameConfig): GameState {
   for (const sid of ALL_SUBJECT_IDS) {
     const base =
       sid === 'chinese' || sid === 'math' || sid === 'english' || sid === 'general'
-        ? 46
+        ? 38
         : sid === 'pe'
-          ? 52
-          : 38
+          ? 42
+          : 30
     subjects[sid] = {
       mastery: base,
       peakMastery: base,
@@ -61,7 +61,7 @@ export function createInitialState(config: NewGameConfig): GameState {
     energy: 100,
     mood: 80,
     stress: 12,
-    health: 82
+    health: 68
   }
   vitals.energy = getMaxEnergy({ vitals, keepsakes: [] })
   let money = 60
@@ -70,8 +70,8 @@ export function createInitialState(config: NewGameConfig): GameState {
   if (config.familyPerk === 'scholar') {
     stats.discipline += 8
     stats.logic += 6
-    subjects.chinese.mastery += 4
-    subjects.math.mastery += 4
+    subjects.chinese.mastery += 3
+    subjects.math.mastery += 3
     schoolTier = 'key'
   } else if (config.familyPerk === 'warm') {
     vitals.mood = 92
@@ -104,6 +104,7 @@ export function createInitialState(config: NewGameConfig): GameState {
     schoolTier,
     money,
     competitionPoints: 0,
+    motivation: 60,
     vitals,
     stats,
     subjects,

@@ -28,7 +28,7 @@ export function getMaxEnergy(
   state: Pick<GameState, 'vitals' | 'keepsakes'>
 ): number {
   const ks = state.keepsakes ?? []
-  let cap = 80 + Math.round(state.vitals.health * 0.8)
+  let cap = 64 + Math.round(state.vitals.health * 0.65)
   if (ks.includes('ks_old_watch')) cap += 8
   if (ks.includes('ks_wristband_ran')) cap += 6
   return cap
@@ -39,9 +39,9 @@ export function getTurnEnergyRecovery(
   isHoliday: boolean
 ): number {
   const ks = state.keepsakes ?? []
-  let rec = (isHoliday ? 68 : 54) + Math.round(state.vitals.health * 0.45)
-  if (state.equippedStrategies.includes('regular_sleep')) rec += 16
-  if (state.ownedGear.includes('gear_lamp')) rec += 4
+  let rec = (isHoliday ? 58 : 44) + Math.round(state.vitals.health * 0.35)
+  if (state.equippedStrategies.includes('regular_sleep')) rec += 10
+  if (state.ownedGear.includes('gear_lamp')) rec += 3
   if (ks.includes('ks_wristband_ran')) rec += 4
   if (ks.includes('ks_family_photo')) rec += 5
   return rec
@@ -61,8 +61,8 @@ export function computeStatusEffects(state: GameState): StatusEffect[] {
       id: 'flow_state',
       name: '心流专注',
       type: 'buff',
-      desc: '心情愉悦且压力可控：学习真实效率 +15%，考场发挥 +3%',
-      effMod: 0.15,
+      desc: '心情愉悦且压力可控：学习真实效率 +8%，考场发挥 +3%',
+      effMod: 0.08,
       examMod: 0.03
     })
   }
@@ -179,16 +179,19 @@ function buildStudyContext(
 
   // 学校档位加成
   const schoolBonusMap: Record<SchoolTier, number> = {
-    top: 1.15,
-    key: 1.08,
+    top: 1.08,
+    key: 1.04,
     normal: 1.0,
-    underdog: 0.94
+    underdog: 0.95
   }
   let mult = schoolBonusMap[state.schoolTier]
 
+  // 学习动力：60 为基准，满动力 +8%，见底 -12%
+  mult += ((state.motivation ?? 80) - 60) * 0.002
+
   // 性格与核心智力加成
-  mult += (state.stats.discipline - 35) * 0.002
-  mult += (state.stats.logic - 40) * 0.003
+  mult += (state.stats.discipline - 40) * 0.0015
+  mult += (state.stats.logic - 40) * 0.002
 
   // 珍视物品学科效率被动
   const ks = state.keepsakes ?? []
@@ -213,7 +216,7 @@ function buildStudyContext(
 
   // 装备加成
   if (state.ownedGear.includes('gear_bluebook')) {
-    mult += 0.08
+    mult += 0.06
   }
 
   // 同学搭子被动（挚友/心动线强化加成）
@@ -223,11 +226,11 @@ function buildStudyContext(
     ['math', 'physics', 'chemistry'].includes(subjectId)
   ) {
     if (lu?.relationMode === 'romance') {
-      mult += 0.18
+      mult += 0.13
     } else if (lu?.relationMode === 'bestie') {
-      mult += 0.14
-    } else {
       mult += 0.1
+    } else {
+      mult += 0.07
     }
   }
 
@@ -243,19 +246,19 @@ function buildStudyContext(
   const equipped = state.equippedStrategies
 
   if (equipped.includes('mistake_book')) {
-    mult += 0.12
+    mult += 0.08
     triggeredCards.push('错题本复盘')
   }
   if (
     equipped.includes('morning_read') &&
     (subjectId === 'chinese' || subjectId === 'english')
   ) {
-    mult += 0.2
+    mult += 0.12
     energyDelta -= 2
     triggeredCards.push('早读晚练')
   }
   if (equipped.includes('pomodoro') && state.stats.discipline >= 45) {
-    mult += 0.15
+    mult += 0.1
     moodDelta += 2
     triggeredCards.push('番茄钟自习')
   }
@@ -263,21 +266,21 @@ function buildStudyContext(
     equipped.includes('bilibili_course') &&
     state.subjects[subjectId].mastery < 60
   ) {
-    mult += 0.28
+    mult += 0.16
     techDelta += 1
     triggeredCards.push('B站名师网课')
   }
   if (equipped.includes('tablet_notes')) {
-    mult += 0.14
+    mult += 0.1
     triggeredCards.push('平板笔记')
   }
   if (equipped.includes('ai_deep_dive')) {
     triggeredCards.push('AI 深度拆题')
     if (state.stats.discipline >= 55 && state.stats.tech >= 45) {
-      mult += 0.3
+      mult += 0.18
       logicDelta += 1
     } else {
-      mult += 0.15
+      mult += 0.08
       inflatedDelta += 4.5
     }
   }
@@ -290,7 +293,7 @@ function buildStudyContext(
   }
   if (equipped.includes('night_owl')) {
     triggeredCards.push('熬夜狂人')
-    mult += 0.26
+    mult += 0.16
     stressDelta += 7
   }
   if (
@@ -298,7 +301,7 @@ function buildStudyContext(
     ['math', 'physics', 'chemistry'].includes(subjectId)
   ) {
     triggeredCards.push('题海战术')
-    mult += 0.24
+    mult += 0.15
     stressDelta += 5
   }
   if (
@@ -315,20 +318,20 @@ function buildStudyContext(
     )
     if (anyHigh) {
       triggeredCards.push('搭子互助')
-      mult += 0.16
+      mult += 0.1
       stressDelta -= 3
     }
   }
 
-  // 今日热区学科（灵感 +25%）
+  // 今日热区学科（灵感 +15%）
   if ((state.turnHotSubjects ?? []).includes(subjectId)) {
-    mult += 0.25
+    mult += 0.15
     triggeredCards.push('今日灵感')
   }
 
-  // 文理/跨学科切换：举一反三（+12% 效率且锻炼思维）
+  // 文理/跨学科切换：举一反三（+8% 效率且锻炼思维）
   if (state.lastStudiedSubject && state.lastStudiedSubject !== subjectId) {
-    mult += 0.12
+    mult += 0.08
     logicDelta += 1
     triggeredCards.push('举一反三')
   }
@@ -337,7 +340,7 @@ function buildStudyContext(
   if (state.lastStudiedSubject === subjectId) {
     const streak = state.sameSubjectStreak ?? 0
     if (streak >= 2) {
-      mult -= 0.26
+      mult -= 0.28
       stressDelta += 4
       triggeredCards.push('单科倦怠')
     } else if (streak >= 1) {
@@ -376,46 +379,72 @@ function buildStudyContext(
   }
 }
 
+export function applyEfficiencySoftCap(rawMult: number): number {
+  const safe = Math.max(0.25, rawMult)
+  if (safe <= 1.2) return safe
+  return Math.min(1.65, 1.2 + (safe - 1.2) * 0.4)
+}
+
+export function getMasteryCeilingScale(mastery: number): number {
+  // 90 以上为「精通」区：普通刷题几乎不涨，需靠竞赛培优、随堂提问、AI 找茬突破
+  if (mastery >= 92) return 0.04
+  if (mastery >= 88) return 0.08
+  if (mastery >= 84) return 0.16
+  if (mastery >= 75) return 0.32
+  if (mastery >= 65) return 0.55
+  if (mastery >= 52) return 0.78
+  return 1.0
+}
+
 export function getDisplayStudyEfficiency(
   state: GameState,
   subjectId: SubjectId
 ): number {
   const ctx = buildStudyContext(state, subjectId)
-  return Math.round(Math.max(0.25, ctx.mult) * 100)
+  return Math.round(applyEfficiencySoftCap(ctx.mult) * 100)
 }
 
 export function computeStudyGain(
   state: GameState,
   subjectId: SubjectId,
-  baseGain: number
+  baseGain: number,
+  opts: { breakthrough?: boolean } = {}
 ): StudyGainResult {
+  const calendar = buildCalendar(state.birthYear)
+  const stage: StageId = calendar[state.turn - 1]?.stage ?? 'elementary'
   const ctx = buildStudyContext(state, subjectId)
 
-  // 边际递减：掌握度超过 78 / 90 后更难突破瓶颈
+  // S 型高分段边际递减 + 学段课程深度系数
   const currentMastery = state.subjects[subjectId].mastery
+  const baseCeiling = getMasteryCeilingScale(currentMastery)
+  // 突破型训练（竞赛培优）在精通区仍保有 50% 效率
   const ceilingScale =
-    currentMastery >= 90 ? 0.55 : currentMastery >= 78 ? 0.78 : 1.0
+    opts.breakthrough && currentMastery >= 84
+      ? Math.max(baseCeiling, 0.5)
+      : baseCeiling
+  const stageScale =
+    stage === 'elementary' ? 0.85 : stage === 'middle' ? 0.62 : 0.25
 
-  // 精力充沛时偶发「豁然开朗」突破暴击（×1.35）
+  // 精力充沛时偶发「豁然开朗」突破暴击（×1.25）
   const seed =
     state.turn * 11 + state.totalStudies * 7 + Math.round(currentMastery)
   const isCrit =
     state.vitals.energy >= 35 &&
-    (seed % 5 === 0 ||
-      (state.vitals.mood >= 75 &&
-        state.stats.logic >= 52 &&
-        state.totalStudies % 3 === 1))
+    (seed % 6 === 0 ||
+      (state.vitals.mood >= 78 &&
+        state.stats.logic >= 58 &&
+        state.totalStudies % 4 === 1))
 
-  const critScale = isCrit ? 1.35 : 1.0
+  const critScale = isCrit ? 1.25 : 1.0
   if (isCrit) {
     ctx.logicDelta += 1
     ctx.moodDelta += 2
     ctx.triggeredCards.push('豁然开朗')
   }
 
-  const safeMult = Math.max(0.25, ctx.mult)
+  const softMult = applyEfficiencySoftCap(ctx.mult)
   const realDelta = round1(
-    Math.max(0.8, baseGain * safeMult * ceilingScale * critScale)
+    Math.max(0.15, baseGain * softMult * stageScale * ceilingScale * critScale)
   )
 
   return {
@@ -432,13 +461,50 @@ export function computeStudyGain(
   }
 }
 
+export function applyStageDifficultyTransition(
+  state: GameState,
+  newStage: 'middle' | 'high'
+): void {
+  const elemBaseSet = new Set<SubjectId>([
+    'chinese',
+    'math',
+    'english',
+    'general',
+    'pe'
+  ])
+
+  for (const id of ALL_SUBJECT_IDS) {
+    const sub = state.subjects[id]
+    if (newStage === 'middle') {
+      if (elemBaseSet.has(id)) {
+        sub.mastery = round1(
+          clamp(32 + Math.max(0, sub.mastery - 30) * 0.42, 28, 62)
+        )
+      } else {
+        sub.mastery = round1(
+          clamp(30 + (state.stats.logic - 40) * 0.25, 28, 42)
+        )
+      }
+    } else {
+      sub.mastery = round1(
+        clamp(28 + Math.max(0, sub.mastery - 30) * 0.4, 26, 56)
+      )
+    }
+    sub.peakMastery = Math.max(sub.peakMastery, sub.mastery)
+    sub.staleTurns = 0
+    sub.inflated = 0
+  }
+}
+
 export function applyTurnDecay(state: GameState): void {
+  const calendar = buildCalendar(state.birthYear)
+  const stage: StageId = calendar[state.turn - 1]?.stage ?? 'elementary'
   const active = new Set(
     getActiveSubjectsForTurn(state.turn, state.subjectSelection)
   )
   let decayFactor = 1.0
-  if (state.equippedStrategies.includes('mistake_book')) decayFactor *= 0.5
-  if (state.equippedStrategies.includes('tablet_notes')) decayFactor *= 0.65
+  if (state.equippedStrategies.includes('mistake_book')) decayFactor *= 0.6
+  if (state.equippedStrategies.includes('tablet_notes')) decayFactor *= 0.75
 
   for (const id of ALL_SUBJECT_IDS) {
     const sub = state.subjects[id]
@@ -450,9 +516,12 @@ export function applyTurnDecay(state: GameState): void {
     if (!active.has(id)) continue
 
     sub.staleTurns += 1
-    if (sub.staleTurns >= 3 && sub.mastery > 25) {
-      const drop = round1(0.85 * decayFactor)
-      sub.mastery = round1(Math.max(20, sub.mastery - drop))
+    if (sub.staleTurns >= 4 && sub.mastery > 28) {
+      const stageBase =
+        stage === 'high' ? 0.55 : stage === 'middle' ? 0.48 : 0.35
+      const highBonus = sub.mastery >= 78 ? 0.35 : 0
+      const drop = round1((stageBase + highBonus) * decayFactor)
+      sub.mastery = round1(Math.max(24, sub.mastery - drop))
     }
   }
 }
@@ -572,8 +641,11 @@ export function simulateExam(
     const fullScore = getFullScoreForStage(sid, stage, examType)
     const meta = SUBJECT_META[sid]
 
-    // 真实掌握度直接映射得分率（35%..99%）
-    const baseRatio = clamp(subState.mastery / 100, 0.22, 0.99)
+    // 真实掌握度直接映射得分率（高中高考压轴难度更高，需做折算）
+    const baseRatio =
+      stage === 'high'
+        ? clamp((subState.mastery * 0.94) / 100, 0.22, 0.95)
+        : clamp(subState.mastery / 100, 0.22, 0.99)
     // AI 水分反噬：高水分平时看着还行，考场大题变式会直接扣掉有效比例
     const inflatedPenalty =
       subState.inflated >= 6
@@ -634,20 +706,20 @@ export function simulateExam(
   let newSchoolTier: SchoolTier | undefined
   if (examType === 'placement') {
     newSchoolTier =
-      ratio >= 0.87
+      ratio >= 0.84
         ? 'top'
-        : ratio >= 0.76
+        : ratio >= 0.73
           ? 'key'
-          : ratio >= 0.62
+          : ratio >= 0.6
             ? 'normal'
             : 'underdog'
   } else if (examType === 'zhongkao') {
     newSchoolTier =
-      ratio >= 0.88
+      ratio >= 0.85
         ? 'top'
-        : ratio >= 0.77
+        : ratio >= 0.74
           ? 'key'
-          : ratio >= 0.64
+          : ratio >= 0.61
             ? 'normal'
             : 'underdog'
   }

@@ -1,6 +1,7 @@
 import { computed, reactive, ref } from 'vue'
 import { BOOKS } from '../data/booksAndKeepsakes'
 import { CLASSMATE_MAP } from '../data/characters'
+import { getRomancePartnerId } from '../data/romance'
 import {
   getActionSpokenBubble,
   getIdleSpokenBubble,
@@ -317,7 +318,11 @@ export function useGameStore() {
       return
     }
     const subName = SUBJECT_META[selectedSubject.value]?.name ?? '学科'
-    const mateName = CLASSMATE_MAP[selectedClassmateId.value]?.name
+    const mateName = CLASSMATE_MAP[
+      actionId === 'date_partner'
+        ? getRomancePartnerId(state.value) ?? selectedClassmateId.value
+        : selectedClassmateId.value
+    ]?.name
     customBubble.value = getActionSpokenBubble(
       actionId,
       currentStage.value,

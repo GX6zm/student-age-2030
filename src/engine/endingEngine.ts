@@ -1,5 +1,6 @@
 import { CLASSMATE_ROUTE_SUMMARIES } from '../data/characterRoutes'
 import { CLASSMATES } from '../data/characters'
+import { BOND_EPILOGUE, getRomanceTier } from '../data/romance'
 import {
   ACHIEVEMENT_DEFINITIONS,
   CAREER_ENDINGS,
@@ -114,11 +115,14 @@ export function computeEarnedAchievements(state: GameState): string[] {
 function getMateSummary(
   id: string,
   affinity: number,
-  relationMode: RelationMode
+  relationMode: RelationMode,
+  intimacy = 0
 ): string {
   const sum = CLASSMATE_ROUTE_SUMMARIES[id]
   if (!sum) return ''
-  if (relationMode === 'romance') return sum.romanceEpilogue
+  if (relationMode === 'romance') {
+    return `${sum.romanceEpilogue}${BOND_EPILOGUE[getRomanceTier(intimacy)]}`
+  }
   if (relationMode === 'bestie') return sum.bestieEpilogue
   if (affinity >= 50) return sum.warmNormalEpilogue
   return sum.distantNormalEpilogue
@@ -153,8 +157,9 @@ export function resolveEnding(
       affinity,
       routeStage,
       relationMode,
+      intimacy: relationMode === 'romance' ? (cs?.intimacy ?? 0) : undefined,
       summary: met
-        ? getMateSummary(def.id, affinity, relationMode)
+        ? getMateSummary(def.id, affinity, relationMode, cs?.intimacy ?? 0)
         : '高中阶段你们处于不同生活轨迹，或许会在未来更广阔的世界各自闪光。'
     }
   })

@@ -6,6 +6,7 @@ import {
 } from '../data/characterRoutes'
 import { CLASSMATES } from '../data/characters'
 import { SUBJECT_META } from '../data/phases'
+import { getRomanceTier } from '../data/romance'
 import { useGameStore } from '../store/useGameStore'
 import type { EventDef, RelationMode, StageId } from '../types/game'
 import CharacterAvatar from './CharacterAvatar.vue'
@@ -45,7 +46,7 @@ function getPerkAmplifyNote(
     return `${prefix}：回合自然降压进一步提升${mode === 'romance' ? '，每回合额外 +2 心情' : ''}`
   }
   if (classmateId === 'lu_chenzhou') {
-    return `${prefix}：数理化学习效率提升至 +${mode === 'romance' ? '18%' : '14%'}`
+    return `${prefix}：数理化学习效率提升至 +${mode === 'romance' ? '13%' : '10%'}`
   }
   if (classmateId === 'chen_ran') {
     return `${prefix}：放松减压与心情收益提升至 +${mode === 'romance' ? '45%' : '35%'}`
@@ -120,6 +121,14 @@ function getPerkAmplifyNote(
                 <span class="small">
                   好感度 <strong>{{ store.state.classmates[cm.id].affinity }}</strong> ·
                   {{ affinityStageLabel(store.state.classmates[cm.id].affinity) }}
+                </span>
+                <span
+                  v-if="store.state.classmates[cm.id].relationMode === 'romance'"
+                  class="small"
+                  style="margin-left: 8px"
+                >
+                  亲密度 <strong>{{ store.state.classmates[cm.id].intimacy ?? 0 }}</strong> ·
+                  {{ getRomanceTier(store.state.classmates[cm.id].intimacy ?? 0) }}
                 </span>
               </div>
               <div v-else class="small muted" style="margin-top: 4px">

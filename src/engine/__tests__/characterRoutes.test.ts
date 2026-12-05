@@ -160,9 +160,10 @@ describe('Deep personal character routes (5 acts x 4 classmates)', () => {
     const ending = resolveEnding(state, volunteer)
     expect(ending.bestClassmateId).toBe('lin_zhixia')
     expect(ending.bestRelationMode).toBe('romance')
-    expect(ending.classmateEpilogue).toBe(
+    expect(ending.classmateEpilogue).toContain(
       CLASSMATE_ROUTE_SUMMARIES.lin_zhixia.romanceEpilogue
     )
+    expect(ending.classmateEpilogue).toContain('心动还停留在含蓄的试探里')
     expect(ending.classmateUpdates).toHaveLength(4)
     expect(ending.achievements).toContain('十二年之约')
     expect(ending.achievements).toContain('双星并肩')

@@ -124,7 +124,7 @@ const visibleBooks = computed(() => {
       <!-- 校园书店 -->
       <template v-else>
         <p class="small muted" style="margin-top: 0">
-          买下的好书会自动放进左侧「书架」，可在日常行动「阅读书本」中花 18 体力分节研读，永久提升智力、情商、体魄与对应学科领悟！
+          买下的好书会自动放进左侧「书架」，可在日常行动「阅读书本」中耗 20 体力分节研读，永久提升智力、情商、体魄与对应学科领悟！
         </p>
         <div class="shop-grid">
           <div v-for="book in visibleBooks" :key="book.id" class="shop-card">

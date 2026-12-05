@@ -116,10 +116,10 @@ function readBookNow(bookId: string): void {
                 type="button"
                 class="btn btn-primary"
                 style="font-size: 12px; padding: 5px 12px"
-                :disabled="store.state.vitals.energy < 18"
+                :disabled="store.state.vitals.energy < store.actionEnergyCost('read_book')"
                 @click="readBookNow(b.id)"
               >
-                读 1 节（-18 体力）
+                读 1 节（-{{ store.actionEnergyCost('read_book') }} 体力）
               </button>
             </div>
           </div>

@@ -151,6 +151,8 @@ export interface ClassmateState {
   studyTogetherCount: number
   routeStage?: number // 0..5 personal route progress
   relationMode?: RelationMode
+  intimacy?: number // 恋爱线亲密度 0..100（仅心动同行时有效）
+  lastDateTurn?: number
 }
 
 export interface ConditionSpec {
@@ -349,6 +351,7 @@ export interface ClassmateEndingUpdate {
   affinity: number
   routeStage: number
   relationMode: RelationMode
+  intimacy?: number
   summary: string
 }
 
@@ -453,6 +456,7 @@ export interface GameState {
   schoolTier: SchoolTier
   money: number
   competitionPoints: number
+  motivation?: number // 学习动力 0..100，学习消耗，休息/娱乐/假期回复
   vitals: Vitals
   stats: PersonalityStats
   subjects: Record<SubjectId, SubjectState>
@@ -489,6 +493,7 @@ export interface GameState {
   parentBond?: number
   parentTalkedThisTurn?: boolean
   restedThisTurn?: boolean
+  dateThisTurn?: boolean
 }
 
 export type ExamTileKind =

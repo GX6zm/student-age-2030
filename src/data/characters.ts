@@ -32,7 +32,7 @@ export const CLASSMATES: ClassmateDef[] = [
       middle: '初一分班考前五的狠人，你的同桌。嘴上说着“这题很简单”，笔记却永远借你抄。',
       high: '信息学与物理双线冲刺强基，是你考场最强劲的对手，也是最好的刷题搭子。'
     },
-    partnerPerkDesc: '好感 ≥ 45：数学/物理/化学学习效率额外 +10%',
+    partnerPerkDesc: '好感 ≥ 45：数学/物理/化学学习效率额外 +7%',
     favoriteGiftIds: ['gift_mech_pencil', 'gift_coffee', 'gift_novel'],
     appearance: {
       hairColor: '#1e293b',
