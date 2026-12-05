@@ -1,5 +1,7 @@
 # 学生时代 2030 (Student Age 2030)
 
+> 在线试玩：https://gx6zm.github.io/student-age-2030/
+
 一款以当代中国 **2018–2030 十二年 K-12 求学之路** 为舞台的校园养成与轻策略模拟游戏。你将从小学一年级背上书包起步，历经小升初、新高考 `3+1+2` 选科与 2030 届高考志愿，在成长、友情与时代浪潮之间走出属于自己的青春结局。
 
 ## 核心玩法与特色
@@ -52,3 +54,38 @@ npm run build:single
 1. 将本仓库推送至 GitHub 的 `main` 分支；
 2. 打开仓库页面 **Settings → Pages → Build and deployment → Source**，选择 **GitHub Actions**；
 3. 等待工作流运行完成后，即可通过 GitHub Pages 生成的公开链接直接在线游玩。
+
+## 以后怎么更新内容
+
+### 1. 本机修改并自动发布线上版本
+
+改完代码或新增剧情后，建议先本地验证再推送到 `main`，GitHub Actions 会自动测试、重新构建并刷新在线网页：
+
+```bash
+# 本地校验类型检查与单元测试
+npm run typecheck
+npm run test
+
+# 提交并推送到 GitHub（会触发自动构建部署）
+git add .
+git commit -m "feat: update game content"
+git push
+```
+
+### 2. 换电脑继续开发
+
+```bash
+git clone https://github.com/GX6zm/student-age-2030.git
+cd student-age-2030
+npm install
+npm run dev
+```
+
+### 3. 常见内容扩展目录指引
+
+- `src/data/characterRoutes.ts`：4 位核心同学个人线剧情章节与 2030 后日谈
+- `src/data/events.ts`：各学段日常随机与节点 AVG 事件
+- `src/data/booksAndKeepsakes.ts`：书店藏书与珍视物品收藏柜定义
+- `src/data/minigameBank.ts`：随堂提问、大考压轴题与 AI 找茬题库
+- `src/data/parents.ts`：和爸妈交流话题与各阶段家庭对话
+
