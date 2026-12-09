@@ -32,7 +32,7 @@ export const EVENTS: EventDef[] = [
         resultText: '林知夏笑着伸出小拇指跟你拉钩，你们约定一路比到小学毕业。',
         effects: {
           affinity: { lin_zhixia: 10 },
-          stats: { grit: 3, eq: 2 },
+          stats: { grit: 3, eq: 6 },
           mastery: { chinese: 3 },
           vitals: { mood: 8 }
         }
@@ -92,7 +92,7 @@ export const EVENTS: EventDef[] = [
         resultText: '险些被点名连麦，心跳快得像打鼓，不过居家闷着的心情倒是爽快了不少。',
         effects: {
           vitals: { mood: 14, stress: -8 },
-          stats: { discipline: -2, eq: 2 },
+          stats: { discipline: -2, eq: 6 },
           affinity: { lin_zhixia: 5 }
         }
       }
@@ -121,7 +121,7 @@ export const EVENTS: EventDef[] = [
         hint: '信息素养 +7，思维 +4，科学综合 +6',
         resultText: '你亲手写出了第一个能躲避障碍的小球程序，对逻辑与科技产生了浓厚兴趣。',
         effects: {
-          stats: { tech: 7, logic: 4 },
+          stats: { tech: 7, logic: 12 },
           mastery: { general: 6, math: 3 },
           setFlag: 'elem_maker'
         }
@@ -133,7 +133,7 @@ export const EVENTS: EventDef[] = [
         resultText: '整个下午都沉浸在《三体》青少年版和《上下五千年》里，写作语感悄然成型。',
         effects: {
           mastery: { chinese: 7 },
-          stats: { eq: 4, discipline: 2 },
+          stats: { eq: 12, discipline: 2 },
           vitals: { mood: 6 }
         }
       },
@@ -191,7 +191,7 @@ export const EVENTS: EventDef[] = [
         resultText: '多年后翻出这张笑得露出一排牙的合照，依然会想起那个蝉鸣刺耳的六月。',
         effects: {
           affinity: { lin_zhixia: 10 },
-          stats: { eq: 4 },
+          stats: { eq: 12 },
           vitals: { mood: 10 }
         }
       }
@@ -229,7 +229,7 @@ export const EVENTS: EventDef[] = [
         resultText: '陆沉舟推了推眼镜，嘴角微扬：“行啊，我奉陪。”',
         effects: {
           affinity: { lu_chenzhou: 8 },
-          stats: { logic: 3, grit: 2 },
+          stats: { logic: 9, grit: 2 },
           mastery: { math: 4 }
         }
       },
@@ -240,7 +240,7 @@ export const EVENTS: EventDef[] = [
         resultText: '陆沉舟明显愣了一下，点点头：“其实我语文现代文阅读确实老扣分，成交。”',
         effects: {
           affinity: { lu_chenzhou: 10 },
-          stats: { eq: 3 },
+          stats: { eq: 9 },
           mastery: { chinese: 2, math: 2 }
         }
       }
@@ -287,7 +287,7 @@ export const EVENTS: EventDef[] = [
         resultText: '陈燃给你分享了他的“睡前十分钟快背法”，意外地实用。',
         effects: {
           affinity: { chen_ran: 8 },
-          stats: { eq: 3 },
+          stats: { eq: 9 },
           mastery: { history: 2, geography: 2, biology: 2, politics: 2 }
         }
       }
@@ -321,7 +321,7 @@ export const EVENTS: EventDef[] = [
         hint: '信息素养 +5，自律 +4，解锁策略卡【AI 深度拆题】',
         resultText: '你摸索出用 AI 当免费助教的正确打开方式，思维速度明显提升。',
         effects: {
-          stats: { tech: 5, discipline: 4, logic: 2 },
+          stats: { tech: 5, discipline: 4, logic: 6 },
           mastery: { math: 3, physics: 3 },
           unlockStrategyId: 'ai_deep_dive',
           setFlag: 'unlocked_ai_cards'
@@ -375,7 +375,7 @@ export const EVENTS: EventDef[] = [
         hint: '情商 +4，免于惩罚',
         resultText: '全班憋着笑，班主任哭笑不得地让你把手机塞进书包最底层。',
         effects: {
-          stats: { eq: 4 },
+          stats: { eq: 12 },
           vitals: { mood: 4 }
         }
       }
@@ -539,7 +539,7 @@ export const EVENTS: EventDef[] = [
         resultText: '高冷的外表下，苏晚晴笑起来其实很有亲和力：“谢啦，以后有好玩的地方记得叫我。”',
         effects: {
           affinity: { su_wanqing: 12 },
-          stats: { eq: 5 },
+          stats: { eq: 15 },
           vitals: { mood: 8 }
         }
       }
@@ -576,7 +576,7 @@ export const EVENTS: EventDef[] = [
         resultText: '他把高一重难点清单划给了你，为选科和期末考打了一针强心剂。',
         effects: {
           mastery: { physics: 4, chemistry: 4 },
-          stats: { logic: 3 },
+          stats: { logic: 9 },
           affinity: { lu_chenzhou: 7 }
         }
       },
@@ -587,7 +587,7 @@ export const EVENTS: EventDef[] = [
         resultText: '你们梳理了材料大题的逻辑结构，发现文科同样需要极强的严谨推导。',
         effects: {
           mastery: { history: 4, politics: 4, geography: 3 },
-          stats: { eq: 2, logic: 2 },
+          stats: { eq: 6, logic: 6 },
           affinity: { su_wanqing: 7 }
         }
       }
@@ -635,7 +635,7 @@ export const EVENTS: EventDef[] = [
         resultText: '你们把 AI 常见的排比套话总结成避坑清单贴在黑板报，全班笑翻。',
         effects: {
           mastery: { chinese: 4 },
-          stats: { tech: 4, eq: 3 },
+          stats: { tech: 4, eq: 9 },
           vitals: { mood: 6 }
         }
       }
@@ -714,7 +714,7 @@ export const EVENTS: EventDef[] = [
         resultText: '台下掌声炸开的时候，高中生活不再只有试卷的油墨味，还有并肩创造的炽热。',
         effects: {
           competitionPoints: 10,
-          stats: { tech: 6, logic: 4, eq: 3 },
+          stats: { tech: 6, logic: 12, eq: 9 },
           affinity: { chen_ran: 6, lu_chenzhou: 6, su_wanqing: 6, lin_zhixia: 5 },
           vitals: { mood: 14, energy: -10 }
         }
@@ -726,7 +726,7 @@ export const EVENTS: EventDef[] = [
         resultText: '你拍下了大家最灿烂的合照，同时在紧接着的周考中稳住了阵脚。',
         effects: {
           allActiveMastery: 2,
-          stats: { eq: 4 },
+          stats: { eq: 12 },
           vitals: { mood: 8 },
           affinity: { chen_ran: 5, lin_zhixia: 5 }
         }

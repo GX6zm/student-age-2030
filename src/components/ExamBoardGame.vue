@@ -17,7 +17,7 @@ const props = defineProps<{
 }>()
 
 const emit = defineEmits<{
-  finish: [bonusPct: number]
+  finish: [bonusPct: number, isMajorBoard: boolean]
 }>()
 
 const store = useGameStore()
@@ -78,13 +78,12 @@ function handleCrownAnswer(optIdx: number): void {
 }
 
 function submitPaper(): void {
-  emit('finish', computeBoardBonusPct(board.value))
+  emit('finish', computeBoardBonusPct(board.value), true)
 }
 </script>
 
 <template>
   <div class="board-layout">
-    <!-- 左侧 5x5 脑洞翻格盘 -->
     <div>
       <div class="board-grid">
         <button
@@ -97,26 +96,31 @@ function submitPaper(): void {
         >
           <template v-if="tile.revealed">
             <span class="tile-main">{{ tile.label }}</span>
-            <span v-if="tile.kind === 'subject'" class="tile-sub">
-              +{{ tile.points }}
-            </span>
+            <span v-if="tile.kind === 'subject'" class="tile-sub">+{{ tile.points }}</span>
             <span v-else-if="tile.kind === 'insight'" class="tile-sub">+1步 ×2</span>
+            <span v-else-if="tile.kind === 'eq_intuition' || tile.kind === 'body_focus'" class="tile-sub">+{{ tile.points }}</span>
             <span v-else-if="tile.kind === 'trap'" class="tile-sub">卡壳</span>
             <span v-else-if="tile.kind === 'bell'" class="tile-sub">终点</span>
           </template>
           <template v-else>
             <span v-if="tile.kind === 'bell'" class="tile-main">交卷铃</span>
             <span v-else-if="tile.markedTrap" class="tile-warn-text">慎入</span>
+            <span
+              v-else-if="tile.adjacentHint"
+              class="tile-clue"
+              :style="{ color: tile.adjacentHintColor }"
+            >
+              {{ tile.adjacentHint }}
+            </span>
             <span v-else class="tile-fog">?</span>
           </template>
         </button>
       </div>
       <div class="small muted" style="margin-top: 8px">
-        点击紧邻已翻格子的「?」逐步推进；串联同科格触发连击，直达右下角「交卷铃」获提前加分。
+        邻格自带学科与线索提示：规划同科连击路线，善用「触类旁通」「揣摩题意」「集中精神」直达右下角交卷铃。
       </div>
     </div>
 
-    <!-- 右侧战况面板与压轴提问 -->
     <div class="board-hud">
       <div class="hud-stats">
         <div class="hud-box">
@@ -144,7 +148,6 @@ function submitPaper(): void {
         灵光蓄力中：下一学科格或压轴题得分 ×2！
       </div>
 
-      <!-- 压轴真题问答卡 -->
       <div v-if="currentCrownQuiz" class="crown-card">
         <div class="badge badge-warn" style="margin-bottom: 6px">
           压轴真题 · {{ currentCrownQuiz.subjectName }}
@@ -168,7 +171,6 @@ function submitPaper(): void {
         </div>
       </div>
 
-      <!-- 辅助操作与日志 -->
       <div v-else class="board-controls">
         <button
           v-if="board.peekCharges > 0 && !board.finished"
@@ -241,10 +243,10 @@ function submitPaper(): void {
 .board-tile.reachable:not(:disabled) {
   border-color: var(--accent);
   background: #fff;
-  box-shadow: 0 3px 10px rgba(45, 127, 193, 0.14);
+  box-shadow: 0 3px 10px rgba(58, 111, 168, 0.16);
 }
 .board-tile.locked {
-  opacity: 0.55;
+  opacity: 0.52;
   cursor: not-allowed;
 }
 .board-tile.warn-trap {
@@ -264,36 +266,42 @@ function submitPaper(): void {
   background: #fef3c7;
   border-color: #f59e0b;
 }
+.board-tile.revealed.kind-eq_intuition,
+.board-tile.revealed.kind-body_focus,
+.board-tile.revealed.kind-review {
+  background: #e4f5ec;
+  border-color: #2e6f56;
+}
 .board-tile.revealed.kind-trap {
-  background: #fee2e2;
-  border-color: #ef4444;
+  background: #fdecec;
+  border-color: #c43e3e;
   color: #991b1b;
 }
 .board-tile.revealed.kind-crown {
   background: #f3e8ff;
   border-color: #9333ea;
 }
-.board-tile.revealed.kind-review {
-  background: #dcfce7;
-  border-color: #16a34a;
-}
 .board-tile.revealed.kind-bell,
 .board-tile.kind-bell {
   background: #fff7ed;
-  border-color: #ea580c;
-  color: #c2410c;
+  border-color: #d97236;
+  color: #a54a17;
 }
 .tile-main {
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 800;
 }
 .tile-sub {
-  font-size: 10.5px;
+  font-size: 10px;
   font-weight: 700;
   opacity: 0.85;
 }
+.tile-clue {
+  font-size: 15px;
+  font-weight: 800;
+}
 .tile-fog {
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 800;
   color: var(--ink-soft);
 }
@@ -371,8 +379,5 @@ function submitPaper(): void {
   flex-direction: column;
   gap: 4px;
   min-height: 92px;
-}
-.board-footer {
-  margin-top: 2px;
 }
 </style>

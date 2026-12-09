@@ -7,6 +7,7 @@ import {
   MAJOR_GROUPS,
   UNIVERSITY_TIERS
 } from '../data/endings'
+import { DIFFICULTIES, HONOR_RANKS } from '../data/studentAgeRules'
 import type {
   ClassmateEndingUpdate,
   EndingResult,
@@ -14,16 +15,66 @@ import type {
   RelationMode,
   VolunteerOption
 } from '../types/game'
-import { getTotalInflated } from './academicEngine'
+import { getStudyRankTier, getTotalInflated } from './academicEngine'
+import { addMetaHonor } from './saveManager'
+import { getAttrLevel, getRelationTier } from './studentAgeEngine'
 
 export function getEffectiveGaokaoScore(state: GameState): number {
   const gaokao = [...state.examHistory]
     .reverse()
     .find((e) => e.examType === 'gaokao')
   const raw = gaokao ? gaokao.totalScore : 480
-  // 竞赛积分可为强基/名校换算最高 +18 分综合竞争力加分
   const compBonus = Math.min(18, Math.floor(state.competitionPoints * 0.5))
   return Math.min(750, raw + compBonus)
+}
+
+export function getCareerPotentialAndStars(
+  state: GameState,
+  careerId: string,
+  gaokaoScore: number
+): { stars: 1 | 2 | 3; potential: number } {
+  const spec = CAREER_ENDINGS[careerId] ?? CAREER_ENDINGS.indie_creator
+  const baseAttr =
+    Math.floor(state.stats.logic * spec.weights.logic) +
+    Math.floor(state.stats.eq * spec.weights.eq) +
+    Math.floor(state.vitals.health * spec.weights.health)
+  const scorePart = Math.max(0, Math.floor((gaokaoScore - 520) * spec.scoreRate))
+  const pot = Math.max(0, baseAttr + scorePart + state.competitionPoints * 6)
+  const studyRankLv = getStudyRankTier(state).level
+
+  if (pot >= spec.star3MinPotential && studyRankLv >= spec.star3MinStudyRankLv) {
+    return { stars: 3, potential: pot }
+  }
+  if (pot >= Math.round(spec.star3MinPotential * 0.52)) {
+    return { stars: 2, potential: pot }
+  }
+  return { stars: 1, potential: pot }
+}
+
+export function computeRunScoreAndHonor(state: GameState): {
+  runTotalScore: number
+  honorRankTitle: string
+  honorEarned: number
+} {
+  const compBonus = state.competitionPoints >= 25 ? 150 : Math.floor(state.competitionPoints * 4)
+  const runTotalScore =
+    Math.floor(state.stats.logic) +
+    Math.floor(state.stats.eq) +
+    Math.floor(state.vitals.health) +
+    Math.floor(state.achievement) +
+    compBonus
+
+  let rank = HONOR_RANKS[0]
+  for (const r of HONOR_RANKS) {
+    if (runTotalScore >= r.minScore) rank = r
+  }
+  const diff = DIFFICULTIES.find((d) => d.id === state.difficulty) ?? DIFFICULTIES[1]
+  const honorEarned = Math.round(rank.baseHonor * diff.honorMultiplier)
+  return {
+    runTotalScore,
+    honorRankTitle: rank.title,
+    honorEarned
+  }
 }
 
 export function getEligibleVolunteerOptions(state: GameState): VolunteerOption[] {
@@ -38,18 +89,16 @@ export function getEligibleVolunteerOptions(state: GameState): VolunteerOption[]
     return true
   })
 
-  // 找出玩家分数附近能冲击/稳妥/保底的院校档位
   const options: VolunteerOption[] = []
 
   for (const tier of UNIVERSITY_TIERS) {
     const gap = score - tier.minScore
-    if (gap < -18) continue // 分差超过 18 分无法冲进该档
+    if (gap < -18) continue
     if (options.length >= 10) break
 
     const admissionTag: VolunteerOption['admissionTag'] =
       gap >= 22 ? '保底' : gap >= 0 ? '稳妥' : '冲刺'
 
-    // 每个可选档位挑 2 个最贴合的专业组
     const rankedMajors = [...eligibleMajors].sort((a, b) => {
       const aScore =
         (a.requiresPhysicsOrHistory === primary ? 20 : 0) +
@@ -90,11 +139,13 @@ export function computeEarnedAchievements(state: GameState): string[] {
   if (state.schoolTier === 'top') earned.push(ACHIEVEMENT_DEFINITIONS[2].name)
   if (gaokaoScore >= 650) earned.push(ACHIEVEMENT_DEFINITIONS[3].name)
   if (state.competitionPoints >= 25) earned.push(ACHIEVEMENT_DEFINITIONS[4].name)
-  if (state.vitals.health >= 80) earned.push(ACHIEVEMENT_DEFINITIONS[5].name)
+  if (getAttrLevel(state.vitals.health) >= 7) earned.push(ACHIEVEMENT_DEFINITIONS[5].name)
 
-  const affinities = Object.values(state.classmates).map((c) => c.affinity)
-  if (affinities.some((a) => a >= 85)) earned.push(ACHIEVEMENT_DEFINITIONS[6].name)
-  if (affinities.every((a) => a >= 55)) earned.push(ACHIEVEMENT_DEFINITIONS[7].name)
+  const mates = Object.values(state.classmates)
+  if (mates.some((c) => c.affinity >= 250)) earned.push(ACHIEVEMENT_DEFINITIONS[6].name)
+  if (mates.some((c) => c.affinity >= 400 || c.relationMode === 'romance')) {
+    earned.push(ACHIEVEMENT_DEFINITIONS[7].name)
+  }
 
   if (state.flags.route_lin_true_end || (state.classmates.lin_zhixia?.routeStage ?? 0) >= 5) {
     earned.push(ACHIEVEMENT_DEFINITIONS[8].name)
@@ -116,15 +167,16 @@ function getMateSummary(
   id: string,
   affinity: number,
   relationMode: RelationMode,
+  canRomance: boolean,
   intimacy = 0
 ): string {
   const sum = CLASSMATE_ROUTE_SUMMARIES[id]
   if (!sum) return ''
-  if (relationMode === 'romance') {
+  if (canRomance && relationMode === 'romance') {
     return `${sum.romanceEpilogue}${BOND_EPILOGUE[getRomanceTier(intimacy)]}`
   }
-  if (relationMode === 'bestie') return sum.bestieEpilogue
-  if (affinity >= 50) return sum.warmNormalEpilogue
+  if (relationMode === 'bestie' || affinity >= 250) return sum.bestieEpilogue
+  if (affinity >= 80) return sum.warmNormalEpilogue
   return sum.distantNormalEpilogue
 }
 
@@ -142,38 +194,50 @@ export function resolveEnding(
       : 300
 
   const career = CAREER_ENDINGS[chosen.careerEndingId] ?? CAREER_ENDINGS.indie_creator
+  const { stars, potential } = getCareerPotentialAndStars(state, career.id, finalScore)
+  const { runTotalScore, honorRankTitle, honorEarned } = computeRunScoreAndHonor(state)
+
+  if (state.metaHonorEarned === undefined) {
+    state.metaHonorEarned = honorEarned
+    addMetaHonor(honorEarned)
+  }
 
   const classmateUpdates: ClassmateEndingUpdate[] = CLASSMATES.map((def) => {
     const cs = state.classmates[def.id]
     const met = cs?.met ?? false
     const affinity = cs?.affinity ?? 0
     const routeStage = cs?.routeStage ?? 0
-    const relationMode: RelationMode = cs?.relationMode ?? 'normal'
+    const relationMode: RelationMode =
+      !def.canRomance && cs?.relationMode === 'romance'
+        ? 'bestie'
+        : (cs?.relationMode ?? 'normal')
+    const tierLabel = getRelationTier(affinity, relationMode).label
     return {
       id: def.id,
       name: def.name,
+      gender: def.gender,
+      isPlaceholder: def.isPlaceholder,
       roleTag: def.roleTag,
       met,
       affinity,
+      tierLabel,
       routeStage,
       relationMode,
       intimacy: relationMode === 'romance' ? (cs?.intimacy ?? 0) : undefined,
       summary: met
-        ? getMateSummary(def.id, affinity, relationMode, cs?.intimacy ?? 0)
-        : '高中阶段你们处于不同生活轨迹，或许会在未来更广阔的世界各自闪光。'
+        ? getMateSummary(def.id, affinity, relationMode, def.canRomance, cs?.intimacy ?? 0)
+        : def.isPlaceholder
+          ? '【预留女角色槽位】尚未开启剧情线。'
+          : '高中阶段你们处于不同生活轨迹，或许会在未来更广阔的世界各自闪光。'
     }
   })
 
   const scoredMates = classmateUpdates
-    .filter((m) => m.met)
+    .filter((m) => m.met && !m.isPlaceholder)
     .sort((a, b) => {
       const weight = (m: ClassmateEndingUpdate) =>
-        (m.relationMode === 'romance'
-          ? 1000
-          : m.relationMode === 'bestie'
-            ? 500
-            : 0) +
-        m.routeStage * 30 +
+        (m.relationMode === 'romance' ? 2000 : m.relationMode === 'bestie' ? 800 : 0) +
+        m.routeStage * 60 +
         m.affinity
       return weight(b) - weight(a)
     })
@@ -187,7 +251,7 @@ export function resolveEnding(
 
   if (
     bestMate &&
-    (bestMate.affinity >= 50 ||
+    (bestMate.affinity >= 80 ||
       bestMate.routeStage >= 2 ||
       bestMate.relationMode !== 'normal')
   ) {
@@ -205,12 +269,17 @@ export function resolveEnding(
     majorName: chosen.majorName,
     careerTitle: career.title,
     careerSummary: career.summary,
+    careerStars: stars,
+    careerPotential: potential,
     classmateEpilogue,
     bestClassmateName,
     bestClassmateId,
     bestRelationMode,
     classmateUpdates,
     finalScore,
+    runTotalScore,
+    honorRankTitle,
+    honorEarned,
     peakRank,
     achievements
   }

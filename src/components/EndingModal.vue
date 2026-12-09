@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import { GRADUATION_BG } from '../assets/art'
 import { KEEPSAKE_MAP } from '../data/booksAndKeepsakes'
 import { CLASSMATE_MAP } from '../data/characters'
 import { getEffectiveGaokaoScore } from '../engine/endingEngine'
@@ -10,7 +11,7 @@ import GameIcon from './GameIcon.vue'
 import RankTrendChart from './RankTrendChart.vue'
 
 function modeLabel(mode?: RelationMode): string {
-  if (mode === 'romance') return '心动同行'
+  if (mode === 'romance') return '恋人相守'
   if (mode === 'bestie') return '一生挚友'
   return '青春同窗'
 }
@@ -24,9 +25,14 @@ const volunteerOptions = computed(() => store.getVolunteerChoices())
 <template>
   <div class="modal-backdrop">
     <div class="modal-panel wide">
-      <div class="modal-header">
+      <div
+        class="grad-header"
+        :style="{
+          backgroundImage: `linear-gradient(90deg, rgba(44, 36, 30, 0.8), rgba(76, 88, 196, 0.65)), url(${GRADUATION_BG})`
+        }"
+      >
+        <GameIcon name="trophy" :size="20" />
         <h2>
-          <GameIcon name="trophy" :size="20" />
           {{
             store.state.endingResult
               ? `${store.state.birthYear + 18}届 十二年青春纪念册`
@@ -84,8 +90,14 @@ const volunteerOptions = computed(() => store.getVolunteerChoices())
             {{ store.state.endingResult.universityName }} ·
             {{ store.state.endingResult.majorName }}
           </h3>
-          <div class="career-pill">
-            未来职业归宿：{{ store.state.endingResult.careerTitle }}
+          <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+            <span class="career-pill">
+              职业归宿：{{ store.state.endingResult.careerTitle }}
+              （{{ '★'.repeat(store.state.endingResult.careerStars ?? 1) }}）
+            </span>
+            <span v-if="store.state.endingResult.honorRankTitle" class="badge badge-warn">
+              周目评级：{{ store.state.endingResult.honorRankTitle }}（{{ store.state.endingResult.runTotalScore }} 分 · +{{ store.state.endingResult.honorEarned }} 荣誉点）
+            </span>
           </div>
         </div>
 
@@ -112,7 +124,7 @@ const volunteerOptions = computed(() => store.getVolunteerChoices())
               <div class="epilogue-head-row">
                 <strong style="display: inline-flex; align-items: center; gap: 6px">
                   <GameIcon name="users" :size="15" />
-                  同学羁绊回响
+                  核心同伴回响
                   <template v-if="store.state.endingResult.bestClassmateName">
                     · {{ store.state.endingResult.bestClassmateName }}
                   </template>
@@ -143,7 +155,7 @@ const volunteerOptions = computed(() => store.getVolunteerChoices())
           <strong class="small">2030 同学们各自奔赴的远方：</strong>
           <div class="mates-future-grid">
             <div
-              v-for="mu in store.state.endingResult.classmateUpdates"
+              v-for="mu in store.state.endingResult.classmateUpdates.filter((m) => !m.isPlaceholder)"
               :key="mu.id"
               class="mate-future-card"
             >
@@ -159,19 +171,10 @@ const volunteerOptions = computed(() => store.getVolunteerChoices())
                 <div style="flex: 1; min-width: 0">
                   <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap">
                     <strong style="font-size: 13.5px">{{ mu.name }}</strong>
-                    <span
-                      :class="[
-                        'badge',
-                        mu.relationMode === 'romance'
-                          ? 'badge-romance'
-                          : 'badge-accent'
-                      ]"
-                    >
-                      {{ modeLabel(mu.relationMode) }}
-                    </span>
+                    <span class="badge badge-accent">{{ mu.tierLabel }}</span>
                     <span class="small muted">剧情 {{ mu.routeStage }}/5</span>
                   </div>
-                  <div class="small muted">{{ mu.roleTag }} · 好感 {{ mu.affinity }}</div>
+                  <div class="small muted">{{ mu.roleTag }} · 好感 {{ Math.round(mu.affinity) }}</div>
                 </div>
               </div>
               <p class="small" style="margin: 7px 0 0; line-height: 1.5">
@@ -186,10 +189,10 @@ const volunteerOptions = computed(() => store.getVolunteerChoices())
             高考得分：<strong>{{ store.state.endingResult.finalScore }}</strong>
           </div>
           <div class="stat-pill">
-            生涯最佳年级排名：<strong>第 {{ store.state.endingResult.peakRank }} 名</strong>
+            生涯最佳排名：<strong>第 {{ store.state.endingResult.peakRank }} 名</strong>
           </div>
           <div class="stat-pill">
-            AI 找茬胜场：<strong>{{ store.state.aiMinigamesWon }}</strong>
+            智力/情商/体魄：<strong>{{ Math.round(store.state.stats.logic) }} / {{ Math.round(store.state.stats.eq) }} / {{ Math.round(store.state.vitals.health) }}</strong>
           </div>
         </div>
 
@@ -228,7 +231,7 @@ const volunteerOptions = computed(() => store.getVolunteerChoices())
 
         <div class="end-actions">
           <button type="button" class="btn btn-primary" @click="store.screen = 'title'">
-            返回主菜单 / 开启新周目
+            返回主菜单 / 进入时光档案馆
           </button>
         </div>
       </div>
@@ -237,6 +240,22 @@ const volunteerOptions = computed(() => store.getVolunteerChoices())
 </template>
 
 <style scoped>
+.grad-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  background-size: cover;
+  background-position: center;
+  color: #fff;
+  margin-bottom: 14px;
+  border: 1.5px solid var(--border-ink);
+}
+.grad-header h2 {
+  margin: 0;
+  font-size: 18.5px;
+}
 .score-hero {
   padding: 14px 16px;
   border-radius: 14px;
@@ -258,7 +277,6 @@ const volunteerOptions = computed(() => store.getVolunteerChoices())
   border-radius: 14px;
   border: 1.5px solid var(--border-warm);
   background: var(--paper-soft);
-  transition: all 0.14s ease;
 }
 .vol-card:hover {
   border-color: var(--accent);
@@ -273,8 +291,9 @@ const volunteerOptions = computed(() => store.getVolunteerChoices())
 .end-banner {
   padding: 16px;
   border-radius: 16px;
-  background: linear-gradient(135deg, #eef0fc 0%, #fff3e6 100%);
-  border: 1px solid var(--border-warm);
+  background: var(--paper-soft);
+  border: 1.5px solid var(--border-warm);
+  margin-bottom: 10px;
 }
 .end-banner h3 {
   margin: 4px 0 8px;

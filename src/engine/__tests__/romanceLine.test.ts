@@ -41,8 +41,8 @@ describe('Romance line (intimacy / dates / neglect)', () => {
 
   it('maps intimacy to tiers', () => {
     expect(getRomanceTier(30)).toBe('暧昧期')
-    expect(getRomanceTier(65)).toBe('热恋期')
-    expect(getRomanceTier(85)).toBe('相守期')
+    expect(getRomanceTier(140)).toBe('热恋期')
+    expect(getRomanceTier(300)).toBe('相守期')
   })
 
   it('neglect lowers intimacy and eventually downgrades romance to bestie', () => {

@@ -86,6 +86,42 @@ export const CLASSMATE_ROUTE_SUMMARIES: Record<string, ClassmateRouteSummary> = 
       '苏晚晴在重点高校的双语实验班如鱼得水，她当年分享给你的那套 AI 复盘框架，至今还被学弟学妹当成传家宝。',
     distantNormalEpilogue:
       '苏晚晴去往一线名校攻读跨学科方向，偶尔在国际辩论赛视频里还能看到她从容拆解论点的熟悉身影。'
+  },
+  heroine_3: {
+    id: 'heroine_3',
+    routeTitle: '【预留女角色 ③】个人线（待填充）',
+    chapterTitles: ['预留第一幕', '预留第二幕', '预留第三幕', '预留第四幕', '预留第五幕'],
+    romanceEpilogue: '【预留结局】待后续补充完整 2030 恋人后日谈剧情。',
+    bestieEpilogue: '【预留结局】待后续补充完整 2030 挚友后日谈剧情。',
+    warmNormalEpilogue: '【预留结局】初中起相识的校园同伴，各自奔赴热爱的大学专业。',
+    distantNormalEpilogue: '【预留结局】待后续细化毕业去向文本。'
+  },
+  heroine_4: {
+    id: 'heroine_4',
+    routeTitle: '【预留女角色 ④】个人线（待填充）',
+    chapterTitles: ['预留第一幕', '预留第二幕', '预留第三幕', '预留第四幕', '预留第五幕'],
+    romanceEpilogue: '【预留结局】待后续补充完整 2030 恋人后日谈剧情。',
+    bestieEpilogue: '【预留结局】待后续补充完整 2030 挚友后日谈剧情。',
+    warmNormalEpilogue: '【预留结局】初中起相识的书香同伴，各自开启精彩大学篇章。',
+    distantNormalEpilogue: '【预留结局】待后续细化毕业去向文本。'
+  },
+  heroine_5: {
+    id: 'heroine_5',
+    routeTitle: '【预留女角色 ⑤】个人线（待填充）',
+    chapterTitles: ['预留第一幕', '预留第二幕', '预留第三幕', '预留第四幕', '预留第五幕'],
+    romanceEpilogue: '【预留结局】待后续补充完整 2030 恋人后日谈剧情。',
+    bestieEpilogue: '【预留结局】待后续补充完整 2030 挚友后日谈剧情。',
+    warmNormalEpilogue: '【预留结局】高中相逢的商业街/才艺同伴，在大学舞台继续发光。',
+    distantNormalEpilogue: '【预留结局】待后续细化毕业去向文本。'
+  },
+  heroine_6: {
+    id: 'heroine_6',
+    routeTitle: '【预留女角色 ⑥】个人线（待填充）',
+    chapterTitles: ['预留第一幕', '预留第二幕', '预留第三幕', '预留第四幕', '预留第五幕'],
+    romanceEpilogue: '【预留结局】待后续补充完整 2030 恋人后日谈剧情。',
+    bestieEpilogue: '【预留结局】待后续补充完整 2030 挚友后日谈剧情。',
+    warmNormalEpilogue: '【预留结局】高中创客社搭档，继续深耕热爱的前沿领域。',
+    distantNormalEpilogue: '【预留结局】待后续细化毕业去向文本。'
   }
 }
 
@@ -102,11 +138,11 @@ export const CHARACTER_ROUTE_EVENTS: EventDef[] = [
     priority: 30,
     routeCharacterId: 'lin_zhixia',
     routeChapter: 1,
-    unlockHint: '小学第 3 回合起 · 好感 ≥ 25',
+    unlockHint: '小学第 3 回合起 · 好感 ≥ 30（朋友）',
     condition: {
       stage: 'elementary',
       minTurn: 3,
-      minAffinity: { lin_zhixia: 25 }
+      minAffinity: { lin_zhixia: 30 }
     },
     speakerId: 'lin_zhixia',
     lines: [
@@ -149,7 +185,7 @@ export const CHARACTER_ROUTE_EVENTS: EventDef[] = [
         effects: {
           affinity: { lin_zhixia: 10 },
           mastery: { chinese: 3 },
-          stats: { eq: 3, grit: 2 },
+          stats: { eq: 9, grit: 2 },
           vitals: { mood: 8 },
           grantKeepsake: 'ks_sticker',
           setRouteStage: { classmateId: 'lin_zhixia', stage: 1 }
@@ -163,7 +199,7 @@ export const CHARACTER_ROUTE_EVENTS: EventDef[] = [
         effects: {
           affinity: { lin_zhixia: 8 },
           mastery: { chinese: 4, english: 2 },
-          stats: { discipline: 2, eq: 2 },
+          stats: { discipline: 2, eq: 6 },
           grantKeepsake: 'ks_sticker',
           setRouteStage: { classmateId: 'lin_zhixia', stage: 1 }
         }
@@ -179,11 +215,11 @@ export const CHARACTER_ROUTE_EVENTS: EventDef[] = [
     priority: 30,
     routeCharacterId: 'lin_zhixia',
     routeChapter: 2,
-    unlockHint: '初中第 15 回合起 · 好感 ≥ 38',
+    unlockHint: '初中第 15 回合起 · 好感 ≥ 80（好友）',
     condition: {
       stage: 'middle',
       minTurn: 15,
-      minAffinity: { lin_zhixia: 38 }
+      minAffinity: { lin_zhixia: 80 }
     },
     speakerId: 'lin_zhixia',
     lines: [
@@ -226,7 +262,7 @@ export const CHARACTER_ROUTE_EVENTS: EventDef[] = [
         effects: {
           affinity: { lin_zhixia: 10 },
           mastery: { chinese: 3, history: 3 },
-          stats: { logic: 2, eq: 3 },
+          stats: { logic: 6, eq: 9 },
           vitals: { stress: -5, mood: 6 },
           setRouteStage: { classmateId: 'lin_zhixia', stage: 2 }
         }
@@ -239,7 +275,7 @@ export const CHARACTER_ROUTE_EVENTS: EventDef[] = [
         effects: {
           affinity: { lin_zhixia: 12 },
           mastery: { chinese: 2 },
-          stats: { eq: 4 },
+          stats: { eq: 12 },
           vitals: { stress: -8, mood: 10 },
           setRouteStage: { classmateId: 'lin_zhixia', stage: 2 }
         }
@@ -255,11 +291,11 @@ export const CHARACTER_ROUTE_EVENTS: EventDef[] = [
     priority: 30,
     routeCharacterId: 'lin_zhixia',
     routeChapter: 3,
-    unlockHint: '初中第 28 回合起 · 好感 ≥ 52',
+    unlockHint: '初中第 28 回合起 · 好感 ≥ 150（密友）',
     condition: {
       stage: 'middle',
       minTurn: 28,
-      minAffinity: { lin_zhixia: 52 }
+      minAffinity: { lin_zhixia: 150 }
     },
     speakerId: 'lin_zhixia',
     lines: [
@@ -314,7 +350,7 @@ export const CHARACTER_ROUTE_EVENTS: EventDef[] = [
         resultText: '林知夏噗嗤一笑，小声嘀咕了一句“这可是你说的”，天台的风忽然也没那么冷了。',
         effects: {
           affinity: { lin_zhixia: 14 },
-          stats: { eq: 4, grit: 2 },
+          stats: { eq: 12, grit: 2 },
           vitals: { stress: -10, mood: 12 },
           setRouteStage: { classmateId: 'lin_zhixia', stage: 3 }
         }
@@ -330,11 +366,11 @@ export const CHARACTER_ROUTE_EVENTS: EventDef[] = [
     priority: 30,
     routeCharacterId: 'lin_zhixia',
     routeChapter: 4,
-    unlockHint: '高中第 46 回合起 · 好感 ≥ 68',
+    unlockHint: '高中第 46 回合起 · 好感 ≥ 230',
     condition: {
       stage: 'high',
       minTurn: 46,
-      minAffinity: { lin_zhixia: 68 }
+      minAffinity: { lin_zhixia: 230 }
     },
     speakerId: 'lin_zhixia',
     lines: [
@@ -371,21 +407,21 @@ export const CHARACTER_ROUTE_EVENTS: EventDef[] = [
     choices: [
       {
         id: 'lin_4_romance',
-        label: '“不只做发小——我想牵你的手，去同一所大学城。”',
-        hint: '心动线确认（最多 1 位心动同行者）· 好感 +14 · 心情 +15',
+        label: '“不只做发小——我想正式向你表白，去同一所大学城。”',
+        hint: '开启正式表白仪式（表白加成 +28%）· 好感 +14 · 心情 +15',
         condition: { notFlag: 'has_romance_partner' },
-        resultText: '远处的烟火恰巧在头顶炸开暖金色碎光，林知夏指尖轻轻勾住你的衣袖，脸颊微红却笑得无比笃定。',
+        resultText: '远处的烟火恰巧在头顶炸开暖金色碎光，林知夏指尖轻轻勾住你的衣袖，等着你正式说出那句话……',
         effects: {
           affinity: { lin_zhixia: 14 },
-          stats: { eq: 5, grit: 3 },
+          vindicateStoryBonus: { lin_zhixia: 0.28 },
+          stats: { eq: 15, grit: 3 },
           vitals: { mood: 15, stress: -8 },
-          setFlag: 'has_romance_partner',
-          setRelationMode: { classmateId: 'lin_zhixia', mode: 'romance' },
+          promptConfessionId: 'lin_zhixia',
           setRouteStage: { classmateId: 'lin_zhixia', stage: 4 },
           groupMessage: {
             sender: '林知夏',
             channel: 'dm',
-            content: '刚到家！今晚银杏道上的话我会记在 2030 年日历第一页，明天早读见～'
+            content: '今晚银杏道上的心意我收到了，随时等你正式开口～'
           }
         }
       },
@@ -396,7 +432,7 @@ export const CHARACTER_ROUTE_EVENTS: EventDef[] = [
         resultText: '林知夏长舒一口气，灿烂地伸出手和你轻轻击了个掌：“一言为定，这辈子都要当彼此最稳的后盾！”',
         effects: {
           affinity: { lin_zhixia: 10 },
-          stats: { eq: 5, discipline: 2 },
+          stats: { eq: 15, discipline: 2 },
           vitals: { mood: 12, stress: -10 },
           setRelationMode: { classmateId: 'lin_zhixia', mode: 'bestie' },
           setRouteStage: { classmateId: 'lin_zhixia', stage: 4 }
@@ -426,11 +462,11 @@ export const CHARACTER_ROUTE_EVENTS: EventDef[] = [
     priority: 30,
     routeCharacterId: 'lin_zhixia',
     routeChapter: 5,
-    unlockHint: '高三第 66 回合起 · 好感 ≥ 80',
+    unlockHint: '高三第 66 回合起 · 好感 ≥ 340',
     condition: {
       stage: 'high',
       minTurn: 66,
-      minAffinity: { lin_zhixia: 80 }
+      minAffinity: { lin_zhixia: 340 }
     },
     speakerId: 'lin_zhixia',
     lines: [
@@ -473,7 +509,7 @@ export const CHARACTER_ROUTE_EVENTS: EventDef[] = [
         effects: {
           affinity: { lin_zhixia: 12 },
           mastery: { chinese: 4, english: 4 },
-          stats: { eq: 5, grit: 5 },
+          stats: { eq: 15, grit: 5 },
           vitals: { mood: 15, stress: -12 },
           setFlag: 'route_lin_true_end',
           grantKeepsake: 'ks_old_watch',
@@ -502,11 +538,11 @@ export const CHARACTER_ROUTE_EVENTS: EventDef[] = [
     priority: 30,
     routeCharacterId: 'lu_chenzhou',
     routeChapter: 1,
-    unlockHint: '初中第 14 回合起 · 好感 ≥ 12',
+    unlockHint: '初中第 14 回合起 · 好感 ≥ 25',
     condition: {
       stage: 'middle',
       minTurn: 14,
-      minAffinity: { lu_chenzhou: 12 }
+      minAffinity: { lu_chenzhou: 25 }
     },
     speakerId: 'lu_chenzhou',
     lines: [
@@ -548,7 +584,7 @@ export const CHARACTER_ROUTE_EVENTS: EventDef[] = [
         effects: {
           affinity: { lu_chenzhou: 10 },
           mastery: { math: 4 },
-          stats: { logic: 3, grit: 2 },
+          stats: { logic: 9, grit: 2 },
           grantKeepsake: 'ks_red_notebook',
           setRouteStage: { classmateId: 'lu_chenzhou', stage: 1 }
         }
@@ -559,9 +595,9 @@ export const CHARACTER_ROUTE_EVENTS: EventDef[] = [
         hint: '好感 +12 · 数学 +2 · 语文 +2 · 心情 +6',
         resultText: '陆沉舟耳尖微微泛红，清了清嗓子低头继续做题：“谁是大神……不过议论文范文确实可以换着看。”',
         effects: {
-          affinity: { lu_chenzhou: 12 },
+          affinity: { lu_chenzhou: 25 },
           mastery: { math: 2, chinese: 2 },
-          stats: { eq: 3, logic: 2 },
+          stats: { eq: 9, logic: 6 },
           vitals: { mood: 6 },
           grantKeepsake: 'ks_red_notebook',
           setRouteStage: { classmateId: 'lu_chenzhou', stage: 1 }
@@ -578,11 +614,11 @@ export const CHARACTER_ROUTE_EVENTS: EventDef[] = [
     priority: 30,
     routeCharacterId: 'lu_chenzhou',
     routeChapter: 2,
-    unlockHint: '初中第 24 回合起 · 好感 ≥ 28',
+    unlockHint: '初中第 24 回合起 · 好感 ≥ 70',
     condition: {
       stage: 'middle',
       minTurn: 24,
-      minAffinity: { lu_chenzhou: 28 }
+      minAffinity: { lu_chenzhou: 70 }
     },
     speakerId: 'lu_chenzhou',
     lines: [
@@ -625,7 +661,7 @@ export const CHARACTER_ROUTE_EVENTS: EventDef[] = [
         effects: {
           affinity: { lu_chenzhou: 10 },
           mastery: { physics: 5, math: 2 },
-          stats: { logic: 3, grit: 3 },
+          stats: { logic: 9, grit: 3 },
           setRouteStage: { classmateId: 'lu_chenzhou', stage: 2 }
         }
       },
@@ -635,9 +671,9 @@ export const CHARACTER_ROUTE_EVENTS: EventDef[] = [
         hint: '好感 +12 · 压力 -8 · 情商 +3',
         resultText: '陆沉舟合上实验报告顿了两秒，轻声说了句“嗯，算你一个”，雨声似乎也柔和了不少。',
         effects: {
-          affinity: { lu_chenzhou: 12 },
+          affinity: { lu_chenzhou: 25 },
           mastery: { physics: 3 },
-          stats: { eq: 3, logic: 2 },
+          stats: { eq: 9, logic: 6 },
           vitals: { stress: -8, mood: 8 },
           setRouteStage: { classmateId: 'lu_chenzhou', stage: 2 }
         }
@@ -653,11 +689,11 @@ export const CHARACTER_ROUTE_EVENTS: EventDef[] = [
     priority: 30,
     routeCharacterId: 'lu_chenzhou',
     routeChapter: 3,
-    unlockHint: '高中第 40 回合起 · 好感 ≥ 46',
+    unlockHint: '高中第 40 回合起 · 好感 ≥ 140',
     condition: {
       stage: 'high',
       minTurn: 40,
-      minAffinity: { lu_chenzhou: 46 }
+      minAffinity: { lu_chenzhou: 140 }
     },
     speakerId: 'lu_chenzhou',
     lines: [
@@ -698,9 +734,9 @@ export const CHARACTER_ROUTE_EVENTS: EventDef[] = [
         hint: '好感 +12 · 信息素养 +4 · 物理/数学 +3',
         resultText: '陆沉舟接过温热的纸杯喝了一大口，重新坐回屏幕前时眼神已恢复如刀般的清明。',
         effects: {
-          affinity: { lu_chenzhou: 12 },
+          affinity: { lu_chenzhou: 25 },
           mastery: { math: 3, physics: 3 },
-          stats: { tech: 4, logic: 3, grit: 2 },
+          stats: { tech: 4, logic: 9, grit: 2 },
           vitals: { stress: -5 },
           setRouteStage: { classmateId: 'lu_chenzhou', stage: 3 }
         }
@@ -711,8 +747,8 @@ export const CHARACTER_ROUTE_EVENTS: EventDef[] = [
         hint: '好感 +12 · 心情 +10 · 抗压 +4',
         resultText: '在跑道吹风的二十分钟里，陆沉舟第一次一口气讲了好多关于未来航空航天与智能系统的设想。',
         effects: {
-          affinity: { lu_chenzhou: 12 },
-          stats: { grit: 4, eq: 3 },
+          affinity: { lu_chenzhou: 25 },
+          stats: { grit: 4, eq: 9 },
           vitals: { stress: -10, mood: 10 },
           setRouteStage: { classmateId: 'lu_chenzhou', stage: 3 }
         }
@@ -728,11 +764,11 @@ export const CHARACTER_ROUTE_EVENTS: EventDef[] = [
     priority: 30,
     routeCharacterId: 'lu_chenzhou',
     routeChapter: 4,
-    unlockHint: '高中第 56 回合起 · 好感 ≥ 64',
+    unlockHint: '高中第 56 回合起 · 好感 ≥ 220',
     condition: {
       stage: 'high',
       minTurn: 56,
-      minAffinity: { lu_chenzhou: 64 }
+      minAffinity: { lu_chenzhou: 220 }
     },
     speakerId: 'lu_chenzhou',
     lines: [
@@ -751,42 +787,22 @@ export const CHARACTER_ROUTE_EVENTS: EventDef[] = [
         speakerId: 'lu_chenzhou',
         speakerName: '陆沉舟',
         mood: 'determined',
-        text: '但只有关于 2030 年志愿城市的那一栏，我算了三遍都舍不得只按单人收益来解——我想把你的位置设为参考系的坐标原点。'
+        text: '不过无论最后咱们报哪两座城市，我还是想拉你做一辈子的双核研发搭档——咱们以后一起搞个开源项目，或者并肩冲同一片学术圈。'
       },
       {
         speakerId: 'player',
         speakerName: '我',
-        mood: 'shock',
-        text: '……陆沉舟，这算你用理工科语言递过来的表白吗？'
+        mood: 'happy',
+        text: '少来了，你就是怕以后熬夜调参没人替你写技术文档吧？'
       },
       {
         speakerId: 'lu_chenzhou',
         speakerName: '陆沉舟',
         mood: 'happy',
-        text: '可以算。不过如果你只想我们保持纯正的黄金学术搭档关系，我也完全尊重——先把答案告诉我吧。'
+        text: '被你看穿了。走吧兄弟，先约定好高三怎么把第一轮模考彻底打穿！'
       }
     ],
     choices: [
-      {
-        id: 'lu_4_romance',
-        label: '“那我的参考系原点也设在你身边，我们去同一座大学城。”',
-        hint: '心动线确认（最多 1 位心动同行者）· 好感 +14 · 思维 +5',
-        condition: { notFlag: 'has_romance_partner' },
-        resultText: '陆沉舟认真地在草稿纸那个坐标点旁画了个小小的闭合圆，耳廓通红却难掩笑意：“好，命题成立。”',
-        effects: {
-          affinity: { lu_chenzhou: 14 },
-          stats: { logic: 5, eq: 3 },
-          vitals: { mood: 15, stress: -8 },
-          setFlag: 'has_romance_partner',
-          setRelationMode: { classmateId: 'lu_chenzhou', mode: 'romance' },
-          setRouteStage: { classmateId: 'lu_chenzhou', stage: 4 },
-          groupMessage: {
-            sender: '陆沉舟',
-            channel: 'dm',
-            content: '刚算完今晚最后一道大题，顺便确认了一遍——2030 年的参考系已经锁定好了。'
-          }
-        }
-      },
       {
         id: 'lu_4_bestie',
         label: '“咱们是史上最强双核学术搭档，去各自最闪光的地方顶峰相见！”',
@@ -795,7 +811,7 @@ export const CHARACTER_ROUTE_EVENTS: EventDef[] = [
         effects: {
           affinity: { lu_chenzhou: 10 },
           mastery: { math: 3, physics: 3 },
-          stats: { logic: 4, grit: 3 },
+          stats: { logic: 12, grit: 3 },
           vitals: { mood: 10 },
           setRelationMode: { classmateId: 'lu_chenzhou', mode: 'bestie' },
           setRouteStage: { classmateId: 'lu_chenzhou', stage: 4 }
@@ -809,7 +825,7 @@ export const CHARACTER_ROUTE_EVENTS: EventDef[] = [
         effects: {
           affinity: { lu_chenzhou: 6 },
           mastery: { math: 4, physics: 4 },
-          stats: { discipline: 3, logic: 3 },
+          stats: { discipline: 3, logic: 9 },
           setRelationMode: { classmateId: 'lu_chenzhou', mode: 'bestie' },
           setRouteStage: { classmateId: 'lu_chenzhou', stage: 4 }
         }
@@ -825,11 +841,11 @@ export const CHARACTER_ROUTE_EVENTS: EventDef[] = [
     priority: 30,
     routeCharacterId: 'lu_chenzhou',
     routeChapter: 5,
-    unlockHint: '高三第 70 回合起 · 好感 ≥ 78',
+    unlockHint: '高三第 70 回合起 · 好感 ≥ 320',
     condition: {
       stage: 'high',
       minTurn: 70,
-      minAffinity: { lu_chenzhou: 78 }
+      minAffinity: { lu_chenzhou: 320 }
     },
     speakerId: 'lu_chenzhou',
     lines: [
@@ -870,9 +886,9 @@ export const CHARACTER_ROUTE_EVENTS: EventDef[] = [
         hint: '个人线圆满完结 · 解锁成就《双星并肩》· 数/物 +4',
         resultText: '你把精装本收进考前必带资料袋，心底因那份清冽又坚定的陪伴而变得前所未有的沉稳。',
         effects: {
-          affinity: { lu_chenzhou: 12 },
+          affinity: { lu_chenzhou: 25 },
           mastery: { math: 4, physics: 4 },
-          stats: { logic: 5, grit: 4 },
+          stats: { logic: 15, grit: 4 },
           vitals: { mood: 15, stress: -12 },
           setFlag: 'route_lu_true_end',
           grantKeepsake: 'ks_final_notes',
@@ -901,11 +917,11 @@ export const CHARACTER_ROUTE_EVENTS: EventDef[] = [
     priority: 30,
     routeCharacterId: 'chen_ran',
     routeChapter: 1,
-    unlockHint: '初中第 15 回合起 · 好感 ≥ 12',
+    unlockHint: '初中第 15 回合起 · 好感 ≥ 25',
     condition: {
       stage: 'middle',
       minTurn: 15,
-      minAffinity: { chen_ran: 12 }
+      minAffinity: { chen_ran: 25 }
     },
     speakerId: 'chen_ran',
     lines: [
@@ -945,9 +961,9 @@ export const CHARACTER_ROUTE_EVENTS: EventDef[] = [
         hint: '好感 +12 · 体育 +5 · 毅力 +3',
         resultText: '冲过终点线的瞬间你顺势靠在双杠上大笑，陈燃甩过来一瓶常温矿泉水，顺手把你写进了跑步搭子名单。',
         effects: {
-          affinity: { chen_ran: 12 },
+          affinity: { chen_ran: 25 },
           mastery: { pe: 5 },
-          stats: { grit: 3, eq: 2 },
+          stats: { grit: 3, eq: 6 },
           vitals: { mood: 8 },
           grantKeepsake: 'ks_wristband_ran',
           setRouteStage: { classmateId: 'chen_ran', stage: 1 }
@@ -961,7 +977,7 @@ export const CHARACTER_ROUTE_EVENTS: EventDef[] = [
         effects: {
           affinity: { chen_ran: 10 },
           mastery: { pe: 3 },
-          stats: { eq: 3, grit: 2 },
+          stats: { eq: 9, grit: 2 },
           vitals: { mood: 8, stress: -5 },
           grantKeepsake: 'ks_wristband_ran',
           setRouteStage: { classmateId: 'chen_ran', stage: 1 }
@@ -978,11 +994,11 @@ export const CHARACTER_ROUTE_EVENTS: EventDef[] = [
     priority: 30,
     routeCharacterId: 'chen_ran',
     routeChapter: 2,
-    unlockHint: '初中第 26 回合起 · 好感 ≥ 28',
+    unlockHint: '初中第 26 回合起 · 好感 ≥ 70',
     condition: {
       stage: 'middle',
       minTurn: 26,
-      minAffinity: { chen_ran: 28 }
+      minAffinity: { chen_ran: 70 }
     },
     speakerId: 'chen_ran',
     lines: [
@@ -1023,9 +1039,9 @@ export const CHARACTER_ROUTE_EVENTS: EventDef[] = [
         hint: '好感 +12 · 信息素养 +3 · 情商 +4 · 心情 +8',
         resultText: '两天后布告栏多了一张极具创意的社团海报，德育处老师看完策划书竟然还赞了一句“很有想法”。',
         effects: {
-          affinity: { chen_ran: 12 },
+          affinity: { chen_ran: 25 },
           mastery: { biology: 2, geography: 2 },
-          stats: { tech: 3, eq: 4 },
+          stats: { tech: 3, eq: 12 },
           vitals: { mood: 8, stress: -6 },
           setRouteStage: { classmateId: 'chen_ran', stage: 2 }
         }
@@ -1038,7 +1054,7 @@ export const CHARACTER_ROUTE_EVENTS: EventDef[] = [
         effects: {
           affinity: { chen_ran: 10 },
           mastery: { chinese: 3 },
-          stats: { eq: 3, tech: 2 },
+          stats: { eq: 9, tech: 2 },
           vitals: { mood: 10, stress: -10 },
           setRouteStage: { classmateId: 'chen_ran', stage: 2 }
         }
@@ -1054,11 +1070,11 @@ export const CHARACTER_ROUTE_EVENTS: EventDef[] = [
     priority: 30,
     routeCharacterId: 'chen_ran',
     routeChapter: 3,
-    unlockHint: '高中第 42 回合起 · 好感 ≥ 45',
+    unlockHint: '高中第 42 回合起 · 好感 ≥ 140',
     condition: {
       stage: 'high',
       minTurn: 42,
-      minAffinity: { chen_ran: 45 }
+      minAffinity: { chen_ran: 140 }
     },
     speakerId: 'chen_ran',
     lines: [
@@ -1100,7 +1116,7 @@ export const CHARACTER_ROUTE_EVENTS: EventDef[] = [
         effects: {
           affinity: { chen_ran: 14 },
           mastery: { pe: 2 },
-          stats: { eq: 4, grit: 3 },
+          stats: { eq: 12, grit: 3 },
           vitals: { mood: 14, stress: -10 },
           setRouteStage: { classmateId: 'chen_ran', stage: 3 }
         }
@@ -1112,7 +1128,7 @@ export const CHARACTER_ROUTE_EVENTS: EventDef[] = [
         resultText: '你帮社团保住了最贵的一套声卡还顺手谈妥了学生会备用赞助，陈燃对你佩服得五体投地。',
         effects: {
           affinity: { chen_ran: 10 },
-          stats: { discipline: 4, logic: 2 },
+          stats: { discipline: 4, logic: 6 },
           money: 120,
           vitals: { mood: 8 },
           setRouteStage: { classmateId: 'chen_ran', stage: 3 }
@@ -1129,11 +1145,11 @@ export const CHARACTER_ROUTE_EVENTS: EventDef[] = [
     priority: 30,
     routeCharacterId: 'chen_ran',
     routeChapter: 4,
-    unlockHint: '高中第 58 回合起 · 好感 ≥ 62',
+    unlockHint: '高中第 58 回合起 · 好感 ≥ 220',
     condition: {
       stage: 'high',
       minTurn: 58,
-      minAffinity: { chen_ran: 62 }
+      minAffinity: { chen_ran: 220 }
     },
     speakerId: 'chen_ran',
     lines: [
@@ -1152,42 +1168,22 @@ export const CHARACTER_ROUTE_EVENTS: EventDef[] = [
         speakerId: 'chen_ran',
         speakerName: '陈燃',
         mood: 'determined',
-        text: '但马上就要冲高三、奔 2030 了。我发现从初一跑道到高一暴雨夜，我所有想炫耀、想吐槽、哪怕狼狈的时候，最想喊的永远是你名字。'
+        text: '马上就要冲高三了。从初一跑道到高一暴雨夜，每次打球或折腾社团，有你在旁边搭手才是最痛快的！'
       },
       {
         speakerId: 'player',
         speakerName: '我',
-        mood: 'shock',
-        text: '陈燃，你这球风平时传得那么快，怎么今天话反而兜起圈子来了？'
+        mood: 'happy',
+        text: '少煽情了陈燃，有你在操场永远不会缺气势，咱们高三也接着一起扛！'
       },
       {
         speakerId: 'chen_ran',
         speakerName: '陈燃',
         mood: 'happy',
-        text: '行，不兜圈子了！不管你选做我这辈子最铁的战友，还是……愿意让我在大学后继续用男朋友的身份照应你，我都听你的！'
+        text: '哈哈痛快！来碰个瓶，说好这辈子都做最铁的好兄弟！'
       }
     ],
     choices: [
-      {
-        id: 'chen_4_romance',
-        label: '“这瓶汽水我接下了，以后你的每场人生赛场我都坐第一排。”',
-        hint: '心动线确认（最多 1 位心动同行者）· 好感 +14 · 心情 +16',
-        condition: { notFlag: 'has_romance_partner' },
-        resultText: '陈燃愣了两秒然后笑得差点跳起来，紧紧把两只汽水瓶碰出清脆一响，晚风里全是橘子甜香。',
-        effects: {
-          affinity: { chen_ran: 14 },
-          stats: { eq: 5, grit: 3 },
-          vitals: { mood: 16, stress: -10 },
-          setFlag: 'has_romance_partner',
-          setRelationMode: { classmateId: 'chen_ran', mode: 'romance' },
-          setRouteStage: { classmateId: 'chen_ran', stage: 4 },
-          groupMessage: {
-            sender: '陈燃',
-            channel: 'dm',
-            content: '刚跑完五公里都还没喘平——今晚谢谢你让我赢下高中最重要的一场球！'
-          }
-        }
-      },
       {
         id: 'chen_4_bestie',
         label: '“当然是一辈子铁搭档！球场和人生中场传球我都随时接得住。”',
@@ -1195,7 +1191,7 @@ export const CHARACTER_ROUTE_EVENTS: EventDef[] = [
         resultText: '陈燃大大方方勾住你肩膀朗声大笑：“必须的！有你这个过命交情的战友在，什么大浪我都不虚！”',
         effects: {
           affinity: { chen_ran: 10 },
-          stats: { eq: 4, grit: 4 },
+          stats: { eq: 12, grit: 4 },
           vitals: { mood: 12, stress: -12 },
           setRelationMode: { classmateId: 'chen_ran', mode: 'bestie' },
           setRouteStage: { classmateId: 'chen_ran', stage: 4 }
@@ -1225,11 +1221,11 @@ export const CHARACTER_ROUTE_EVENTS: EventDef[] = [
     priority: 30,
     routeCharacterId: 'chen_ran',
     routeChapter: 5,
-    unlockHint: '高三第 71 回合起 · 好感 ≥ 76',
+    unlockHint: '高三第 71 回合起 · 好感 ≥ 280',
     condition: {
       stage: 'high',
       minTurn: 71,
-      minAffinity: { chen_ran: 76 }
+      minAffinity: { chen_ran: 320 }
     },
     speakerId: 'chen_ran',
     lines: [
@@ -1269,9 +1265,9 @@ export const CHARACTER_ROUTE_EVENTS: EventDef[] = [
         hint: '个人线圆满完结 · 解锁成就《热血不散场》· 压力清零感',
         resultText: '全班在楼道里自发响起的掌声久久没停，那些曾让你焦头烂额的题海，此刻都变成了滚烫发光的青春记忆。',
         effects: {
-          affinity: { chen_ran: 12 },
+          affinity: { chen_ran: 25 },
           mastery: { pe: 4, biology: 3 },
-          stats: { eq: 5, grit: 5 },
+          stats: { eq: 15, grit: 5 },
           vitals: { mood: 18, stress: -15 },
           setFlag: 'route_chen_true_end',
           grantKeepsake: 'ks_radio_tape',
@@ -1300,11 +1296,11 @@ export const CHARACTER_ROUTE_EVENTS: EventDef[] = [
     priority: 30,
     routeCharacterId: 'su_wanqing',
     routeChapter: 1,
-    unlockHint: '高中第 38 回合起 · 好感 ≥ 12',
+    unlockHint: '高中第 38 回合起 · 好感 ≥ 25',
     condition: {
       stage: 'high',
       minTurn: 38,
-      minAffinity: { su_wanqing: 12 }
+      minAffinity: { su_wanqing: 25 }
     },
     speakerId: 'su_wanqing',
     lines: [
@@ -1345,9 +1341,9 @@ export const CHARACTER_ROUTE_EVENTS: EventDef[] = [
         hint: '好感 +12 · 英语 +4 · 信息素养 +4',
         resultText: '苏晚晴眼里闪过一丝不易察觉的欣喜，工整地在模板第一页附上了三套精选英文新闻摘录。',
         effects: {
-          affinity: { su_wanqing: 12 },
+          affinity: { su_wanqing: 25 },
           mastery: { english: 4 },
-          stats: { tech: 4, logic: 3 },
+          stats: { tech: 4, logic: 9 },
           setRouteStage: { classmateId: 'su_wanqing', stage: 1 }
         }
       },
@@ -1357,9 +1353,9 @@ export const CHARACTER_ROUTE_EVENTS: EventDef[] = [
         hint: '好感 +12 · 英语 +2 · 情商 +4 · 心情 +8',
         resultText: '苏晚晴礼貌却真诚地微笑起来：“好啊，那周末请你指路，我带我最喜欢的那套思考笔记本。”',
         effects: {
-          affinity: { su_wanqing: 12 },
+          affinity: { su_wanqing: 25 },
           mastery: { english: 2 },
-          stats: { eq: 4, tech: 2 },
+          stats: { eq: 12, tech: 2 },
           vitals: { mood: 8 },
           setRouteStage: { classmateId: 'su_wanqing', stage: 1 }
         }
@@ -1375,11 +1371,11 @@ export const CHARACTER_ROUTE_EVENTS: EventDef[] = [
     priority: 30,
     routeCharacterId: 'su_wanqing',
     routeChapter: 2,
-    unlockHint: '高中第 45 回合起 · 好感 ≥ 28',
+    unlockHint: '高中第 45 回合起 · 好感 ≥ 70',
     condition: {
       stage: 'high',
       minTurn: 45,
-      minAffinity: { su_wanqing: 28 }
+      minAffinity: { su_wanqing: 65 }
     },
     speakerId: 'su_wanqing',
     lines: [
@@ -1422,7 +1418,7 @@ export const CHARACTER_ROUTE_EVENTS: EventDef[] = [
         effects: {
           affinity: { su_wanqing: 14 },
           mastery: { english: 4, politics: 4 },
-          stats: { logic: 4, eq: 3 },
+          stats: { logic: 12, eq: 9 },
           vitals: { mood: 10 },
           setRouteStage: { classmateId: 'su_wanqing', stage: 2 }
         }
@@ -1433,9 +1429,9 @@ export const CHARACTER_ROUTE_EVENTS: EventDef[] = [
         hint: '好感 +12 · 政治/历史 +3 · 压力 -8',
         resultText: '卸下必须完美的包袱后，苏晚晴在场上发挥得从容笃定，赛后特意向你分享了一直不敢告诉别人的真实想法。',
         effects: {
-          affinity: { su_wanqing: 12 },
+          affinity: { su_wanqing: 25 },
           mastery: { politics: 3, history: 3 },
-          stats: { grit: 3, eq: 4 },
+          stats: { grit: 3, eq: 12 },
           vitals: { stress: -8, mood: 10 },
           setRouteStage: { classmateId: 'su_wanqing', stage: 2 }
         }
@@ -1451,11 +1447,11 @@ export const CHARACTER_ROUTE_EVENTS: EventDef[] = [
     priority: 30,
     routeCharacterId: 'su_wanqing',
     routeChapter: 3,
-    unlockHint: '高中第 53 回合起 · 好感 ≥ 46',
+    unlockHint: '高中第 53 回合起 · 好感 ≥ 140',
     condition: {
       stage: 'high',
       minTurn: 53,
-      minAffinity: { su_wanqing: 46 }
+      minAffinity: { su_wanqing: 120 }
     },
     speakerId: 'su_wanqing',
     lines: [
@@ -1498,7 +1494,7 @@ export const CHARACTER_ROUTE_EVENTS: EventDef[] = [
         effects: {
           affinity: { su_wanqing: 14 },
           mastery: { politics: 3, english: 2 },
-          stats: { logic: 4, discipline: 3 },
+          stats: { logic: 12, discipline: 3 },
           vitals: { mood: 10, stress: -6 },
           setRouteStage: { classmateId: 'su_wanqing', stage: 3 }
         }
@@ -1510,7 +1506,7 @@ export const CHARACTER_ROUTE_EVENTS: EventDef[] = [
         resultText: '窗外雨声细密，苏晚晴轻声说了句“谢谢”，紧绷许久的肩膀终于慢慢放松下来。',
         effects: {
           affinity: { su_wanqing: 14 },
-          stats: { eq: 4, grit: 3 },
+          stats: { eq: 12, grit: 3 },
           vitals: { stress: -12, mood: 12 },
           setRouteStage: { classmateId: 'su_wanqing', stage: 3 }
         }
@@ -1526,11 +1522,11 @@ export const CHARACTER_ROUTE_EVENTS: EventDef[] = [
     priority: 30,
     routeCharacterId: 'su_wanqing',
     routeChapter: 4,
-    unlockHint: '高中第 62 回合起 · 好感 ≥ 64',
+    unlockHint: '高中第 62 回合起 · 好感 ≥ 220',
     condition: {
       stage: 'high',
       minTurn: 62,
-      minAffinity: { su_wanqing: 64 }
+      minAffinity: { su_wanqing: 190 }
     },
     speakerId: 'su_wanqing',
     lines: [
@@ -1561,22 +1557,22 @@ export const CHARACTER_ROUTE_EVENTS: EventDef[] = [
     choices: [
       {
         id: 'su_4_romance',
-        label: '“我也想成为你计划里最温暖的那个变量——2030 年，我们一起出发。”',
-        hint: '心动线确认（最多 1 位心动同行者）· 好感 +14 · 心情 +15',
+        label: '“我想成为你计划里最温暖的变量——现在就向你正式表白。”',
+        hint: '开启正式表白仪式（表白加成 +28%）· 好感 +14 · 心情 +15',
         condition: { notFlag: 'has_romance_partner' },
-        resultText: '向来从容的苏晚晴瞬间泛起淡淡红晕，微笑着把书签露出的那端转到朝向你的方向：“那这个变量，我就设为永久常量了。”',
+        resultText: '向来从容的苏晚晴瞬间泛起淡淡红晕，接过你准备好的话头，含笑看着你：“好，我听着呢。”',
         effects: {
           affinity: { su_wanqing: 14 },
-          stats: { eq: 4, logic: 4 },
+          vindicateStoryBonus: { su_wanqing: 0.28 },
+          stats: { eq: 12, logic: 12 },
           vitals: { mood: 15, stress: -8 },
-          setFlag: 'has_romance_partner',
-          setRelationMode: { classmateId: 'su_wanqing', mode: 'romance' },
+          promptConfessionId: 'su_wanqing',
           grantKeepsake: 'ks_lighthouse_mark',
           setRouteStage: { classmateId: 'su_wanqing', stage: 4 },
           groupMessage: {
             sender: '苏晚晴',
             channel: 'dm',
-            content: '那枚灯塔书签就交给你保管了。今晚早点休息，明天一起迎向百日冲刺。'
+            content: '那枚灯塔书签交给你保管了，我也在等你的正式答卷。'
           }
         }
       },
@@ -1588,7 +1584,7 @@ export const CHARACTER_ROUTE_EVENTS: EventDef[] = [
         effects: {
           affinity: { su_wanqing: 10 },
           mastery: { english: 3 },
-          stats: { tech: 4, logic: 3 },
+          stats: { tech: 4, logic: 9 },
           vitals: { mood: 10 },
           setRelationMode: { classmateId: 'su_wanqing', mode: 'bestie' },
           grantKeepsake: 'ks_lighthouse_mark',
@@ -1603,7 +1599,7 @@ export const CHARACTER_ROUTE_EVENTS: EventDef[] = [
         effects: {
           affinity: { su_wanqing: 6 },
           mastery: { english: 3, politics: 3 },
-          stats: { discipline: 3, logic: 3 },
+          stats: { discipline: 3, logic: 9 },
           setRelationMode: { classmateId: 'su_wanqing', mode: 'bestie' },
           grantKeepsake: 'ks_lighthouse_mark',
           setRouteStage: { classmateId: 'su_wanqing', stage: 4 }
@@ -1620,11 +1616,11 @@ export const CHARACTER_ROUTE_EVENTS: EventDef[] = [
     priority: 30,
     routeCharacterId: 'su_wanqing',
     routeChapter: 5,
-    unlockHint: '高三第 72 回合起 · 好感 ≥ 78',
+    unlockHint: '高三第 72 回合起 · 好感 ≥ 320',
     condition: {
       stage: 'high',
       minTurn: 72,
-      minAffinity: { su_wanqing: 78 }
+      minAffinity: { su_wanqing: 280 }
     },
     speakerId: 'su_wanqing',
     lines: [
@@ -1665,9 +1661,9 @@ export const CHARACTER_ROUTE_EVENTS: EventDef[] = [
         hint: '个人线圆满完结 · 解锁成就《理性与微光》· 英/政 +4',
         resultText: '广玉兰清香扑鼻而来，苏晚晴向你伸出手轻轻一握，既是从容告别高中岁月，也是正式接通下一段星辰征途。',
         effects: {
-          affinity: { su_wanqing: 12 },
+          affinity: { su_wanqing: 25 },
           mastery: { english: 4, politics: 4 },
-          stats: { logic: 4, tech: 4, eq: 3 },
+          stats: { logic: 12, tech: 4, eq: 9 },
           vitals: { mood: 15, stress: -12 },
           setFlag: 'route_su_true_end',
           grantKeepsake: 'ks_letter_2030',
@@ -1679,6 +1675,1179 @@ export const CHARACTER_ROUTE_EVENTS: EventDef[] = [
             tag: '2030 备忘',
             content: '写完给 2030 的两页纸。感谢这一程帮我校准过航向的同行者，考场见真章。'
           }
+        }
+      }
+    ]
+  }
+,
+  {
+    id: 'route_h3_1',
+    title: '【预留】女角色·第 1 幕',
+    stage: 'middle',
+    sceneTag: '待补充场景',
+    location: 'playground',
+    once: true,
+    priority: 25,
+    routeCharacterId: 'heroine_3',
+    routeChapter: 1,
+    unlockHint: '第 14 回合起 · 好感 ≥ 30（剧情/立绘待补充）',
+    condition: {
+      minTurn: 14,
+      minAffinity: { heroine_3: 30 }
+    },
+    speakerId: 'heroine_3',
+    lines: [
+      {
+        speakerId: 'narrator',
+        speakerName: '旁白',
+        text: '【预留人物剧情位】这里是该角色第 1 幕个人剧情的标准接口位置。'
+      },
+      {
+        speakerId: 'heroine_3',
+        speakerName: '待定女角色',
+        mood: 'happy',
+        text: '未来的某一天，属于我们的故事与专属 CG 就会填满这里！'
+      },
+      {
+        speakerId: 'player',
+        speakerName: '我',
+        mood: 'normal',
+        text: '先记下这一页的相遇，期待后续补完更多日常与心事。'
+      },
+      {
+        speakerId: 'heroine_3',
+        speakerName: '待定女角色',
+        mood: 'normal',
+        text: '（第 1 幕触发与关系推进已全部就绪，选择下方即可推进。）'
+      }
+    ],
+    choices: [
+      {
+        id: 'h3_1_next',
+        label: '推进第 1 幕预留剧情（待补写）',
+        hint: '好感 +10 · 情商 +8',
+        resultText: '（已记录第 1 幕互动占位，后续可随时替换为正式剧本与 CG。）',
+        effects: {
+          affinity: { heroine_3: 10 },
+          stats: { eq: 8 },
+          vitals: { mood: 8 },
+          setRouteStage: { classmateId: 'heroine_3', stage: 1 }
+        }
+      }
+    ]
+  },
+  {
+    id: 'route_h3_2',
+    title: '【预留】女角色·第 2 幕',
+    stage: 'middle',
+    sceneTag: '待补充场景',
+    location: 'playground',
+    once: true,
+    priority: 25,
+    routeCharacterId: 'heroine_3',
+    routeChapter: 2,
+    unlockHint: '第 24 回合起 · 好感 ≥ 80（剧情/立绘待补充）',
+    condition: {
+      minTurn: 24,
+      minAffinity: { heroine_3: 80 }
+    },
+    speakerId: 'heroine_3',
+    lines: [
+      {
+        speakerId: 'narrator',
+        speakerName: '旁白',
+        text: '【预留人物剧情位】这里是该角色第 2 幕个人剧情的标准接口位置。'
+      },
+      {
+        speakerId: 'heroine_3',
+        speakerName: '待定女角色',
+        mood: 'happy',
+        text: '未来的某一天，属于我们的故事与专属 CG 就会填满这里！'
+      },
+      {
+        speakerId: 'player',
+        speakerName: '我',
+        mood: 'normal',
+        text: '先记下这一页的相遇，期待后续补完更多日常与心事。'
+      },
+      {
+        speakerId: 'heroine_3',
+        speakerName: '待定女角色',
+        mood: 'normal',
+        text: '（第 2 幕触发与关系推进已全部就绪，选择下方即可推进。）'
+      }
+    ],
+    choices: [
+      {
+        id: 'h3_2_next',
+        label: '推进第 2 幕预留剧情（待补写）',
+        hint: '好感 +10 · 情商 +8',
+        resultText: '（已记录第 2 幕互动占位，后续可随时替换为正式剧本与 CG。）',
+        effects: {
+          affinity: { heroine_3: 10 },
+          stats: { eq: 8 },
+          vitals: { mood: 8 },
+          setRouteStage: { classmateId: 'heroine_3', stage: 2 }
+        }
+      }
+    ]
+  },
+  {
+    id: 'route_h3_3',
+    title: '【预留】女角色·第 3 幕',
+    stage: 'middle',
+    sceneTag: '待补充场景',
+    location: 'playground',
+    once: true,
+    priority: 25,
+    routeCharacterId: 'heroine_3',
+    routeChapter: 3,
+    unlockHint: '第 34 回合起 · 好感 ≥ 150（剧情/立绘待补充）',
+    condition: {
+      minTurn: 34,
+      minAffinity: { heroine_3: 150 }
+    },
+    speakerId: 'heroine_3',
+    lines: [
+      {
+        speakerId: 'narrator',
+        speakerName: '旁白',
+        text: '【预留人物剧情位】这里是该角色第 3 幕个人剧情的标准接口位置。'
+      },
+      {
+        speakerId: 'heroine_3',
+        speakerName: '待定女角色',
+        mood: 'happy',
+        text: '未来的某一天，属于我们的故事与专属 CG 就会填满这里！'
+      },
+      {
+        speakerId: 'player',
+        speakerName: '我',
+        mood: 'normal',
+        text: '先记下这一页的相遇，期待后续补完更多日常与心事。'
+      },
+      {
+        speakerId: 'heroine_3',
+        speakerName: '待定女角色',
+        mood: 'normal',
+        text: '（第 3 幕触发与关系推进已全部就绪，选择下方即可推进。）'
+      }
+    ],
+    choices: [
+      {
+        id: 'h3_3_next',
+        label: '推进第 3 幕预留剧情（待补写）',
+        hint: '好感 +10 · 情商 +8',
+        resultText: '（已记录第 3 幕互动占位，后续可随时替换为正式剧本与 CG。）',
+        effects: {
+          affinity: { heroine_3: 10 },
+          stats: { eq: 8 },
+          vitals: { mood: 8 },
+          setRouteStage: { classmateId: 'heroine_3', stage: 3 }
+        }
+      }
+    ]
+  },
+  {
+    id: 'route_h3_4',
+    title: '【预留】女角色·第 4 幕',
+    stage: 'high',
+    sceneTag: '待补充场景',
+    location: 'playground',
+    once: true,
+    priority: 25,
+    routeCharacterId: 'heroine_3',
+    routeChapter: 4,
+    unlockHint: '第 52 回合起 · 好感 ≥ 230（剧情/立绘待补充）',
+    condition: {
+      minTurn: 52,
+      minAffinity: { heroine_3: 230 }
+    },
+    speakerId: 'heroine_3',
+    lines: [
+      {
+        speakerId: 'narrator',
+        speakerName: '旁白',
+        text: '【预留人物剧情位】这里是该角色第 4 幕个人剧情的标准接口位置。'
+      },
+      {
+        speakerId: 'heroine_3',
+        speakerName: '待定女角色',
+        mood: 'happy',
+        text: '未来的某一天，属于我们的故事与专属 CG 就会填满这里！'
+      },
+      {
+        speakerId: 'player',
+        speakerName: '我',
+        mood: 'normal',
+        text: '先记下这一页的相遇，期待后续补完更多日常与心事。'
+      },
+      {
+        speakerId: 'heroine_3',
+        speakerName: '待定女角色',
+        mood: 'normal',
+        text: '（第 4 幕触发与关系推进已全部就绪，选择下方即可推进。）'
+      }
+    ],
+    choices: [
+      {
+        id: 'h3_4_romance',
+        label: '【预留表白触发】正式向她表达心意（待补写台词）',
+        hint: '开启正式表白仪式 · 好感 +12',
+        condition: { notFlag: 'has_romance_partner' },
+        resultText: '（预留女角色第四幕表白剧情占位，后续可直接填入定制台词。）',
+        effects: {
+          affinity: { heroine_3: 12 },
+          vindicateStoryBonus: { heroine_3: 0.25 },
+          promptConfessionId: 'heroine_3',
+          setRouteStage: { classmateId: 'heroine_3', stage: 4 }
+        }
+      },
+      {
+        id: 'h3_4_bestie',
+        label: '【预留挚友线】保持一生挚友约定（待补写台词）',
+        hint: '确认挚友关系 · 好感 +10 · 情商 +12',
+        resultText: '（预留女角色第四幕挚友剧情占位，后续可直接填入定制台词。）',
+        effects: {
+          affinity: { heroine_3: 10 },
+          stats: { eq: 12 },
+          setRelationMode: { classmateId: 'heroine_3', mode: 'bestie' },
+          setRouteStage: { classmateId: 'heroine_3', stage: 4 }
+        }
+      }
+    ]
+  },
+  {
+    id: 'route_h3_5',
+    title: '【预留】女角色·第 5 幕',
+    stage: 'high',
+    sceneTag: '待补充场景',
+    location: 'playground',
+    once: true,
+    priority: 25,
+    routeCharacterId: 'heroine_3',
+    routeChapter: 5,
+    unlockHint: '第 68 回合起 · 好感 ≥ 340（剧情/立绘待补充）',
+    condition: {
+      minTurn: 68,
+      minAffinity: { heroine_3: 340 }
+    },
+    speakerId: 'heroine_3',
+    lines: [
+      {
+        speakerId: 'narrator',
+        speakerName: '旁白',
+        text: '【预留人物剧情位】这里是该角色第 5 幕个人剧情的标准接口位置。'
+      },
+      {
+        speakerId: 'heroine_3',
+        speakerName: '待定女角色',
+        mood: 'happy',
+        text: '未来的某一天，属于我们的故事与专属 CG 就会填满这里！'
+      },
+      {
+        speakerId: 'player',
+        speakerName: '我',
+        mood: 'normal',
+        text: '先记下这一页的相遇，期待后续补完更多日常与心事。'
+      },
+      {
+        speakerId: 'heroine_3',
+        speakerName: '待定女角色',
+        mood: 'normal',
+        text: '（第 5 幕触发与关系推进已全部就绪，选择下方即可推进。）'
+      }
+    ],
+    choices: [
+      {
+        id: 'h3_5_next',
+        label: '推进第 5 幕预留剧情（待补写）',
+        hint: '好感 +10 · 情商 +8',
+        resultText: '（已记录第 5 幕互动占位，后续可随时替换为正式剧本与 CG。）',
+        effects: {
+          affinity: { heroine_3: 10 },
+          stats: { eq: 8 },
+          vitals: { mood: 8 },
+          setRouteStage: { classmateId: 'heroine_3', stage: 5 }
+        }
+      }
+    ]
+  },
+  {
+    id: 'route_h4_1',
+    title: '【预留】女角色·第 1 幕',
+    stage: 'middle',
+    sceneTag: '待补充场景',
+    location: 'library',
+    once: true,
+    priority: 25,
+    routeCharacterId: 'heroine_4',
+    routeChapter: 1,
+    unlockHint: '第 15 回合起 · 好感 ≥ 30（剧情/立绘待补充）',
+    condition: {
+      minTurn: 15,
+      minAffinity: { heroine_4: 30 }
+    },
+    speakerId: 'heroine_4',
+    lines: [
+      {
+        speakerId: 'narrator',
+        speakerName: '旁白',
+        text: '【预留人物剧情位】这里是该角色第 1 幕个人剧情的标准接口位置。'
+      },
+      {
+        speakerId: 'heroine_4',
+        speakerName: '待定女角色',
+        mood: 'happy',
+        text: '未来的某一天，属于我们的故事与专属 CG 就会填满这里！'
+      },
+      {
+        speakerId: 'player',
+        speakerName: '我',
+        mood: 'normal',
+        text: '先记下这一页的相遇，期待后续补完更多日常与心事。'
+      },
+      {
+        speakerId: 'heroine_4',
+        speakerName: '待定女角色',
+        mood: 'normal',
+        text: '（第 1 幕触发与关系推进已全部就绪，选择下方即可推进。）'
+      }
+    ],
+    choices: [
+      {
+        id: 'h4_1_next',
+        label: '推进第 1 幕预留剧情（待补写）',
+        hint: '好感 +10 · 情商 +8',
+        resultText: '（已记录第 1 幕互动占位，后续可随时替换为正式剧本与 CG。）',
+        effects: {
+          affinity: { heroine_4: 10 },
+          stats: { eq: 8 },
+          vitals: { mood: 8 },
+          setRouteStage: { classmateId: 'heroine_4', stage: 1 }
+        }
+      }
+    ]
+  },
+  {
+    id: 'route_h4_2',
+    title: '【预留】女角色·第 2 幕',
+    stage: 'middle',
+    sceneTag: '待补充场景',
+    location: 'library',
+    once: true,
+    priority: 25,
+    routeCharacterId: 'heroine_4',
+    routeChapter: 2,
+    unlockHint: '第 25 回合起 · 好感 ≥ 80（剧情/立绘待补充）',
+    condition: {
+      minTurn: 25,
+      minAffinity: { heroine_4: 80 }
+    },
+    speakerId: 'heroine_4',
+    lines: [
+      {
+        speakerId: 'narrator',
+        speakerName: '旁白',
+        text: '【预留人物剧情位】这里是该角色第 2 幕个人剧情的标准接口位置。'
+      },
+      {
+        speakerId: 'heroine_4',
+        speakerName: '待定女角色',
+        mood: 'happy',
+        text: '未来的某一天，属于我们的故事与专属 CG 就会填满这里！'
+      },
+      {
+        speakerId: 'player',
+        speakerName: '我',
+        mood: 'normal',
+        text: '先记下这一页的相遇，期待后续补完更多日常与心事。'
+      },
+      {
+        speakerId: 'heroine_4',
+        speakerName: '待定女角色',
+        mood: 'normal',
+        text: '（第 2 幕触发与关系推进已全部就绪，选择下方即可推进。）'
+      }
+    ],
+    choices: [
+      {
+        id: 'h4_2_next',
+        label: '推进第 2 幕预留剧情（待补写）',
+        hint: '好感 +10 · 情商 +8',
+        resultText: '（已记录第 2 幕互动占位，后续可随时替换为正式剧本与 CG。）',
+        effects: {
+          affinity: { heroine_4: 10 },
+          stats: { eq: 8 },
+          vitals: { mood: 8 },
+          setRouteStage: { classmateId: 'heroine_4', stage: 2 }
+        }
+      }
+    ]
+  },
+  {
+    id: 'route_h4_3',
+    title: '【预留】女角色·第 3 幕',
+    stage: 'middle',
+    sceneTag: '待补充场景',
+    location: 'library',
+    once: true,
+    priority: 25,
+    routeCharacterId: 'heroine_4',
+    routeChapter: 3,
+    unlockHint: '第 35 回合起 · 好感 ≥ 150（剧情/立绘待补充）',
+    condition: {
+      minTurn: 35,
+      minAffinity: { heroine_4: 150 }
+    },
+    speakerId: 'heroine_4',
+    lines: [
+      {
+        speakerId: 'narrator',
+        speakerName: '旁白',
+        text: '【预留人物剧情位】这里是该角色第 3 幕个人剧情的标准接口位置。'
+      },
+      {
+        speakerId: 'heroine_4',
+        speakerName: '待定女角色',
+        mood: 'happy',
+        text: '未来的某一天，属于我们的故事与专属 CG 就会填满这里！'
+      },
+      {
+        speakerId: 'player',
+        speakerName: '我',
+        mood: 'normal',
+        text: '先记下这一页的相遇，期待后续补完更多日常与心事。'
+      },
+      {
+        speakerId: 'heroine_4',
+        speakerName: '待定女角色',
+        mood: 'normal',
+        text: '（第 3 幕触发与关系推进已全部就绪，选择下方即可推进。）'
+      }
+    ],
+    choices: [
+      {
+        id: 'h4_3_next',
+        label: '推进第 3 幕预留剧情（待补写）',
+        hint: '好感 +10 · 情商 +8',
+        resultText: '（已记录第 3 幕互动占位，后续可随时替换为正式剧本与 CG。）',
+        effects: {
+          affinity: { heroine_4: 10 },
+          stats: { eq: 8 },
+          vitals: { mood: 8 },
+          setRouteStage: { classmateId: 'heroine_4', stage: 3 }
+        }
+      }
+    ]
+  },
+  {
+    id: 'route_h4_4',
+    title: '【预留】女角色·第 4 幕',
+    stage: 'high',
+    sceneTag: '待补充场景',
+    location: 'library',
+    once: true,
+    priority: 25,
+    routeCharacterId: 'heroine_4',
+    routeChapter: 4,
+    unlockHint: '第 53 回合起 · 好感 ≥ 230（剧情/立绘待补充）',
+    condition: {
+      minTurn: 53,
+      minAffinity: { heroine_4: 230 }
+    },
+    speakerId: 'heroine_4',
+    lines: [
+      {
+        speakerId: 'narrator',
+        speakerName: '旁白',
+        text: '【预留人物剧情位】这里是该角色第 4 幕个人剧情的标准接口位置。'
+      },
+      {
+        speakerId: 'heroine_4',
+        speakerName: '待定女角色',
+        mood: 'happy',
+        text: '未来的某一天，属于我们的故事与专属 CG 就会填满这里！'
+      },
+      {
+        speakerId: 'player',
+        speakerName: '我',
+        mood: 'normal',
+        text: '先记下这一页的相遇，期待后续补完更多日常与心事。'
+      },
+      {
+        speakerId: 'heroine_4',
+        speakerName: '待定女角色',
+        mood: 'normal',
+        text: '（第 4 幕触发与关系推进已全部就绪，选择下方即可推进。）'
+      }
+    ],
+    choices: [
+      {
+        id: 'h4_4_romance',
+        label: '【预留表白触发】正式向她表达心意（待补写台词）',
+        hint: '开启正式表白仪式 · 好感 +12',
+        condition: { notFlag: 'has_romance_partner' },
+        resultText: '（预留女角色第四幕表白剧情占位，后续可直接填入定制台词。）',
+        effects: {
+          affinity: { heroine_4: 12 },
+          vindicateStoryBonus: { heroine_4: 0.25 },
+          promptConfessionId: 'heroine_4',
+          setRouteStage: { classmateId: 'heroine_4', stage: 4 }
+        }
+      },
+      {
+        id: 'h4_4_bestie',
+        label: '【预留挚友线】保持一生挚友约定（待补写台词）',
+        hint: '确认挚友关系 · 好感 +10 · 情商 +12',
+        resultText: '（预留女角色第四幕挚友剧情占位，后续可直接填入定制台词。）',
+        effects: {
+          affinity: { heroine_4: 10 },
+          stats: { eq: 12 },
+          setRelationMode: { classmateId: 'heroine_4', mode: 'bestie' },
+          setRouteStage: { classmateId: 'heroine_4', stage: 4 }
+        }
+      }
+    ]
+  },
+  {
+    id: 'route_h4_5',
+    title: '【预留】女角色·第 5 幕',
+    stage: 'high',
+    sceneTag: '待补充场景',
+    location: 'library',
+    once: true,
+    priority: 25,
+    routeCharacterId: 'heroine_4',
+    routeChapter: 5,
+    unlockHint: '第 69 回合起 · 好感 ≥ 340（剧情/立绘待补充）',
+    condition: {
+      minTurn: 69,
+      minAffinity: { heroine_4: 340 }
+    },
+    speakerId: 'heroine_4',
+    lines: [
+      {
+        speakerId: 'narrator',
+        speakerName: '旁白',
+        text: '【预留人物剧情位】这里是该角色第 5 幕个人剧情的标准接口位置。'
+      },
+      {
+        speakerId: 'heroine_4',
+        speakerName: '待定女角色',
+        mood: 'happy',
+        text: '未来的某一天，属于我们的故事与专属 CG 就会填满这里！'
+      },
+      {
+        speakerId: 'player',
+        speakerName: '我',
+        mood: 'normal',
+        text: '先记下这一页的相遇，期待后续补完更多日常与心事。'
+      },
+      {
+        speakerId: 'heroine_4',
+        speakerName: '待定女角色',
+        mood: 'normal',
+        text: '（第 5 幕触发与关系推进已全部就绪，选择下方即可推进。）'
+      }
+    ],
+    choices: [
+      {
+        id: 'h4_5_next',
+        label: '推进第 5 幕预留剧情（待补写）',
+        hint: '好感 +10 · 情商 +8',
+        resultText: '（已记录第 5 幕互动占位，后续可随时替换为正式剧本与 CG。）',
+        effects: {
+          affinity: { heroine_4: 10 },
+          stats: { eq: 8 },
+          vitals: { mood: 8 },
+          setRouteStage: { classmateId: 'heroine_4', stage: 5 }
+        }
+      }
+    ]
+  },
+  {
+    id: 'route_h5_1',
+    title: '【预留】女角色·第 1 幕',
+    stage: 'high',
+    sceneTag: '待补充场景',
+    location: 'street',
+    once: true,
+    priority: 25,
+    routeCharacterId: 'heroine_5',
+    routeChapter: 1,
+    unlockHint: '第 39 回合起 · 好感 ≥ 25（剧情/立绘待补充）',
+    condition: {
+      minTurn: 39,
+      minAffinity: { heroine_5: 25 }
+    },
+    speakerId: 'heroine_5',
+    lines: [
+      {
+        speakerId: 'narrator',
+        speakerName: '旁白',
+        text: '【预留人物剧情位】这里是该角色第 1 幕个人剧情的标准接口位置。'
+      },
+      {
+        speakerId: 'heroine_5',
+        speakerName: '待定女角色',
+        mood: 'happy',
+        text: '未来的某一天，属于我们的故事与专属 CG 就会填满这里！'
+      },
+      {
+        speakerId: 'player',
+        speakerName: '我',
+        mood: 'normal',
+        text: '先记下这一页的相遇，期待后续补完更多日常与心事。'
+      },
+      {
+        speakerId: 'heroine_5',
+        speakerName: '待定女角色',
+        mood: 'normal',
+        text: '（第 1 幕触发与关系推进已全部就绪，选择下方即可推进。）'
+      }
+    ],
+    choices: [
+      {
+        id: 'h5_1_next',
+        label: '推进第 1 幕预留剧情（待补写）',
+        hint: '好感 +10 · 情商 +8',
+        resultText: '（已记录第 1 幕互动占位，后续可随时替换为正式剧本与 CG。）',
+        effects: {
+          affinity: { heroine_5: 10 },
+          stats: { eq: 8 },
+          vitals: { mood: 8 },
+          setRouteStage: { classmateId: 'heroine_5', stage: 1 }
+        }
+      }
+    ]
+  },
+  {
+    id: 'route_h5_2',
+    title: '【预留】女角色·第 2 幕',
+    stage: 'high',
+    sceneTag: '待补充场景',
+    location: 'street',
+    once: true,
+    priority: 25,
+    routeCharacterId: 'heroine_5',
+    routeChapter: 2,
+    unlockHint: '第 47 回合起 · 好感 ≥ 65（剧情/立绘待补充）',
+    condition: {
+      minTurn: 47,
+      minAffinity: { heroine_5: 65 }
+    },
+    speakerId: 'heroine_5',
+    lines: [
+      {
+        speakerId: 'narrator',
+        speakerName: '旁白',
+        text: '【预留人物剧情位】这里是该角色第 2 幕个人剧情的标准接口位置。'
+      },
+      {
+        speakerId: 'heroine_5',
+        speakerName: '待定女角色',
+        mood: 'happy',
+        text: '未来的某一天，属于我们的故事与专属 CG 就会填满这里！'
+      },
+      {
+        speakerId: 'player',
+        speakerName: '我',
+        mood: 'normal',
+        text: '先记下这一页的相遇，期待后续补完更多日常与心事。'
+      },
+      {
+        speakerId: 'heroine_5',
+        speakerName: '待定女角色',
+        mood: 'normal',
+        text: '（第 2 幕触发与关系推进已全部就绪，选择下方即可推进。）'
+      }
+    ],
+    choices: [
+      {
+        id: 'h5_2_next',
+        label: '推进第 2 幕预留剧情（待补写）',
+        hint: '好感 +10 · 情商 +8',
+        resultText: '（已记录第 2 幕互动占位，后续可随时替换为正式剧本与 CG。）',
+        effects: {
+          affinity: { heroine_5: 10 },
+          stats: { eq: 8 },
+          vitals: { mood: 8 },
+          setRouteStage: { classmateId: 'heroine_5', stage: 2 }
+        }
+      }
+    ]
+  },
+  {
+    id: 'route_h5_3',
+    title: '【预留】女角色·第 3 幕',
+    stage: 'high',
+    sceneTag: '待补充场景',
+    location: 'street',
+    once: true,
+    priority: 25,
+    routeCharacterId: 'heroine_5',
+    routeChapter: 3,
+    unlockHint: '第 56 回合起 · 好感 ≥ 120（剧情/立绘待补充）',
+    condition: {
+      minTurn: 56,
+      minAffinity: { heroine_5: 120 }
+    },
+    speakerId: 'heroine_5',
+    lines: [
+      {
+        speakerId: 'narrator',
+        speakerName: '旁白',
+        text: '【预留人物剧情位】这里是该角色第 3 幕个人剧情的标准接口位置。'
+      },
+      {
+        speakerId: 'heroine_5',
+        speakerName: '待定女角色',
+        mood: 'happy',
+        text: '未来的某一天，属于我们的故事与专属 CG 就会填满这里！'
+      },
+      {
+        speakerId: 'player',
+        speakerName: '我',
+        mood: 'normal',
+        text: '先记下这一页的相遇，期待后续补完更多日常与心事。'
+      },
+      {
+        speakerId: 'heroine_5',
+        speakerName: '待定女角色',
+        mood: 'normal',
+        text: '（第 3 幕触发与关系推进已全部就绪，选择下方即可推进。）'
+      }
+    ],
+    choices: [
+      {
+        id: 'h5_3_next',
+        label: '推进第 3 幕预留剧情（待补写）',
+        hint: '好感 +10 · 情商 +8',
+        resultText: '（已记录第 3 幕互动占位，后续可随时替换为正式剧本与 CG。）',
+        effects: {
+          affinity: { heroine_5: 10 },
+          stats: { eq: 8 },
+          vitals: { mood: 8 },
+          setRouteStage: { classmateId: 'heroine_5', stage: 3 }
+        }
+      }
+    ]
+  },
+  {
+    id: 'route_h5_4',
+    title: '【预留】女角色·第 4 幕',
+    stage: 'high',
+    sceneTag: '待补充场景',
+    location: 'street',
+    once: true,
+    priority: 25,
+    routeCharacterId: 'heroine_5',
+    routeChapter: 4,
+    unlockHint: '第 63 回合起 · 好感 ≥ 190（剧情/立绘待补充）',
+    condition: {
+      minTurn: 63,
+      minAffinity: { heroine_5: 190 }
+    },
+    speakerId: 'heroine_5',
+    lines: [
+      {
+        speakerId: 'narrator',
+        speakerName: '旁白',
+        text: '【预留人物剧情位】这里是该角色第 4 幕个人剧情的标准接口位置。'
+      },
+      {
+        speakerId: 'heroine_5',
+        speakerName: '待定女角色',
+        mood: 'happy',
+        text: '未来的某一天，属于我们的故事与专属 CG 就会填满这里！'
+      },
+      {
+        speakerId: 'player',
+        speakerName: '我',
+        mood: 'normal',
+        text: '先记下这一页的相遇，期待后续补完更多日常与心事。'
+      },
+      {
+        speakerId: 'heroine_5',
+        speakerName: '待定女角色',
+        mood: 'normal',
+        text: '（第 4 幕触发与关系推进已全部就绪，选择下方即可推进。）'
+      }
+    ],
+    choices: [
+      {
+        id: 'h5_4_romance',
+        label: '【预留表白触发】正式向她表达心意（待补写台词）',
+        hint: '开启正式表白仪式 · 好感 +12',
+        condition: { notFlag: 'has_romance_partner' },
+        resultText: '（预留女角色第四幕表白剧情占位，后续可直接填入定制台词。）',
+        effects: {
+          affinity: { heroine_5: 12 },
+          vindicateStoryBonus: { heroine_5: 0.25 },
+          promptConfessionId: 'heroine_5',
+          setRouteStage: { classmateId: 'heroine_5', stage: 4 }
+        }
+      },
+      {
+        id: 'h5_4_bestie',
+        label: '【预留挚友线】保持一生挚友约定（待补写台词）',
+        hint: '确认挚友关系 · 好感 +10 · 情商 +12',
+        resultText: '（预留女角色第四幕挚友剧情占位，后续可直接填入定制台词。）',
+        effects: {
+          affinity: { heroine_5: 10 },
+          stats: { eq: 12 },
+          setRelationMode: { classmateId: 'heroine_5', mode: 'bestie' },
+          setRouteStage: { classmateId: 'heroine_5', stage: 4 }
+        }
+      }
+    ]
+  },
+  {
+    id: 'route_h5_5',
+    title: '【预留】女角色·第 5 幕',
+    stage: 'high',
+    sceneTag: '待补充场景',
+    location: 'street',
+    once: true,
+    priority: 25,
+    routeCharacterId: 'heroine_5',
+    routeChapter: 5,
+    unlockHint: '第 72 回合起 · 好感 ≥ 280（剧情/立绘待补充）',
+    condition: {
+      minTurn: 72,
+      minAffinity: { heroine_5: 280 }
+    },
+    speakerId: 'heroine_5',
+    lines: [
+      {
+        speakerId: 'narrator',
+        speakerName: '旁白',
+        text: '【预留人物剧情位】这里是该角色第 5 幕个人剧情的标准接口位置。'
+      },
+      {
+        speakerId: 'heroine_5',
+        speakerName: '待定女角色',
+        mood: 'happy',
+        text: '未来的某一天，属于我们的故事与专属 CG 就会填满这里！'
+      },
+      {
+        speakerId: 'player',
+        speakerName: '我',
+        mood: 'normal',
+        text: '先记下这一页的相遇，期待后续补完更多日常与心事。'
+      },
+      {
+        speakerId: 'heroine_5',
+        speakerName: '待定女角色',
+        mood: 'normal',
+        text: '（第 5 幕触发与关系推进已全部就绪，选择下方即可推进。）'
+      }
+    ],
+    choices: [
+      {
+        id: 'h5_5_next',
+        label: '推进第 5 幕预留剧情（待补写）',
+        hint: '好感 +10 · 情商 +8',
+        resultText: '（已记录第 5 幕互动占位，后续可随时替换为正式剧本与 CG。）',
+        effects: {
+          affinity: { heroine_5: 10 },
+          stats: { eq: 8 },
+          vitals: { mood: 8 },
+          setRouteStage: { classmateId: 'heroine_5', stage: 5 }
+        }
+      }
+    ]
+  },
+  {
+    id: 'route_h6_1',
+    title: '【预留】女角色·第 1 幕',
+    stage: 'high',
+    sceneTag: '待补充场景',
+    location: 'club',
+    once: true,
+    priority: 25,
+    routeCharacterId: 'heroine_6',
+    routeChapter: 1,
+    unlockHint: '第 40 回合起 · 好感 ≥ 25（剧情/立绘待补充）',
+    condition: {
+      minTurn: 40,
+      minAffinity: { heroine_6: 25 }
+    },
+    speakerId: 'heroine_6',
+    lines: [
+      {
+        speakerId: 'narrator',
+        speakerName: '旁白',
+        text: '【预留人物剧情位】这里是该角色第 1 幕个人剧情的标准接口位置。'
+      },
+      {
+        speakerId: 'heroine_6',
+        speakerName: '待定女角色',
+        mood: 'happy',
+        text: '未来的某一天，属于我们的故事与专属 CG 就会填满这里！'
+      },
+      {
+        speakerId: 'player',
+        speakerName: '我',
+        mood: 'normal',
+        text: '先记下这一页的相遇，期待后续补完更多日常与心事。'
+      },
+      {
+        speakerId: 'heroine_6',
+        speakerName: '待定女角色',
+        mood: 'normal',
+        text: '（第 1 幕触发与关系推进已全部就绪，选择下方即可推进。）'
+      }
+    ],
+    choices: [
+      {
+        id: 'h6_1_next',
+        label: '推进第 1 幕预留剧情（待补写）',
+        hint: '好感 +10 · 情商 +8',
+        resultText: '（已记录第 1 幕互动占位，后续可随时替换为正式剧本与 CG。）',
+        effects: {
+          affinity: { heroine_6: 10 },
+          stats: { eq: 8 },
+          vitals: { mood: 8 },
+          setRouteStage: { classmateId: 'heroine_6', stage: 1 }
+        }
+      }
+    ]
+  },
+  {
+    id: 'route_h6_2',
+    title: '【预留】女角色·第 2 幕',
+    stage: 'high',
+    sceneTag: '待补充场景',
+    location: 'club',
+    once: true,
+    priority: 25,
+    routeCharacterId: 'heroine_6',
+    routeChapter: 2,
+    unlockHint: '第 48 回合起 · 好感 ≥ 65（剧情/立绘待补充）',
+    condition: {
+      minTurn: 48,
+      minAffinity: { heroine_6: 65 }
+    },
+    speakerId: 'heroine_6',
+    lines: [
+      {
+        speakerId: 'narrator',
+        speakerName: '旁白',
+        text: '【预留人物剧情位】这里是该角色第 2 幕个人剧情的标准接口位置。'
+      },
+      {
+        speakerId: 'heroine_6',
+        speakerName: '待定女角色',
+        mood: 'happy',
+        text: '未来的某一天，属于我们的故事与专属 CG 就会填满这里！'
+      },
+      {
+        speakerId: 'player',
+        speakerName: '我',
+        mood: 'normal',
+        text: '先记下这一页的相遇，期待后续补完更多日常与心事。'
+      },
+      {
+        speakerId: 'heroine_6',
+        speakerName: '待定女角色',
+        mood: 'normal',
+        text: '（第 2 幕触发与关系推进已全部就绪，选择下方即可推进。）'
+      }
+    ],
+    choices: [
+      {
+        id: 'h6_2_next',
+        label: '推进第 2 幕预留剧情（待补写）',
+        hint: '好感 +10 · 情商 +8',
+        resultText: '（已记录第 2 幕互动占位，后续可随时替换为正式剧本与 CG。）',
+        effects: {
+          affinity: { heroine_6: 10 },
+          stats: { eq: 8 },
+          vitals: { mood: 8 },
+          setRouteStage: { classmateId: 'heroine_6', stage: 2 }
+        }
+      }
+    ]
+  },
+  {
+    id: 'route_h6_3',
+    title: '【预留】女角色·第 3 幕',
+    stage: 'high',
+    sceneTag: '待补充场景',
+    location: 'club',
+    once: true,
+    priority: 25,
+    routeCharacterId: 'heroine_6',
+    routeChapter: 3,
+    unlockHint: '第 57 回合起 · 好感 ≥ 120（剧情/立绘待补充）',
+    condition: {
+      minTurn: 57,
+      minAffinity: { heroine_6: 120 }
+    },
+    speakerId: 'heroine_6',
+    lines: [
+      {
+        speakerId: 'narrator',
+        speakerName: '旁白',
+        text: '【预留人物剧情位】这里是该角色第 3 幕个人剧情的标准接口位置。'
+      },
+      {
+        speakerId: 'heroine_6',
+        speakerName: '待定女角色',
+        mood: 'happy',
+        text: '未来的某一天，属于我们的故事与专属 CG 就会填满这里！'
+      },
+      {
+        speakerId: 'player',
+        speakerName: '我',
+        mood: 'normal',
+        text: '先记下这一页的相遇，期待后续补完更多日常与心事。'
+      },
+      {
+        speakerId: 'heroine_6',
+        speakerName: '待定女角色',
+        mood: 'normal',
+        text: '（第 3 幕触发与关系推进已全部就绪，选择下方即可推进。）'
+      }
+    ],
+    choices: [
+      {
+        id: 'h6_3_next',
+        label: '推进第 3 幕预留剧情（待补写）',
+        hint: '好感 +10 · 情商 +8',
+        resultText: '（已记录第 3 幕互动占位，后续可随时替换为正式剧本与 CG。）',
+        effects: {
+          affinity: { heroine_6: 10 },
+          stats: { eq: 8 },
+          vitals: { mood: 8 },
+          setRouteStage: { classmateId: 'heroine_6', stage: 3 }
+        }
+      }
+    ]
+  },
+  {
+    id: 'route_h6_4',
+    title: '【预留】女角色·第 4 幕',
+    stage: 'high',
+    sceneTag: '待补充场景',
+    location: 'club',
+    once: true,
+    priority: 25,
+    routeCharacterId: 'heroine_6',
+    routeChapter: 4,
+    unlockHint: '第 64 回合起 · 好感 ≥ 190（剧情/立绘待补充）',
+    condition: {
+      minTurn: 64,
+      minAffinity: { heroine_6: 190 }
+    },
+    speakerId: 'heroine_6',
+    lines: [
+      {
+        speakerId: 'narrator',
+        speakerName: '旁白',
+        text: '【预留人物剧情位】这里是该角色第 4 幕个人剧情的标准接口位置。'
+      },
+      {
+        speakerId: 'heroine_6',
+        speakerName: '待定女角色',
+        mood: 'happy',
+        text: '未来的某一天，属于我们的故事与专属 CG 就会填满这里！'
+      },
+      {
+        speakerId: 'player',
+        speakerName: '我',
+        mood: 'normal',
+        text: '先记下这一页的相遇，期待后续补完更多日常与心事。'
+      },
+      {
+        speakerId: 'heroine_6',
+        speakerName: '待定女角色',
+        mood: 'normal',
+        text: '（第 4 幕触发与关系推进已全部就绪，选择下方即可推进。）'
+      }
+    ],
+    choices: [
+      {
+        id: 'h6_4_romance',
+        label: '【预留表白触发】正式向她表达心意（待补写台词）',
+        hint: '开启正式表白仪式 · 好感 +12',
+        condition: { notFlag: 'has_romance_partner' },
+        resultText: '（预留女角色第四幕表白剧情占位，后续可直接填入定制台词。）',
+        effects: {
+          affinity: { heroine_6: 12 },
+          vindicateStoryBonus: { heroine_6: 0.25 },
+          promptConfessionId: 'heroine_6',
+          setRouteStage: { classmateId: 'heroine_6', stage: 4 }
+        }
+      },
+      {
+        id: 'h6_4_bestie',
+        label: '【预留挚友线】保持一生挚友约定（待补写台词）',
+        hint: '确认挚友关系 · 好感 +10 · 情商 +12',
+        resultText: '（预留女角色第四幕挚友剧情占位，后续可直接填入定制台词。）',
+        effects: {
+          affinity: { heroine_6: 10 },
+          stats: { eq: 12 },
+          setRelationMode: { classmateId: 'heroine_6', mode: 'bestie' },
+          setRouteStage: { classmateId: 'heroine_6', stage: 4 }
+        }
+      }
+    ]
+  },
+  {
+    id: 'route_h6_5',
+    title: '【预留】女角色·第 5 幕',
+    stage: 'high',
+    sceneTag: '待补充场景',
+    location: 'club',
+    once: true,
+    priority: 25,
+    routeCharacterId: 'heroine_6',
+    routeChapter: 5,
+    unlockHint: '第 73 回合起 · 好感 ≥ 280（剧情/立绘待补充）',
+    condition: {
+      minTurn: 73,
+      minAffinity: { heroine_6: 280 }
+    },
+    speakerId: 'heroine_6',
+    lines: [
+      {
+        speakerId: 'narrator',
+        speakerName: '旁白',
+        text: '【预留人物剧情位】这里是该角色第 5 幕个人剧情的标准接口位置。'
+      },
+      {
+        speakerId: 'heroine_6',
+        speakerName: '待定女角色',
+        mood: 'happy',
+        text: '未来的某一天，属于我们的故事与专属 CG 就会填满这里！'
+      },
+      {
+        speakerId: 'player',
+        speakerName: '我',
+        mood: 'normal',
+        text: '先记下这一页的相遇，期待后续补完更多日常与心事。'
+      },
+      {
+        speakerId: 'heroine_6',
+        speakerName: '待定女角色',
+        mood: 'normal',
+        text: '（第 5 幕触发与关系推进已全部就绪，选择下方即可推进。）'
+      }
+    ],
+    choices: [
+      {
+        id: 'h6_5_next',
+        label: '推进第 5 幕预留剧情（待补写）',
+        hint: '好感 +10 · 情商 +8',
+        resultText: '（已记录第 5 幕互动占位，后续可随时替换为正式剧本与 CG。）',
+        effects: {
+          affinity: { heroine_6: 10 },
+          stats: { eq: 8 },
+          vitals: { mood: 8 },
+          setRouteStage: { classmateId: 'heroine_6', stage: 5 }
         }
       }
     ]

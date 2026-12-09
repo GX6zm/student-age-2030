@@ -11,11 +11,11 @@ import GameIcon from './GameIcon.vue'
 const store = useGameStore()
 const shopTab = ref<'items' | 'books'>('items')
 const giftTarget = ref(
-  CLASSMATES.find((c) => store.state.classmates[c.id]?.met)?.id ?? 'lin_zhixia'
+  CLASSMATES.find((c) => store.state.classmates[c.id]?.met && !c.isPlaceholder)?.id ?? 'lin_zhixia'
 )
 
 const metClassmates = computed(() =>
-  CLASSMATES.filter((c) => store.state.classmates[c.id]?.met)
+  CLASSMATES.filter((c) => store.state.classmates[c.id]?.met && !c.isPlaceholder)
 )
 
 const visibleItems = computed(() => {
@@ -27,6 +27,12 @@ const visibleBooks = computed(() => {
   const cur = getStageOrder(store.currentStage)
   return BOOKS.filter((b) => cur >= getStageOrder(b.minStage))
 })
+
+function effectiveBookPrice(price: number): number {
+  return (store.state.explorePerks ?? []).includes('exp_bookworm')
+    ? Math.round(price * 0.8)
+    : price
+}
 </script>
 
 <template>
@@ -35,7 +41,7 @@ const visibleBooks = computed(() => {
       <div class="modal-header">
         <h2>
           <GameIcon name="shop" :size="19" />
-          校园小店 & 书城（余额 ¥{{ store.state.money }}）
+          校园小店 & 书城（零花钱 ¥{{ store.state.money }}）
         </h2>
         <div style="display: flex; align-items: center; gap: 8px">
           <div class="shop-tabs">
@@ -64,7 +70,7 @@ const visibleBooks = computed(() => {
 
       <template v-if="shopTab === 'items'">
         <div v-if="metClassmates.length > 0" class="gift-bar">
-          <span class="small" style="font-weight: 700">买礼物赠送给：</span>
+          <span class="small" style="font-weight: 700">买礼物赠送给（每位同学每回合限 1 次）：</span>
           <button
             v-for="cm in metClassmates"
             :key="cm.id"
@@ -97,7 +103,8 @@ const visibleBooks = computed(() => {
                 class="btn btn-primary"
                 :disabled="
                   (item.once && store.state.ownedGear.includes(item.id)) ||
-                  store.state.money < item.price
+                  store.state.money < store.getItemEffectivePrice(item.id, item.price) ||
+                  (item.category === 'gift' && Boolean(store.state.classmates[giftTarget]?.giftedThisTurn))
                 "
                 @click="
                   store.buyShopItem(
@@ -109,7 +116,9 @@ const visibleBooks = computed(() => {
                 {{
                   item.once && store.state.ownedGear.includes(item.id)
                     ? '已拥有'
-                    : `¥${item.price} 购买`
+                    : item.category === 'gift' && store.state.classmates[giftTarget]?.giftedThisTurn
+                      ? '本回合已赠'
+                      : `¥${store.getItemEffectivePrice(item.id, item.price)} 购买`
                 }}
               </button>
             </div>
@@ -121,18 +130,20 @@ const visibleBooks = computed(() => {
         </div>
       </template>
 
-      <!-- 校园书店 -->
       <template v-else>
-        <p class="small muted" style="margin-top: 0">
-          买下的好书会自动放进左侧「书架」，可在日常行动「阅读书本」中耗 20 体力分节研读，永久提升智力、情商、体魄与对应学科领悟！
-        </p>
+        <div class="gift-bar" style="justify-content: space-between">
+          <span class="small muted">
+            购入好书放进「书架」后，每回合自动推进 {{ store.state.readSpeed }} 页进度，也可在图书馆手动研读！
+          </span>
+          <button type="button" class="btn" @click="store.openNotebook('collection')">查看我的书架</button>
+        </div>
         <div class="shop-grid">
           <div v-for="book in visibleBooks" :key="book.id" class="shop-card">
             <div class="shop-top">
               <div>
                 <strong>{{ book.title }}</strong>
                 <span class="badge badge-accent" style="margin-left: 6px">
-                  {{ book.totalChapters }} 节
+                  {{ book.totalPages }} 页 / {{ book.totalChapters }} 节
                 </span>
               </div>
               <button
@@ -140,13 +151,13 @@ const visibleBooks = computed(() => {
                 class="btn btn-primary"
                 :disabled="
                   store.state.bookProgress?.[book.id] !== undefined ||
-                  store.state.money < book.price
+                  store.state.money < effectiveBookPrice(book.price)
                 "
                 @click="store.purchaseBook(book.id)"
               >
                 {{
                   store.state.bookProgress?.[book.id] === undefined
-                    ? `¥${book.price} 购入`
+                    ? `¥${effectiveBookPrice(book.price)} 购入`
                     : store.state.bookProgress[book.id] >= book.totalChapters
                       ? '已读完'
                       : '在书架中'
@@ -159,7 +170,7 @@ const visibleBooks = computed(() => {
             <div class="small" style="font-weight: 600; color: var(--accent-text)">
               {{ book.perReadHint }}
             </div>
-            <div class="small" style="font-weight: 700; color: #15803d; margin-top: 2px">
+            <div class="small" style="font-weight: 700; color: #2e6f56; margin-top: 2px">
               {{ book.finishHint }}
             </div>
           </div>
@@ -208,8 +219,8 @@ const visibleBooks = computed(() => {
 }
 .shop-card {
   padding: 13px 14px;
-  border-radius: 14px;
-  border: 1px solid var(--border-warm);
+  border-radius: 13px;
+  border: 1.5px solid var(--border-warm);
   background: var(--paper-soft);
 }
 .shop-top {

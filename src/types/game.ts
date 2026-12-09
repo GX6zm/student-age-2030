@@ -2,7 +2,62 @@ export type StageId = 'elementary' | 'middle' | 'high'
 
 export type Gender = 'boy' | 'girl'
 
+export type DifficultyId = 'story' | 'normal' | 'hardcore'
+
 export type FamilyPerkId = 'scholar' | 'warm' | 'tech'
+
+export type LocationId =
+  | 'classroom'
+  | 'library'
+  | 'playground'
+  | 'club'
+  | 'street'
+  | 'home'
+
+export type CoreAttrId = 'logic' | 'eq' | 'health'
+
+export type TalentId =
+  | 'init_logic'
+  | 'init_eq'
+  | 'init_health'
+  | 'read_speed'
+  | 'energy_rec'
+  | 'turn_motivation'
+  | 'turn_money'
+  | 'turn_exp'
+  | 'turn_trust'
+  | 'turn_mood'
+
+export interface PersonalityAxes {
+  social: 'extrovert' | 'introvert'
+  mindset: 'open' | 'pragmatic'
+  judgment: 'emotional' | 'rational'
+  drive: 'chill' | 'driven'
+}
+
+export type PersonalityMechanismId = 'diary' | 'social_circle' | 'mood_shift' | 'motto'
+
+export type MoodModeId = 'happy' | 'sad' | 'angry' | 'focus'
+
+export type WorldviewId = 'progress' | 'companion' | 'responsibility' | 'free'
+
+export type RelationTierId =
+  | 'stranger'
+  | 'friend'
+  | 'buddy'
+  | 'close'
+  | 'bestie'
+  | 'soulmate'
+  | 'lover'
+
+export interface CharacterTendencies {
+  upright: number // 正直 0..999
+  rebel: number // 叛逆 0..999
+  greed: number // 贪婪 0..999
+  tact: number // 圆滑 0..999
+  calm: number // 冷静 0..999
+  brave: number // 勇敢 0..999
+}
 
 export type SubjectId =
   | 'chinese'
@@ -45,25 +100,27 @@ export interface SubjectMeta {
 }
 
 export interface SubjectState {
-  mastery: number // 0..100 real mastery
+  mastery: number // 0..100 estimated score percentage (synced from dual-branch log10 curve)
   peakMastery: number
+  progress: number // cumulative knowledge points
+  reviewBonus: number // bonus XP from reviews
   inflated: number // 0..45 false mastery from AI copy-paste traps
   staleTurns: number
 }
 
 export interface PersonalityStats {
   discipline: number // 自律
-  logic: number // 思维
-  eq: number // 情商
+  logic: number // 智力 (0..1600 in StudentAge system)
+  eq: number // 情商 (0..1600 in StudentAge system)
   grit: number // 抗压/韧性
   tech: number // 信息素养
 }
 
 export interface Vitals {
-  energy: number // 精力 0..100
-  mood: number // 心情 0..100
+  energy: number // 精力 0..maxEnergy
+  mood: number // 心情 0..999 (unlimited upper bound, decays 5%/turn + studyPressure)
   stress: number // 压力 0..100
-  health: number // 体魄 0..100
+  health: number // 体魄 (0..1600 in StudentAge system)
 }
 
 export interface StatusEffect {
@@ -71,8 +128,8 @@ export interface StatusEffect {
   name: string
   type: 'buff' | 'debuff' | 'warn'
   desc: string
-  effMod: number // multiplier delta e.g. +0.15 or -0.2
-  examMod: number // multiplier delta e.g. +0.03 or -0.06
+  effMod: number
+  examMod: number
 }
 
 export interface TurnInfo {
@@ -82,6 +139,7 @@ export interface TurnInfo {
   gradeLabel: string
   periodLabel: string
   isHoliday: boolean
+  isWinterHoliday?: boolean
   maxAp: number
   examId?: string
   examTitle?: string
@@ -110,14 +168,17 @@ export interface ActionDef {
   id: string
   name: string
   category: ActionCategory
+  location: LocationId
   minStage?: StageId
   maxStage?: StageId
   energyCost: number
+  motivationCost?: number
+  trustCost?: number
   apCost?: number
   moneyCost?: number
   needsSubject?: boolean
   needsClassmate?: boolean
-  launchesMinigame?: 'ai_debug'
+  launchesMinigame?: 'ai_debug' | 'negotiate'
   desc: string
   effectHint: string
 }
@@ -130,16 +191,32 @@ export interface AvatarAppearance {
   headband?: boolean
 }
 
+export interface HeroineCgSlot {
+  id: string
+  title: string
+  stage: StageId
+  imagePath?: string
+  unlockHint: string
+}
+
 export interface ClassmateDef {
   id: string
   name: string
+  gender: 'female' | 'male'
+  canRomance: boolean
+  isPlaceholder?: boolean
   roleTag: string
   firstStage: StageId
   specialtySubjects: SubjectId[]
+  homeLocations: LocationId[]
+  vindicateAttr: CoreAttrId
+  vindicateA0: number
+  vindicateF0: number
   bioByStage: Record<StageId, string>
   partnerPerkDesc: string
   favoriteGiftIds: string[]
   appearance: AvatarAppearance
+  cgSlots?: HeroineCgSlot[]
 }
 
 export type RelationMode = 'normal' | 'bestie' | 'romance'
@@ -147,12 +224,18 @@ export type RelationMode = 'normal' | 'bestie' | 'romance'
 export interface ClassmateState {
   id: string
   met: boolean
-  affinity: number // 0..100
+  affinity: number // 0..450 好感度 (0熟人/30朋友/80好友/150密友/250挚友/400至交)
+  followed?: boolean
   studyTogetherCount: number
   routeStage?: number // 0..5 personal route progress
   relationMode?: RelationMode
-  intimacy?: number // 恋爱线亲密度 0..100（仅心动同行时有效）
+  intimacy?: number // 恋爱线亲密度 0..520
+  socialCountThisTurn?: number
+  giftedThisTurn?: boolean
+  vindicateStoryBonus?: number // 0..0.35
+  compatibility?: number // 相性 0..100
   lastDateTurn?: number
+  unlockedCgs?: string[]
 }
 
 export interface ConditionSpec {
@@ -172,7 +255,7 @@ export interface ConditionSpec {
 }
 
 export interface DialogueLine {
-  speakerId: string | 'player' | 'narrator'
+  speakerId: string | 'player' | 'narrator' | 'mom' | 'dad' | 'teacher'
   speakerName: string
   mood?: 'normal' | 'happy' | 'tired' | 'shock' | 'determined'
   text: string
@@ -184,14 +267,24 @@ export interface EventEffects {
   inflated?: number
   vitals?: Partial<Vitals>
   stats?: Partial<PersonalityStats>
+  tendencies?: Partial<CharacterTendencies>
   money?: number
-  affinity?: Record<string, number>
+  enthusiasm?: number
+  motivation?: number
+  trust?: number
+  experience?: number
+  achievement?: number
+  strategyPoints?: number
+  explorePoints?: number
   competitionPoints?: number
+  affinity?: Record<string, number>
+  vindicateStoryBonus?: Record<string, number>
   setFlag?: string
   clearFlag?: string
   unlockStrategyId?: string
   grantKeepsake?: string
   parentBond?: number
+  promptConfessionId?: string
   setRouteStage?: {
     classmateId: string
     stage: number
@@ -229,6 +322,7 @@ export interface EventDef {
   title: string
   stage: StageId
   sceneTag: string
+  location?: LocationId
   once: boolean
   priority?: number
   condition?: ConditionSpec
@@ -301,11 +395,12 @@ export interface ExamRecord {
   totalScore: number
   fullTotalScore: number
   gradeRank: number // 1..600
-  rankDelta: number | null // negative = improved (e.g. -15 means up 15 places)
+  rankDelta: number | null
   percentile: number
   weakestSubject: SubjectId
   comment: string
   rewardMoney: number
+  rewardTrust?: number
   newSchoolTier?: SchoolTier
 }
 
@@ -346,12 +441,23 @@ export interface VolunteerOption {
 export interface ClassmateEndingUpdate {
   id: string
   name: string
+  gender: 'female' | 'male'
+  isPlaceholder?: boolean
   roleTag: string
   met: boolean
   affinity: number
+  tierLabel: string
   routeStage: number
   relationMode: RelationMode
   intimacy?: number
+  summary: string
+}
+
+export interface CareerRatingResult {
+  id: string
+  title: string
+  stars: 1 | 2 | 3
+  potentialScore: number
   summary: string
 }
 
@@ -360,12 +466,17 @@ export interface EndingResult {
   majorName: string
   careerTitle: string
   careerSummary: string
+  careerStars?: 1 | 2 | 3
+  careerPotential?: number
   classmateEpilogue: string
   bestClassmateName: string | null
   bestClassmateId?: string | null
   bestRelationMode?: RelationMode
   classmateUpdates?: ClassmateEndingUpdate[]
-  finalScore: number
+  finalScore: number // Gaokao total score
+  runTotalScore?: number // StudentAge playthrough total score (0..10000+)
+  honorRankTitle?: string
+  honorEarned?: number
   peakRank: number
   achievements: string[]
 }
@@ -387,10 +498,25 @@ export interface HallOfFameEntry {
   playerName: string
   birthYear: 2011 | 2012
   finalScore: number
+  runTotalScore?: number
+  honorRankTitle?: string
   universityName: string
   majorName: string
   careerTitle: string
   achievementsCount: number
+}
+
+export interface MetaProfile {
+  honorPoints: number
+  totalRuns: number
+  unlockedShopIds: string[]
+  talentBonusPoints: number
+  unlockedCgs: string[]
+  minigameCleared: {
+    examBoard: boolean
+    aiDebug: boolean
+    negotiation: boolean
+  }
 }
 
 export interface SubjectSelection {
@@ -403,9 +529,11 @@ export interface BookDef {
   id: string
   title: string
   author: string
+  theme: 'science' | 'literature' | 'humanities' | 'sport' | 'tech'
   minStage: StageId
   price: number
   totalChapters: number
+  totalPages: number
   desc: string
   perReadHint: string
   finishHint: string
@@ -449,20 +577,62 @@ export interface GameState {
   playerName: string
   gender: Gender
   birthYear: 2011 | 2012
+  difficulty: DifficultyId
   familyPerk: FamilyPerkId
+  talents: Record<TalentId, number>
+  personalityAxes: PersonalityAxes
+  personalityMechanism: PersonalityMechanismId
+  activeMoodMode: MoodModeId
+  mottoLevel: number
+  mechanismUsedThisTurn: boolean
+  worldview: WorldviewId | null
+  worldviewLevel: number
+
   turn: number // 1..78
   ap: number
   maxAp: number
   schoolTier: SchoolTier
+  currentLocation: LocationId
+  classmateLocations: Record<string, LocationId>
+  encounteredThisTurn: string[]
+
   money: number
   competitionPoints: number
-  motivation?: number // 学习动力 0..100，学习消耗，休息/娱乐/假期回复
+  motivation: number // 动力 0..100+
+  enthusiasm: number // 热情 0..200
+  trust: number // 信任 0..200
+  experience: number // 阅历 0..1300
+  achievement: number // 成就 0..1300
+  strategyPoints: number // 策略点 0..999
+  explorePoints: number // 探索点 0..50
+  studyPressure: number // 学习压力 (扣心情)
+
+  studyCountThisTurn: number
+  jobCountThisTurn: number
+  homeworkDoneThisTurn: boolean
+  undoHomeworkStreak: number
+  reviewCharges: number
+
   vitals: Vitals
   stats: PersonalityStats
+  tendencies: CharacterTendencies
   subjects: Record<SubjectId, SubjectState>
   subjectSelection: SubjectSelection
+
   unlockedStrategies: string[]
   equippedStrategies: string[]
+  methodologies: string[]
+  values: string[]
+  achIncentives: string[]
+  pendingAchChoices: string[] | null
+  pendingWorldviewPick: boolean
+  limitBreakStat: CoreAttrId | null
+  explorePerks: string[]
+  highSchoolStrategies: string[]
+  meditationCount: number
+  attrMilestonesClaimed: Record<CoreAttrId, number>
+  achRankClaimed: number
+
   ownedGear: string[]
   classmates: Record<string, ClassmateState>
   flags: Record<string, boolean>
@@ -470,12 +640,15 @@ export interface GameState {
   pendingEventId: string | null
   pendingExamTurn: number | null
   pendingSubjectSelect: boolean
+  pendingConfessionId: string | null
+  pendingNegotiationId: string | null
   pendingEnding: boolean
   endingResult: EndingResult | null
   examHistory: ExamRecord[]
   socialPosts: SocialPost[]
   messages: GroupMessage[]
   turnLog: string[]
+  turnBrief: string[]
   unlockedAchievements: string[]
   aiMinigamesWon: number
   totalStudies: number
@@ -487,13 +660,30 @@ export interface GameState {
     quizId: string
     bonusGain: number
   } | null
+  readSpeed: number
   bookProgress?: Record<string, number>
+  bookPagesProgress?: Record<string, number>
   activeBookId?: string | null
   keepsakes?: string[]
   parentBond?: number
   parentTalkedThisTurn?: boolean
   restedThisTurn?: boolean
   dateThisTurn?: boolean
+
+  negotiationLevels: {
+    allowance: number // 0..4
+    sleep: number // 0..4
+    praise: number // 0..4
+    gearSubsidy: boolean
+  }
+  negotiationLoseStreak: number
+  clubProject: {
+    title: string
+    progress: number
+    stage: number
+    maxStage: number
+  } | null
+  metaHonorEarned?: number
 }
 
 export type ExamTileKind =
@@ -503,6 +693,8 @@ export type ExamTileKind =
   | 'trap'
   | 'crown'
   | 'review'
+  | 'eq_intuition'
+  | 'body_focus'
   | 'bell'
 
 export interface ExamBoardTile {
@@ -514,6 +706,8 @@ export interface ExamBoardTile {
   label: string
   points: number
   revealed: boolean
+  adjacentHint?: string
+  adjacentHintColor?: string
   markedSafe?: boolean
   markedTrap?: boolean
   cleared?: boolean

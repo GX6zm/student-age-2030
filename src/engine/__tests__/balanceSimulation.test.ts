@@ -5,6 +5,7 @@ import {
   applyStageDifficultyTransition,
   computeStudyGain,
   getDisplayStudyEfficiency,
+  getTeachingBenchmarkXt,
   simulateExam
 } from '../academicEngine'
 import { createInitialState } from '../stateFactory'
@@ -24,7 +25,8 @@ function runPlaythrough(mode: 'casual' | 'balanced' | 'hardcore') {
     t12Math: 0,
     placementRatio: 0,
     zhongkaoRatio: 0,
-    gaokaoScore: 0
+    gaokaoScore: 0,
+    finalLogic: 0
   }
 
   for (let step = 1; step <= TOTAL_TURNS; step++) {
@@ -75,49 +77,69 @@ function runPlaythrough(mode: 'casual' | 'balanced' | 'hardcore') {
 
     // 每日行动规划
     if (mode === 'casual') {
-      // 休闲玩家：每回合只学习 1 次，剩下踢球、逛街、找爸妈
+      // 休闲玩家：不做作业/不复习，每回合仅主动学习 1 次，剩下踢球、逛街、找爸妈
       const weakest = [...active].sort(
         (a, b) => state.subjects[a].mastery - state.subjects[b].mastery
       )[0]
-      if (state.vitals.energy >= 26) performAction(state, 'study_focus', weakest)
-      if (state.vitals.energy >= 18) performAction(state, 'sport_play')
+      if (state.vitals.energy >= 24) performAction(state, 'study_focus', weakest)
+      if (state.vitals.energy >= 14) performAction(state, 'sport_play')
       if (!state.parentTalkedThisTurn && state.vitals.energy >= 12) {
         performParentInteraction(state, 'chat')
       }
       if (state.vitals.energy >= 12) performAction(state, 'citywalk_anime')
     } else if (mode === 'balanced') {
-      // 均衡玩家：2~3 次学习并兼顾减压与运动
+      // 均衡玩家：优先完成作业 + 2 次主动学习 + 阶段复习 + 减压休息
+      if (!state.homeworkDoneThisTurn && state.vitals.energy >= 24) {
+        performAction(state, 'do_homework')
+      }
       let guard = 0
-      while (state.vitals.energy >= 24 && guard < 4) {
+      while (state.vitals.energy >= 16 && guard < 4) {
         guard++
         if (state.vitals.stress >= 58) {
           performAction(state, 'sport_play')
-        } else if (state.vitals.energy < 34 && !state.restedThisTurn) {
+        } else if (state.vitals.energy < 24 && !state.restedThisTurn) {
           performAction(state, 'sleep_recover')
+        } else if (
+          (state.reviewCharges ?? 0) > 0 &&
+          state.motivation >= 10 &&
+          state.turn % 4 === 0 &&
+          guard === 1
+        ) {
+          performAction(state, 'review_study')
         } else if (guard <= 2) {
-          const weakest = [...active].sort(
+          const candidates = [...active].filter((s) => s !== state.lastStudiedSubject)
+          const weakest = [...candidates].sort(
             (a, b) => state.subjects[a].mastery - state.subjects[b].mastery
-          )[0]
-          performAction(state, 'study_focus', weakest)
-        } else if (guard === 3) {
-          performAction(state, 'study_balanced')
+          )[0] ?? active[0]
+          const r = performAction(state, 'study_focus', weakest)
+          if (!r.ok) performAction(state, 'sport_play')
         } else {
           performAction(state, 'sport_play')
         }
       }
     } else {
-      // 硬核优化玩家：初中兼顾体育中考体测，平时抢热区/弱科吃灵感并切换学科举一反三
-      if (state.turn % 4 === 0 && !state.restedThisTurn) {
-        performAction(state, 'sleep_recover')
+      // 硬核优化玩家：完成作业 + 阶段复习 + 初中体育特训 + 抓热区/举一反三高效冲刺 + 保持高心情
+      if (!state.homeworkDoneThisTurn && state.vitals.energy >= 16) {
+        performAction(state, 'do_homework')
       }
-      if (tInfo.stage === 'middle' && state.subjects.pe.mastery < 76 && state.vitals.energy >= 24) {
+      if ((state.reviewCharges ?? 0) > 0 && state.motivation >= 12 && state.vitals.energy >= 16) {
+        performAction(state, 'review_study')
+      }
+      if (tInfo.stage === 'middle' && state.subjects.pe.mastery < 80 && state.vitals.energy >= 18) {
         performAction(state, 'pe_drill')
       }
+      if (state.vitals.mood < 48 && state.vitals.energy >= 12) {
+        performAction(state, 'citywalk_anime')
+      }
       let guard = 0
-      while (state.vitals.energy >= 26 && guard < 5) {
+      while (state.vitals.energy >= 14 && guard < 5) {
         guard++
-        if (state.vitals.stress >= 52) {
+        if (state.vitals.stress >= 55) {
           performAction(state, 'sport_play')
+          continue
+        }
+        if (state.vitals.energy < 22 && !state.restedThisTurn) {
+          performAction(state, 'sleep_recover')
           continue
         }
         const candidates = [...active].filter(
@@ -132,7 +154,11 @@ function runPlaythrough(mode: 'casual' | 'balanced' | 'hardcore') {
             (a, b) => state.subjects[a].mastery - state.subjects[b].mastery
           )[0] ??
           active[0]
-        performAction(state, 'study_focus', target)
+        const res = performAction(state, 'study_focus', target)
+        if (!res.ok) {
+          performAction(state, 'sport_play')
+          break
+        }
       }
     }
 
@@ -179,6 +205,10 @@ function runPlaythrough(mode: 'casual' | 'balanced' | 'hardcore') {
       confirmSubjectSelection(state, 'physics', ['chemistry', 'biology'])
     }
 
+    if (step === TOTAL_TURNS) {
+      checkpoints.finalLogic = state.stats.logic
+    }
+
     advanceTurn(state)
   }
 
@@ -194,18 +224,18 @@ describe('Numerical balance & multi-archetype 78-turn pacing', () => {
       familyPerk: 'scholar'
     })
     const mathEff = getDisplayStudyEfficiency(state, 'math')
-    expect(mathEff).toBeGreaterThanOrEqual(102)
+    expect(mathEff).toBeGreaterThanOrEqual(98)
     expect(mathEff).toBeLessThanOrEqual(128)
 
     const before = state.subjects.math.mastery
     performAction(state, 'study_focus', 'math')
     const delta1 = state.subjects.math.mastery - before
-    expect(delta1).toBeGreaterThanOrEqual(2.8)
-    expect(delta1).toBeLessThanOrEqual(6.2)
+    expect(delta1).toBeGreaterThanOrEqual(1.0)
+    expect(delta1).toBeLessThanOrEqual(7.0)
 
     performAction(state, 'study_focus', 'math')
     performAction(state, 'study_focus', 'math')
-    expect(state.subjects.math.mastery).toBeLessThan(60)
+    expect(state.subjects.math.mastery).toBeLessThan(70)
   })
 
   it('applies meaningful stage difficulty transitions while preserving prior lead', () => {
@@ -215,7 +245,8 @@ describe('Numerical balance & multi-archetype 78-turn pacing', () => {
       birthYear: 2012,
       familyPerk: 'scholar'
     })
-    star.subjects.math.mastery = 88
+    star.turn = 12
+    star.subjects.math.progress = getTeachingBenchmarkXt(12) + 6
 
     const mid = createInitialState({
       playerName: '普通',
@@ -223,20 +254,23 @@ describe('Numerical balance & multi-archetype 78-turn pacing', () => {
       birthYear: 2012,
       familyPerk: 'warm'
     })
-    mid.subjects.math.mastery = 60
+    mid.turn = 12
+    mid.subjects.math.progress = getTeachingBenchmarkXt(12) - 2
 
     applyStageDifficultyTransition(star, 'middle')
     applyStageDifficultyTransition(mid, 'middle')
-    expect(star.subjects.math.mastery).toBeGreaterThanOrEqual(48)
-    expect(star.subjects.math.mastery).toBeLessThanOrEqual(60)
+    expect(star.subjects.math.mastery).toBeGreaterThanOrEqual(42)
+    expect(star.subjects.math.mastery).toBeLessThanOrEqual(62)
     expect(star.subjects.math.mastery).toBeGreaterThan(mid.subjects.math.mastery)
 
-    star.subjects.math.mastery = 90
-    mid.subjects.math.mastery = 62
+    star.turn = 36
+    star.subjects.math.progress = getTeachingBenchmarkXt(36) + 6
+    mid.turn = 36
+    mid.subjects.math.progress = getTeachingBenchmarkXt(36) - 2
     applyStageDifficultyTransition(star, 'high')
     applyStageDifficultyTransition(mid, 'high')
     expect(star.subjects.math.mastery).toBeGreaterThanOrEqual(45)
-    expect(star.subjects.math.mastery).toBeLessThanOrEqual(55)
+    expect(star.subjects.math.mastery).toBeLessThanOrEqual(62)
     expect(star.subjects.math.mastery).toBeGreaterThan(mid.subjects.math.mastery)
   })
 
@@ -260,22 +294,25 @@ describe('Numerical balance & multi-archetype 78-turn pacing', () => {
     expect(casual.gaokaoScore).toBeGreaterThanOrEqual(420)
     expect(casual.gaokaoScore).toBeLessThanOrEqual(565)
 
-    expect(balanced.gaokaoScore).toBeGreaterThanOrEqual(555)
-    expect(balanced.gaokaoScore).toBeLessThanOrEqual(650)
+    expect(balanced.gaokaoScore).toBeGreaterThanOrEqual(560)
+    expect(balanced.gaokaoScore).toBeLessThanOrEqual(665)
 
-    expect(hardcore.gaokaoScore).toBeGreaterThanOrEqual(655)
-    expect(hardcore.gaokaoScore).toBeLessThanOrEqual(725)
+    expect(hardcore.gaokaoScore).toBeGreaterThanOrEqual(660)
+    expect(hardcore.gaokaoScore).toBeLessThanOrEqual(745)
+
+    expect(hardcore.finalLogic).toBeGreaterThan(balanced.finalLogic)
+    expect(balanced.finalLogic).toBeGreaterThan(casual.finalLogic)
   })
 
   it('mastery zone (90+) is hard for plain drilling but reachable through breakthrough training', () => {
     const state = createInitialState({ playerName: 'm', gender: 'boy', birthYear: 2012, familyPerk: 'warm' })
-    state.turn = 20
-    state.subjects.math.mastery = 90
-    const plain = computeStudyGain(state, 'math', 3.8).realDelta
-    const breakthrough = computeStudyGain(state, 'math', 2.8, { breakthrough: true }).realDelta
-    expect(plain).toBeLessThanOrEqual(0.4)
-    expect(breakthrough).toBeGreaterThan(plain)
-    expect(breakthrough).toBeGreaterThanOrEqual(0.7)
+    state.turn = 60
+    state.subjects.math.progress = getTeachingBenchmarkXt(60) + 6.5
+    state.subjects.math.mastery = 92
+    const plain = computeStudyGain(state, 'math').realDelta
+    const breakthrough = computeStudyGain(state, 'math', undefined, { breakthrough: true }).realDelta
+    expect(plain).toBeLessThanOrEqual(0.25)
+    expect(breakthrough).toBeGreaterThanOrEqual(plain * 2)
   })
 })
 

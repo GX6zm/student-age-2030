@@ -55,7 +55,7 @@ describe('examBoardEngine (5x5 major exam board)', () => {
       familyPerk: 'scholar'
     })
     state.turn = 36 // 中考
-    state.classmates.lin_zhixia.affinity = 60
+    state.classmates.lin_zhixia.affinity = 160 // 密友 150+ 解锁同伴透视
 
     const board = createExamBoard(state, 'steady')
     expect(board.peekCharges).toBe(1)

@@ -1,10 +1,12 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
+import { EXAM_HALL_BG } from '../assets/art'
 import { EXAM_QUIZ_BANK } from '../data/minigameBank'
 import { SCHOOL_TIER_LABELS, SUBJECT_META } from '../data/phases'
 import { isMajorBoardExam } from '../engine/examBoardEngine'
 import { useGameStore } from '../store/useGameStore'
 import type { ExamRecord, ExamStrategyId } from '../types/game'
+import CharacterAvatar from './CharacterAvatar.vue'
 import ExamBoardGame from './ExamBoardGame.vue'
 import GameIcon from './GameIcon.vue'
 import RankTrendChart from './RankTrendChart.vue'
@@ -17,6 +19,12 @@ const props = defineProps<{
 const store = useGameStore()
 
 const isMajorExam = computed(() => isMajorBoardExam(store.currentTurnInfo))
+const canUseHonorSkip = computed(
+  () =>
+    store.metaProfile.unlockedShopIds.includes('shop_skip_minigame') &&
+    store.metaProfile.minigameCleared.examBoard
+)
+
 const step = ref<'prep' | 'quiz' | 'board' | 'result'>(
   props.mode === 'live' ? 'prep' : 'result'
 )
@@ -54,8 +62,8 @@ function startExamChallenge(): void {
   step.value = 'quiz'
 }
 
-function submitDirectExam(bonusPct = 0): void {
-  liveRecord.value = store.runExam(strategy.value, bonusPct)
+function submitDirectExam(bonusPct = 0, isMajorBoard = false): void {
+  liveRecord.value = store.runExam(strategy.value, bonusPct, isMajorBoard)
   step.value = 'result'
 }
 
@@ -73,9 +81,9 @@ function answerQuiz(optIdx: number): void {
     if (quizIndex.value + 1 < quizQuestions.value.length) {
       quizIndex.value += 1
     } else {
-      submitDirectExam(quizCorrect.value * 0.02)
+      submitDirectExam(quizCorrect.value * 0.02, false)
     }
-  }, 950)
+  }, 850)
 }
 
 function close(): void {
@@ -90,7 +98,12 @@ function close(): void {
 <template>
   <div class="modal-backdrop">
     <div class="modal-panel wide">
-      <div class="app-banner">
+      <div
+        class="app-banner"
+        :style="{
+          backgroundImage: `linear-gradient(90deg, rgba(39, 83, 130, 0.88), rgba(44, 36, 30, 0.84)), url(${EXAM_HALL_BG})`
+        }"
+      >
         <div class="app-banner-title">
           <GameIcon name="chart" :size="20" />
           <div>
@@ -98,10 +111,10 @@ function close(): void {
               {{
                 mode === 'live'
                   ? store.currentTurnInfo.examTitle ?? '阶段考核'
-                  : '智学查分 App · 成长成绩档案'
+                  : '智学查分档案 · 十二年成绩轨迹'
               }}
             </h2>
-            <div class="small" style="opacity: 0.88">
+            <div class="small" style="opacity: 0.9">
               {{ store.state.playerName }} · {{ store.schoolName }}
             </div>
           </div>
@@ -117,12 +130,12 @@ function close(): void {
         </button>
       </div>
 
-      <!-- STEP 1: 考前策略与小游戏选择 -->
+      <!-- STEP 1: 考前策略与挑战选择 -->
       <div v-if="step === 'prep'">
         <p class="muted">
           {{
             isMajorExam
-              ? '本次为核心升学大考！先选答题策略，再进入「脑洞翻格连线」考场博弈，最高可赢 +11% 发挥加成：'
+              ? '本次为核心升学大考！先选答题策略，再进入「5×5 脑洞翻格连线」博弈（认真走盘期望远高于跳过）：'
               : '选择考场答题策略，并可通过“考前热身 3 题速答”争取最高 +6% 临场发挥加成：'
           }}
         </p>
@@ -141,7 +154,7 @@ function close(): void {
             @click="strategy = 'ambitious'"
           >
             <strong>死磕压轴博高分</strong>
-            <div class="small muted">思维 ≥ 55 时收益高；若思维不足可能因卡壳丢分</div>
+            <div class="small muted">智力 Lv.4+ 时收益极高；若智力不足可能卡壳丢分</div>
           </button>
           <button
             type="button"
@@ -149,7 +162,7 @@ function close(): void {
             @click="strategy = 'careful'"
           >
             <strong>留足时间仔细复查</strong>
-            <div class="small muted">自律 ≥ 50 时有效减少粗心扣分，稳中带升</div>
+            <div class="small muted">自律 ≥ 50 时有效减少粗心扣分，大考多 1 步并标陷阱</div>
           </button>
         </div>
 
@@ -162,21 +175,27 @@ function close(): void {
                 : '开启考前热身速答（最高 +6% 加成）'
             }}
           </button>
-          <button type="button" class="btn btn-soft" @click="submitDirectExam(0.01)">
+          <button
+            v-if="canUseHonorSkip"
+            type="button"
+            class="btn btn-soft"
+            @click="submitDirectExam(0.075, false)"
+          >
+            ★ 时光档案馆一键高分跳过（+7.5% 发挥）
+          </button>
+          <button type="button" class="btn" @click="submitDirectExam(0, false)">
             <GameIcon name="bolt" :size="15" />
-            跳过小游戏，直接交卷出分
+            直接交卷出分（无小游戏加成）
           </button>
         </div>
       </div>
 
-      <!-- STEP 2A: 大考 5x5 脑洞翻格连线 -->
       <ExamBoardGame
         v-else-if="step === 'board'"
         :strategy="strategy"
-        @finish="submitDirectExam"
+        @finish="(pct, isMajor) => submitDirectExam(pct, isMajor)"
       />
 
-      <!-- STEP 2B: 普通测验 3 题速答热身 -->
       <div v-else-if="step === 'quiz' && quizQuestions[quizIndex]">
         <div class="quiz-head">
           <span class="badge badge-accent">
@@ -201,7 +220,7 @@ function close(): void {
         </div>
       </div>
 
-      <!-- STEP 3: 智学查分结果面板 -->
+      <!-- STEP 3: 成绩单 -->
       <div v-else>
         <div v-if="mode === 'history' && store.state.examHistory.length > 0" class="history-tabs">
           <button
@@ -232,7 +251,7 @@ function close(): void {
                 <span
                   v-if="displayRecord.rankDelta !== null"
                   :style="{
-                    color: displayRecord.rankDelta <= 0 ? '#2a945b' : '#cf4646',
+                    color: displayRecord.rankDelta <= 0 ? '#2e6f56' : '#c43e3e',
                     fontSize: '13px'
                   }"
                 >
@@ -241,12 +260,10 @@ function close(): void {
               </strong>
             </div>
             <div class="metric">
-              <span class="small muted">超越年级</span>
-              <strong>{{ displayRecord.percentile }}% 同学</strong>
-            </div>
-            <div class="metric">
-              <span class="small muted">奖学金/鼓励金</span>
-              <strong style="color: #2a945b">+¥{{ displayRecord.rewardMoney }}</strong>
+              <span class="small muted">奖学金 / 家庭信任</span>
+              <strong style="color: #2e6f56">
+                +¥{{ displayRecord.rewardMoney }} · 信任 +{{ displayRecord.rewardTrust ?? 2 }}
+              </strong>
             </div>
           </div>
 
@@ -290,7 +307,7 @@ function close(): void {
                       </span>
                     </td>
                     <td v-if="displayRecord.stage !== 'elementary'">
-                      <span v-if="s.inflatedPenalty > 0" style="color: #cf4646">
+                      <span v-if="s.inflatedPenalty > 0" style="color: #c43e3e">
                         -{{ s.inflatedPenalty }} 分
                       </span>
                       <span v-else class="muted">-</span>
@@ -300,24 +317,23 @@ function close(): void {
               </table>
 
               <div class="diag-box">
-                <div><strong>班主任与查分诊断：</strong>{{ displayRecord.comment }}</div>
-                <div class="small muted" style="margin-top: 4px">
-                  建议补强短板：{{ SUBJECT_META[displayRecord.weakestSubject].name }}
+                <CharacterAvatar character-id="teacher" :stage="store.currentStage" :size="54" rounded="circle" />
+                <div>
+                  <div><strong>班主任诊断：</strong>{{ displayRecord.comment }}</div>
+                  <div class="small muted" style="margin-top: 3px">
+                    建议补强短板：{{ SUBJECT_META[displayRecord.weakestSubject].name }}
+                  </div>
                 </div>
               </div>
             </div>
 
             <div class="charts-col">
               <div class="chart-card">
-                <div class="small" style="font-weight: 700; margin-bottom: 4px">
-                  学科能力雷达
-                </div>
+                <div class="small" style="font-weight: 700; margin-bottom: 4px">学科能力雷达</div>
                 <SubjectRadarChart :scores="displayRecord.subjectScores" />
               </div>
               <div class="chart-card">
-                <div class="small" style="font-weight: 700; margin-bottom: 4px">
-                  历次年级排名走势
-                </div>
+                <div class="small" style="font-weight: 700; margin-bottom: 4px">历次年级排名走势</div>
                 <RankTrendChart :history="store.state.examHistory" />
               </div>
             </div>
@@ -341,11 +357,13 @@ function close(): void {
   justify-content: space-between;
   align-items: center;
   gap: 12px;
-  padding: 14px 18px;
-  border-radius: 16px;
-  background: linear-gradient(135deg, #2d7fc1 0%, #4c58c4 100%);
+  padding: 15px 18px;
+  border-radius: 15px;
+  background-size: cover;
+  background-position: center;
   color: #fff;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
+  border: 1.5px solid var(--border-ink);
 }
 .app-banner-title {
   display: flex;
@@ -360,12 +378,12 @@ function close(): void {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
   gap: 10px;
-  margin: 14px 0;
+  margin: 12px 0;
 }
 .strat-card {
   text-align: left;
-  padding: 13px;
-  border-radius: 14px;
+  padding: 12px;
+  border-radius: 13px;
   border: 1.5px solid var(--border-warm);
   background: var(--paper-soft);
 }
@@ -409,27 +427,27 @@ function close(): void {
 }
 .summary-strip {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
   gap: 10px;
   margin-bottom: 14px;
 }
 .metric {
   background: var(--paper-soft);
   border: 1px solid var(--border-warm);
-  border-radius: 14px;
-  padding: 11px 13px;
+  border-radius: 13px;
+  padding: 10px 12px;
   display: flex;
   flex-direction: column;
 }
 .metric strong {
-  font-size: 19px;
+  font-size: 17px;
 }
 .promo-banner {
   margin-bottom: 14px;
   padding: 10px 14px;
   border-radius: 12px;
-  background: #e6f7ed;
-  color: #1c7847;
+  background: #e4f5ec;
+  color: #1f6448;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -451,7 +469,7 @@ function close(): void {
 }
 .score-table th,
 .score-table td {
-  padding: 9px 7px;
+  padding: 8px 6px;
   border-bottom: 1px solid var(--border-warm);
   text-align: left;
 }
@@ -460,7 +478,11 @@ function close(): void {
   padding: 11px 13px;
   border-radius: 12px;
   background: var(--paper-soft);
+  border: 1px solid var(--border-warm);
   font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 .charts-col {
   display: flex;

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { CLASSMATE_MAP } from '../data/characters'
 import { formatText } from '../data/dialogues'
 import { evaluateCondition } from '../engine/conditionEval'
@@ -27,6 +27,9 @@ const speakerAvatar = computed(() => {
       gender: undefined
     }
   }
+  if (spId === 'mom' || spId === 'dad' || spId === 'teacher') {
+    return { characterId: spId, appearance: undefined, gender: undefined }
+  }
   return {
     characterId: store.state.gender === 'boy' ? 'player_boy' : 'player_girl',
     appearance: undefined,
@@ -49,14 +52,14 @@ function startTyping(full: string): void {
   typingDone.value = false
   let i = 0
   timer = setInterval(() => {
-    i += 3
+    i += 4
     displayedText.value = full.slice(0, i)
     if (i >= full.length) {
       displayedText.value = full
       typingDone.value = true
       if (timer) clearInterval(timer)
     }
-  }, 32)
+  }, 26)
 }
 
 watch(
@@ -70,10 +73,6 @@ watch(
 
 watch(event, () => {
   lineIndex.value = 0
-})
-
-onBeforeUnmount(() => {
-  if (timer) clearInterval(timer)
 })
 
 function advanceDialogue(): void {
@@ -97,14 +96,40 @@ const isAtChoices = computed(
 )
 
 function pickChoice(choice: EventChoice): void {
+  if (!evaluateCondition(store.state, choice.condition)) return
   store.chooseEventOption(choice)
 }
+
+function onKeyDown(e: KeyboardEvent): void {
+  if (!event.value) return
+  if (e.code === 'Space' || e.code === 'Enter') {
+    if (!isAtChoices.value) {
+      e.preventDefault()
+      advanceDialogue()
+    }
+  } else if (isAtChoices.value && ['Digit1', 'Digit2', 'Digit3', 'Digit4'].includes(e.code)) {
+    const idx = Number(e.code.replace('Digit', '')) - 1
+    const ch = event.value.choices[idx]
+    if (ch && evaluateCondition(store.state, ch.condition)) {
+      e.preventDefault()
+      pickChoice(ch)
+    }
+  }
+}
+
+onMounted(() => {
+  if (typeof window !== 'undefined') window.addEventListener('keydown', onKeyDown)
+})
+
+onBeforeUnmount(() => {
+  if (timer) clearInterval(timer)
+  if (typeof window !== 'undefined') window.removeEventListener('keydown', onKeyDown)
+})
 </script>
 
 <template>
   <div v-if="event" class="vn-backdrop">
     <div class="vn-stage">
-      <!-- 顶部场景名牌 -->
       <div class="vn-top-bar">
         <span v-if="event.routeChapter" class="vn-route-pill">
           专属个人线 · 第 {{ event.routeChapter }}/5 幕
@@ -116,7 +141,6 @@ function pickChoice(choice: EventChoice): void {
         <span class="vn-title-pill">{{ event.title }}</span>
       </div>
 
-      <!-- 中央立绘展示与抉择 -->
       <div class="vn-center">
         <div class="vn-portrait-wrap">
           <CharacterAvatar
@@ -126,26 +150,25 @@ function pickChoice(choice: EventChoice): void {
             :stage="store.currentStage"
             :mood="currentLine?.mood ?? 'normal'"
             variant="standing"
-            :size="300"
+            :size="295"
           />
         </div>
 
         <div v-if="isAtChoices" class="vn-choices">
           <button
-            v-for="ch in event.choices"
+            v-for="(ch, idx) in event.choices"
             :key="ch.id"
             type="button"
             class="vn-choice-btn"
             :disabled="!evaluateCondition(store.state, ch.condition)"
             @click="pickChoice(ch)"
           >
-            <div class="vn-choice-label">{{ formatText(ch.label, store.state) }}</div>
+            <div class="vn-choice-label">[{{ idx + 1 }}] {{ formatText(ch.label, store.state) }}</div>
             <div v-if="ch.hint" class="small muted">{{ ch.hint }}</div>
           </button>
         </div>
       </div>
 
-      <!-- 底部视觉小说对话框 -->
       <div
         v-if="currentLine"
         class="vn-dialogue-card"
@@ -159,7 +182,7 @@ function pickChoice(choice: EventChoice): void {
         </div>
         <p class="vn-text">{{ displayedText }}</p>
         <div v-if="!isAtChoices" class="vn-next-hint">
-          <span>点击对话框继续</span>
+          <span>点击对话框或按空格继续</span>
           <GameIcon name="arrowRight" :size="13" />
         </div>
       </div>
@@ -184,15 +207,15 @@ function pickChoice(choice: EventChoice): void {
   max-width: 820px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  animation: modalIn 0.22s ease-out;
+  gap: 14px;
+  animation: modalIn 0.2s ease-out;
 }
 .vn-top-bar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 8px;
 }
 .vn-scene-pill {
   display: inline-flex;
@@ -200,7 +223,8 @@ function pickChoice(choice: EventChoice): void {
   gap: 5px;
   padding: 5px 13px;
   border-radius: 999px;
-  background: rgba(255, 253, 248, 0.92);
+  background: #fcf8f0;
+  border: 1.5px solid #8c735b;
   color: var(--accent-text);
   font-size: 12.5px;
   font-weight: 700;
@@ -210,17 +234,16 @@ function pickChoice(choice: EventChoice): void {
   align-items: center;
   padding: 5px 13px;
   border-radius: 999px;
-  background: linear-gradient(135deg, #e11d48 0%, #f97316 100%);
+  background: linear-gradient(135deg, #d45b7a 0%, #d97236 100%);
   color: #fff;
   font-size: 12.5px;
   font-weight: 800;
-  box-shadow: 0 4px 12px rgba(225, 29, 72, 0.28);
 }
 .vn-title-pill {
   padding: 5px 14px;
   border-radius: 999px;
-  background: rgba(44, 38, 33, 0.78);
-  color: #fffdf8;
+  background: #2c241e;
+  color: #fcf8f0;
   font-size: 13px;
   font-weight: 700;
 }
@@ -229,12 +252,12 @@ function pickChoice(choice: EventChoice): void {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
 }
 .vn-portrait-wrap {
   display: flex;
   justify-content: center;
-  margin-bottom: -24px;
+  margin-bottom: -22px;
   z-index: 1;
 }
 .vn-choices {
@@ -244,21 +267,24 @@ function pickChoice(choice: EventChoice): void {
   max-width: 640px;
   display: flex;
   flex-direction: column;
-  gap: 9px;
+  gap: 8px;
 }
 .vn-choice-btn {
   text-align: left;
-  padding: 12px 16px;
-  border-radius: 14px;
-  border: 1.5px solid var(--border-warm);
-  background: rgba(255, 253, 248, 0.95);
-  box-shadow: 0 8px 22px rgba(28, 22, 17, 0.16);
-  transition: all 0.15s ease;
+  padding: 11px 15px;
+  border-radius: 13px;
+  border: 1.5px solid var(--border-ink);
+  background: var(--paper);
+  box-shadow: var(--shadow-card);
 }
 .vn-choice-btn:hover:not(:disabled) {
   border-color: var(--accent);
   background: #ffffff;
   transform: translateY(-2px);
+}
+.vn-choice-btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
 }
 .vn-choice-label {
   font-size: 14px;
@@ -269,10 +295,10 @@ function pickChoice(choice: EventChoice): void {
 .vn-dialogue-card {
   position: relative;
   z-index: 2;
-  padding: 24px 24px 18px;
-  border-radius: 20px;
-  background: rgba(255, 253, 248, 0.96);
-  border: 1.5px solid var(--border-warm);
+  padding: 22px 24px 16px;
+  border-radius: 18px;
+  background: var(--paper);
+  border: 2px solid var(--border-ink);
   box-shadow: var(--shadow-float);
   cursor: pointer;
 }
@@ -280,13 +306,12 @@ function pickChoice(choice: EventChoice): void {
   position: absolute;
   top: -15px;
   left: 20px;
-  padding: 5px 16px;
+  padding: 4px 15px;
   border-radius: 999px;
   background: var(--accent);
   color: #fff;
   font-size: 13.5px;
   font-weight: 800;
-  box-shadow: 0 4px 12px rgba(45, 36, 26, 0.18);
 }
 .vn-progress {
   position: absolute;
@@ -301,7 +326,7 @@ function pickChoice(choice: EventChoice): void {
   font-size: 15.5px;
   line-height: 1.7;
   color: var(--ink);
-  min-height: 54px;
+  min-height: 52px;
 }
 .vn-next-hint {
   margin-top: 8px;

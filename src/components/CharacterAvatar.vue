@@ -45,7 +45,7 @@ const spriteSrc = computed(() =>
 const radiusStyle = computed(() =>
   props.rounded === 'circle'
     ? '9999px'
-    : `${Math.max(14, Math.round(props.size * 0.16))}px`
+    : `${Math.max(12, Math.round(props.size * 0.16))}px`
 )
 
 const moodBadgeText = computed(() => {
@@ -58,24 +58,41 @@ const moodBadgeText = computed(() => {
 </script>
 
 <template>
-  <!-- 原作风半身无边框透明立绘 -->
+  <!-- 半身透明立绘（无图像时显示精致留白剪影卡） -->
   <div
     v-if="variant === 'standing'"
     class="sprite-standing"
     :style="{ height: `${size}px` }"
   >
     <img
+      v-if="spriteSrc"
       :src="spriteSrc"
       :alt="resolvedId"
       class="standing-img"
       draggable="false"
     />
+    <div
+      v-else
+      class="standing-placeholder"
+      :style="{
+        height: `${Math.round(size * 0.92)}px`,
+        width: `${Math.round(size * 0.48)}px`,
+        borderColor: theme.accent,
+        background: `linear-gradient(165deg, ${theme.bgTop} 0%, ${theme.bgBottom} 100%)`
+      }"
+    >
+      <svg viewBox="0 0 80 120" class="sil-svg">
+        <circle cx="40" cy="34" r="18" :fill="theme.accent" opacity="0.28" />
+        <path d="M16 112 C16 74, 64 74, 64 112 Z" :fill="theme.accent" opacity="0.25" />
+      </svg>
+      <span class="sil-label">预留立绘位</span>
+    </div>
     <span v-if="showMoodBadge" class="mood-pill standing-mood" :class="`mood-${mood}`">
       {{ moodBadgeText }}
     </span>
   </div>
 
-  <!-- 柔和马卡龙粉彩底头像缩略图 -->
+  <!-- 头像缩略图 -->
   <div
     v-else
     class="avatar-frame"
@@ -87,12 +104,16 @@ const moodBadgeText = computed(() => {
     }"
   >
     <img
+      v-if="spriteSrc"
       :src="spriteSrc"
       :alt="resolvedId"
       class="portrait-img"
       :style="{ borderRadius: radiusStyle }"
       draggable="false"
     />
+    <div v-else class="portrait-placeholder" :style="{ borderRadius: radiusStyle, color: theme.accent }">
+      <span>?</span>
+    </div>
     <span v-if="showMoodBadge" class="mood-pill" :class="`mood-${mood}`">
       {{ moodBadgeText }}
     </span>
@@ -115,42 +136,72 @@ const moodBadgeText = computed(() => {
   object-fit: contain;
   object-position: bottom center;
   display: block;
-  filter: drop-shadow(0 8px 18px rgba(45, 36, 26, 0.14));
+  filter: drop-shadow(0 8px 16px rgba(45, 36, 26, 0.16));
+}
+.standing-placeholder {
+  border: 2px dashed;
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 6px 16px rgba(45, 36, 26, 0.08);
+}
+.sil-svg {
+  width: 68%;
+  height: auto;
+}
+.sil-label {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--ink-soft);
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(255, 253, 248, 0.9);
 }
 .avatar-frame {
   position: relative;
   flex-shrink: 0;
-  border: 2.5px solid rgba(255, 255, 255, 0.96);
-  box-shadow: 0 6px 16px rgba(45, 36, 26, 0.12);
+  border: 2px solid rgba(255, 255, 255, 0.96);
+  box-shadow: 0 4px 12px rgba(45, 36, 26, 0.14);
   overflow: visible;
 }
 .portrait-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 12%;
+  object-position: center 8%;
   display: block;
+}
+.portrait-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 14px;
 }
 .mood-pill {
   position: absolute;
   bottom: -6px;
   right: -6px;
-  font-size: 11px;
-  font-weight: 700;
-  padding: 2px 9px;
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 2px 8px;
   border-radius: 999px;
-  background: #fffdf8;
+  background: #fcf8f0;
   color: #3f362e;
-  border: 1.5px solid rgba(145, 125, 102, 0.25);
-  box-shadow: 0 3px 8px rgba(45, 36, 26, 0.1);
+  border: 1.5px solid #8c735b;
 }
 .standing-mood {
   bottom: 8px;
   right: 4px;
 }
 .mood-happy {
-  background: #ecfdf5;
-  color: #15803d;
+  background: #e4f5ec;
+  color: #1f6448;
 }
 .mood-tired {
   background: #fffbeb;

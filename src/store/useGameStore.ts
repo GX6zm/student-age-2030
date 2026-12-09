@@ -7,6 +7,7 @@ import {
   getIdleSpokenBubble,
   getStagePostReplies
 } from '../data/dialogues'
+import { LOCATION_MAP } from '../data/locations'
 import {
   SCHOOL_TIER_LABELS,
   STAGE_LABELS,
@@ -17,10 +18,12 @@ import {
 } from '../data/phases'
 import { SHOP_ITEMS } from '../data/shopItems'
 import { STRATEGY_SLOT_LIMITS } from '../data/strategies'
+import { HONOR_SHOP_ITEMS } from '../data/studentAgeRules'
 import {
   computeStatusEffects,
   getDisplayStudyEfficiency,
   getMaxEnergy,
+  getStudyRankTier,
   getTotalInflated,
   getTurnEnergyRecovery,
   simulateExam
@@ -29,70 +32,118 @@ import {
   getEligibleVolunteerOptions,
   resolveEnding
 } from '../engine/endingEngine'
+import { applyNegotiationOutcome } from '../engine/negotiationEngine'
 import {
   getHallOfFame,
+  getMetaProfile,
   loadFromSlot,
+  markMinigameCleared,
   recordHallOfFame,
+  saveMetaProfile,
   saveToSlot
 } from '../engine/saveManager'
+import { soundEngine } from '../engine/soundEngine'
 import { createInitialState, type NewGameConfig } from '../engine/stateFactory'
 import {
+  getAchTitleLabel,
+  getAttrLevel,
+  getExpLevel,
+  getSocialCapacity,
+  getStudyPressureForTurn
+} from '../engine/studentAgeEngine'
+import {
   ALL_EVENTS,
+  addFavor,
+  addTrust,
   advanceTurn,
   applyAiMinigameResult,
   applyStats,
   applyVitals,
+  attemptConfession,
   buyBook,
+  chooseAchIncentive,
+  chooseWorldview,
   confirmSubjectSelection,
   getAllAvailableRouteEvents,
   getAvailableRouteEvent,
   getEffectiveActionEnergyCost,
   performAction,
   performParentInteraction,
+  refreshAchChoices,
   resolveEventChoice,
   resolveStudyQuiz,
-  toggleStrategyCard
+  toggleFollowClassmate,
+  toggleStrategyCard,
+  unlockExplorePerk,
+  unlockHighSchoolStrategy,
+  visitLocation
 } from '../engine/turnEngine'
 import type {
+  CoreAttrId,
   ElectiveChoice,
   EventChoice,
   ExamRecord,
   ExamStrategyId,
   GameState,
   HallOfFameEntry,
+  LocationId,
+  MetaProfile,
   ParentTopicId,
   PrimaryChoice,
   SubjectId,
-  VolunteerOption
+  VolunteerOption,
+  WorldviewId
 } from '../types/game'
 
 export type DrawerName =
   | null
-  | 'strategy'
-  | 'classmates'
+  | 'notebook'
   | 'shop'
   | 'saveload'
   | 'scoreHistory'
   | 'aiMinigame'
-  | 'bookshelf'
+  | 'negotiate'
   | 'parents'
+  // 兼容旧名称：打开对应手账页签
+  | 'strategy'
+  | 'classmates'
+  | 'bookshelf'
+
+export type NotebookTab =
+  | 'profile'
+  | 'academics'
+  | 'build'
+  | 'social'
+  | 'collection'
+  | 'cg'
+  | 'log'
 
 const screen = ref<'title' | 'playing'>('title')
 const state = ref<GameState>(
   createInitialState({
-    playerName: '周明轩',
+    playerName: '林致远',
     gender: 'boy',
     birthYear: 2012,
     familyPerk: 'scholar'
   })
 )
 
+const viewMode = ref<'scene' | 'map'>('scene')
 const activeDrawer = ref<DrawerName>(null)
+const notebookTab = ref<NotebookTab>('profile')
 const deviceDrawerOpen = ref(false)
 const selectedSubject = ref<SubjectId>('math')
 const selectedClassmateId = ref<string>('lin_zhixia')
 const toastMsg = ref<string | null>(null)
 const hallOfFame = ref<HallOfFameEntry[]>(getHallOfFame())
+const metaProfile = ref<MetaProfile>(getMetaProfile())
+const isMuted = ref<boolean>(soundEngine.isMuted())
+const lastEventOutcome = ref<{
+  title: string
+  resultText: string
+  tags: string[]
+} | null>(null)
+
 const perfMode = ref<'smooth' | 'standard'>(
   (() => {
     try {
@@ -100,9 +151,9 @@ const perfMode = ref<'smooth' | 'standard'>(
         typeof window !== 'undefined'
           ? window.localStorage.getItem('sa2030_perf_mode')
           : null
-      return saved === 'standard' ? 'standard' : 'smooth'
+      return saved === 'smooth' ? 'smooth' : 'standard'
     } catch {
-      return 'smooth'
+      return 'standard'
     }
   })()
 )
@@ -122,9 +173,14 @@ function togglePerfMode(): void {
   }
   showToast(
     perfMode.value === 'smooth'
-      ? '已切换为流畅版（关闭模糊与多余动效）'
+      ? '已切换为流畅模式（关闭毛玻璃模糊与常驻浮动）'
       : '已切换为标准动效'
   )
+}
+
+function toggleSoundMute(): void {
+  isMuted.value = soundEngine.toggleMute()
+  showToast(isMuted.value ? '已开启静音' : '已开启界面微音效')
 }
 
 let toastTimer: ReturnType<typeof setTimeout> | null = null
@@ -138,7 +194,7 @@ export function pushFloatingPopup(
   floatingPopups.value.push({ id, text, tone })
   setTimeout(() => {
     floatingPopups.value = floatingPopups.value.filter((p) => p.id !== id)
-  }, 1800)
+  }, 1850)
 }
 
 export function showToast(msg: string): void {
@@ -171,6 +227,24 @@ export function useGameStore() {
   const turnEnergyRecovery = computed(() =>
     getTurnEnergyRecovery(state.value, currentTurnInfo.value.isHoliday)
   )
+  const studyRank = computed(() => getStudyRankTier(state.value))
+  const socialCapacity = computed(() => getSocialCapacity(state.value))
+  const logicLv = computed(() => getAttrLevel(state.value.stats.logic))
+  const eqLv = computed(() => getAttrLevel(state.value.stats.eq))
+  const healthLv = computed(() => getAttrLevel(state.value.vitals.health))
+  const expLv = computed(() => getExpLevel(state.value.experience))
+  const achTitle = computed(() => getAchTitleLabel(state.value.achievement))
+  const nextStudyPressure = computed(() =>
+    getStudyPressureForTurn(state.value, state.value.turn)
+  )
+
+  const examCompletedThisTurn = computed(() =>
+    Boolean(
+      currentTurnInfo.value.examId &&
+        state.value.examHistory.some((e) => e.turn === state.value.turn)
+    )
+  )
+
   const ownedBooksCount = computed(
     () => Object.keys(state.value.bookProgress ?? {}).length
   )
@@ -182,7 +256,6 @@ export function useGameStore() {
   const strategySlotLimit = computed(
     () => STRATEGY_SLOT_LIMITS[currentStage.value]
   )
-
   const unreadMessagesCount = computed(
     () => state.value.messages.filter((m) => !m.read).length
   )
@@ -194,12 +267,26 @@ export function useGameStore() {
     return `距 ${state.value.birthYear + 18} 高考还有 ${TOTAL_TURNS - t} 回合`
   })
 
-  // 严格非重叠模态优先级：选科 > 考试 > 剧情 > 结局
+  // 严格非重叠模态优先级：选科 > 考试 > 成就激励 > 人生观 > 表白仪式 > 剧情 > 结局
   const activeBlockingModal = computed<
-    'subjectSelect' | 'exam' | 'event' | 'ending' | null
+    | 'subjectSelect'
+    | 'exam'
+    | 'achReward'
+    | 'worldviewPick'
+    | 'confession'
+    | 'event'
+    | 'ending'
+    | null
   >(() => {
     if (state.value.pendingSubjectSelect) return 'subjectSelect'
     if (state.value.pendingExamTurn !== null) return 'exam'
+    if (state.value.pendingAchChoices && state.value.pendingAchChoices.length > 0) {
+      return 'achReward'
+    }
+    if (state.value.pendingWorldviewPick && !state.value.worldview) {
+      return 'worldviewPick'
+    }
+    if (state.value.pendingConfessionId) return 'confession'
     if (state.value.pendingEventId !== null) return 'event'
     if (state.value.pendingEnding) return 'ending'
     return null
@@ -217,11 +304,17 @@ export function useGameStore() {
 
   const availableRouteCount = computed(() => availableRouteEvents.value.length)
 
+  const notebookAlertCount = computed(
+    () =>
+      availableRouteCount.value +
+      (state.value.explorePoints >= 1 ? 1 : 0)
+  )
+
   const protagonistMood = computed<'normal' | 'happy' | 'tired' | 'determined'>(() => {
-    if (state.value.vitals.energy < 28 || state.value.vitals.stress >= 72) {
+    if (state.value.vitals.energy < 20 || state.value.vitals.stress >= 72) {
       return 'tired'
     }
-    if (state.value.vitals.mood >= 78 && state.value.vitals.stress <= 40) {
+    if (state.value.vitals.mood >= 90 && state.value.vitals.stress <= 40) {
       return 'happy'
     }
     if (currentTurnInfo.value.examTitle || state.value.turn >= 65) {
@@ -239,6 +332,12 @@ export function useGameStore() {
     )
   })
 
+  function openNotebook(tab: NotebookTab = 'profile'): void {
+    notebookTab.value = tab
+    activeDrawer.value = 'notebook'
+    soundEngine.play('page')
+  }
+
   function ensureValidSelections(): void {
     const subs = activeSubjects.value
     if (!subs.includes(selectedSubject.value)) {
@@ -254,10 +353,13 @@ export function useGameStore() {
     state.value = createInitialState(config)
     activeDrawer.value = null
     deviceDrawerOpen.value = false
+    viewMode.value = 'scene'
     customBubble.value = ''
+    lastEventOutcome.value = null
     screen.value = 'playing'
     ensureValidSelections()
     saveToSlot('auto', state.value)
+    soundEngine.play('levelUp')
     showToast(`欢迎开启 ${state.value.birthYear} 届学生时代！`)
   }
 
@@ -270,9 +372,12 @@ export function useGameStore() {
     state.value = loaded
     activeDrawer.value = null
     deviceDrawerOpen.value = false
+    viewMode.value = 'scene'
     customBubble.value = ''
+    lastEventOutcome.value = null
     screen.value = 'playing'
     ensureValidSelections()
+    soundEngine.play('page')
     showToast('已读取存档！')
     return true
   }
@@ -287,9 +392,26 @@ export function useGameStore() {
     saveToSlot('auto', state.value)
   }
 
-  function runAction(actionId: string): void {
+  function visitCityLocation(locId: LocationId): void {
+    const loc = LOCATION_MAP[locId]
+    if (loc?.minStage === 'middle' && currentStage.value === 'elementary') {
+      showToast('「社团创客中心」将在升入初中后开放！')
+      return
+    }
+    const { encountered } = visitLocation(state.value, locId)
+    viewMode.value = 'scene'
+    soundEngine.play(encountered.length > 0 ? 'gain' : 'click')
+    if (encountered.length > 0) {
+      pushFloatingPopup(`偶遇 ${encountered[0]} · 好感↑`, 'positive')
+      showToast(`来到${loc.shortName}，正好碰见 ${encountered.join('、')}！`)
+    }
+  }
+
+  function runAction(actionId: string, overrideSubject?: SubjectId): void {
+    if (overrideSubject) selectedSubject.value = overrideSubject
     if (actionId === 'talk_parents') {
       activeDrawer.value = 'parents'
+      soundEngine.play('page')
       return
     }
     if (actionId === 'read_book') {
@@ -298,8 +420,8 @@ export function useGameStore() {
         (b) => progress[b.id] !== undefined && progress[b.id] < b.totalChapters
       )
       if (!hasUnfinished) {
-        activeDrawer.value = 'bookshelf'
-        showToast('书架暂无在读书籍，先去书店挑本好书吧！')
+        openNotebook('collection')
+        showToast('书架暂无在读书籍，先去商业街小店买本好书吧！')
         return
       }
     }
@@ -310,11 +432,18 @@ export function useGameStore() {
       selectedClassmateId.value
     )
     if (!res.ok) {
+      soundEngine.play('fail')
       showToast(res.message)
       return
     }
     if (res.launchesMinigame === 'ai_debug') {
       activeDrawer.value = 'aiMinigame'
+      soundEngine.play('page')
+      return
+    }
+    if (res.launchesMinigame === 'negotiate') {
+      activeDrawer.value = 'negotiate'
+      soundEngine.play('page')
       return
     }
     const subName = SUBJECT_META[selectedSubject.value]?.name ?? '学科'
@@ -331,32 +460,17 @@ export function useGameStore() {
       mateName,
       res.message.includes('水分')
     )
-    const isRelax = [
-      'sport_play',
-      'sleep_recover',
-      'citywalk_anime',
-      'club_activity',
-      'read_book'
-    ].includes(actionId)
-    const isEarn = actionId === 'chores_errand'
-    if (actionId === 'read_book') {
-      pushFloatingPopup('阅读收获 +三维', 'positive')
-    } else if (isRelax) {
-      pushFloatingPopup('身心舒畅 +状态', 'positive')
-    } else if (isEarn) {
-      pushFloatingPopup('零花钱到账！', 'positive')
-    } else if (res.message.includes('水分')) {
-      pushFloatingPopup('效率提升 (注意水分)', 'neutral')
-    } else {
-      pushFloatingPopup('掌握度 UP!', 'positive')
-    }
+    soundEngine.play(res.popupText?.includes('豁然开朗') ? 'crit' : 'gain')
+    pushFloatingPopup(res.popupText ?? '行动完成', res.popupTone ?? 'positive')
     showToast(res.message)
+    saveToSlot('auto', state.value)
   }
 
   function purchaseBook(bookId: string): void {
     const res = buyBook(state.value, bookId)
     showToast(res.message)
     if (res.ok) {
+      soundEngine.play('gain')
       pushFloatingPopup('新书已上架', 'positive')
       saveToSlot('auto', state.value)
     }
@@ -372,7 +486,8 @@ export function useGameStore() {
     const res = performParentInteraction(state.value, topicId)
     showToast(res.message)
     if (res.ok) {
-      pushFloatingPopup('亲子默契 +', 'positive')
+      soundEngine.play('gain')
+      pushFloatingPopup('信任 & 默契↑', 'positive')
       saveToSlot('auto', state.value)
     }
     return res
@@ -388,7 +503,32 @@ export function useGameStore() {
 
   function finishAiMinigame(won: boolean, subjectId: SubjectId): string {
     const msg = applyAiMinigameResult(state.value, won, subjectId)
+    if (won) {
+      metaProfile.value = markMinigameCleared('aiDebug')
+      soundEngine.play('crit')
+    } else {
+      soundEngine.play('fail')
+    }
     saveToSlot('auto', state.value)
+    return msg
+  }
+
+  function finishNegotiation(
+    targetId: 'allowance' | 'sleep' | 'praise' | 'gear_subsidy',
+    won: boolean,
+    trustCost: number
+  ): string {
+    const msg = applyNegotiationOutcome(state.value, targetId, won, trustCost)
+    if (won) {
+      metaProfile.value = markMinigameCleared('negotiation')
+      soundEngine.play('levelUp')
+      pushFloatingPopup('家庭议事达成！', 'positive')
+    } else {
+      soundEngine.play('fail')
+      pushFloatingPopup('下次重谈信任减半', 'neutral')
+    }
+    saveToSlot('auto', state.value)
+    showToast(msg)
     return msg
   }
 
@@ -396,8 +536,9 @@ export function useGameStore() {
     const res = resolveStudyQuiz(state.value, selectedIndex)
     if (res.message) {
       if (selectedIndex !== null) {
+        soundEngine.play(res.correct ? 'crit' : 'click')
         pushFloatingPopup(
-          res.correct ? '思路贯通 +掌握度' : '考点补漏 +1.0',
+          res.correct ? '思路贯通 · 智力↑' : '考点补漏',
           res.correct ? 'positive' : 'neutral'
         )
       }
@@ -414,14 +555,43 @@ export function useGameStore() {
     customBubble.value = ''
     advanceTurn(state.value)
     ensureValidSelections()
-    pushFloatingPopup(`第 ${state.value.turn} 回合 · ${currentTurnInfo.value.periodLabel}`, 'neutral')
+    soundEngine.play('page')
+    pushFloatingPopup(
+      `第 ${state.value.turn} 回合 · ${currentTurnInfo.value.periodLabel}`,
+      'neutral'
+    )
     saveToSlot('auto', state.value)
   }
 
   function chooseEventOption(choice: EventChoice): void {
     if (!pendingEvent.value) return
-    resolveEventChoice(state.value, pendingEvent.value, choice)
+    const ev = pendingEvent.value
+    const tags: string[] = []
+    const ef = choice.effects
+    if (ef.affinity) {
+      for (const [id, v] of Object.entries(ef.affinity)) {
+        if (v) tags.push(`${CLASSMATE_MAP[id]?.name ?? id} 好感 +${v}`)
+      }
+    }
+    if (ef.stats?.logic) tags.push(`智力 +${ef.stats.logic}`)
+    if (ef.stats?.eq) tags.push(`情商 +${ef.stats.eq}`)
+    if (ef.vitals?.health) tags.push(`体魄 +${ef.vitals.health}`)
+    if (ef.vitals?.mood) tags.push(`心情 ${ef.vitals.mood >= 0 ? '+' : ''}${ef.vitals.mood}`)
+    if (ef.vitals?.stress) tags.push(`压力 ${ef.vitals.stress >= 0 ? '+' : ''}${ef.vitals.stress}`)
+    if (ef.grantKeepsake) tags.push(`珍视物「${ef.grantKeepsake}」`)
+
+    lastEventOutcome.value = {
+      title: ev.title,
+      resultText: choice.resultText,
+      tags
+    }
+    resolveEventChoice(state.value, ev, choice)
+    soundEngine.play('gain')
     saveToSlot('auto', state.value)
+  }
+
+  function dismissEventOutcome(): void {
+    lastEventOutcome.value = null
   }
 
   function getRouteEventFor(classmateId: string) {
@@ -433,21 +603,93 @@ export function useGameStore() {
     const ev = getAvailableRouteEvent(state.value, classmateId)
     if (!ev) return
     activeDrawer.value = null
+    lastEventOutcome.value = null
     state.value.pendingEventId = ev.id
+    soundEngine.play('page')
+  }
+
+  function toggleFollow(classmateId: string): void {
+    const res = toggleFollowClassmate(state.value, classmateId)
+    showToast(res.message)
+    saveToSlot('auto', state.value)
+  }
+
+  function openConfession(classmateId: string): void {
+    state.value.pendingConfessionId = classmateId
+    activeDrawer.value = null
+  }
+
+  function submitConfession(classmateId: string) {
+    const res = attemptConfession(state.value, classmateId)
+    if (res.ok && res.success) {
+      soundEngine.play('confess')
+      pushFloatingPopup('表白成功！成为恋人', 'positive')
+    } else {
+      soundEngine.play('fail')
+      pushFloatingPopup('继续积累好感与三维', 'neutral')
+    }
+    showToast(res.message)
+    saveToSlot('auto', state.value)
+    return res
+  }
+
+  function pickAchIncentive(incentiveId: string, limitBreakTarget?: CoreAttrId): void {
+    const res = chooseAchIncentive(state.value, incentiveId, limitBreakTarget)
+    showToast(res.message)
+    if (res.ok) {
+      soundEngine.play('levelUp')
+      saveToSlot('auto', state.value)
+    }
+  }
+
+  function refreshAch(): void {
+    const res = refreshAchChoices(state.value)
+    showToast(res.message)
+  }
+
+  function pickWorldview(worldviewId: WorldviewId): void {
+    const res = chooseWorldview(state.value, worldviewId)
+    showToast(res.message)
+    if (res.ok) {
+      soundEngine.play('levelUp')
+      saveToSlot('auto', state.value)
+    }
+  }
+
+  function buyExplorePerk(perkId: string): void {
+    const res = unlockExplorePerk(state.value, perkId)
+    showToast(res.message)
+    if (res.ok) {
+      soundEngine.play('gain')
+      saveToSlot('auto', state.value)
+    }
+  }
+
+  function buyHighSchoolStrategy(stratId: string): void {
+    const res = unlockHighSchoolStrategy(state.value, stratId)
+    showToast(res.message)
+    if (res.ok) {
+      soundEngine.play('gain')
+      saveToSlot('auto', state.value)
+    }
   }
 
   function runExam(
     examStrategy: ExamStrategyId,
-    minigameBonusPct: number
+    minigameBonusPct: number,
+    isMajorBoard = false
   ): ExamRecord {
     const record = simulateExam(state.value, examStrategy, minigameBonusPct)
     state.value.examHistory.push(record)
     state.value.money += record.rewardMoney
-    if (record.newSchoolTier) {
-      state.value.schoolTier = record.newSchoolTier
+    if (record.rewardTrust) addTrust(state.value, record.rewardTrust)
+    if (record.newSchoolTier) state.value.schoolTier = record.newSchoolTier
+    if (isMajorBoard) {
+      metaProfile.value = markMinigameCleared('examBoard')
     }
+    soundEngine.play('bell')
     state.value.turnLog.unshift(
-      `【${record.examTitle}】总分 ${record.totalScore}/${record.fullTotalScore}，年级第 ${record.gradeRank} 名，获得奖励 ¥${record.rewardMoney}`
+      `【${record.examTitle}】总分 ${record.totalScore}/${record.fullTotalScore}，年级第 ${record.gradeRank} 名，奖学金 +¥${record.rewardMoney}`
     )
     return record
   }
@@ -474,12 +716,14 @@ export function useGameStore() {
     }
     ensureValidSelections()
     saveToSlot('auto', state.value)
+    soundEngine.play('levelUp')
     showToast(res.message)
     return true
   }
 
   function toggleStrategy(cardId: string): void {
     const res = toggleStrategyCard(state.value, cardId)
+    soundEngine.play(res.ok ? 'click' : 'fail')
     showToast(res.message)
   }
 
@@ -488,14 +732,14 @@ export function useGameStore() {
     if (!post || post.likedByPlayer) return
     post.likedByPlayer = true
     post.likes += 1
-    applyVitals(state.value, { mood: 2 })
+    applyVitals(state.value, { mood: 1 })
     if (state.value.classmates[post.authorId]) {
-      const cm = state.value.classmates[post.authorId]
-      cm.affinity = Math.min(100, cm.affinity + 2)
-      showToast(`点赞了 ${post.authorName} 的动态（好感 +2，心情 +2）`)
+      const gained = addFavor(state.value, post.authorId, 1)
+      showToast(`点赞了 ${post.authorName} 的动态（好感 +${gained}，心情 +1）`)
     } else {
-      showToast('已点赞动态（心情 +2）')
+      showToast('已点赞动态（心情 +1）')
     }
+    soundEngine.play('click')
   }
 
   function commentPost(postId: string): void {
@@ -506,13 +750,13 @@ export function useGameStore() {
     const text = replies[(post.turn + post.likes) % replies.length]
     post.comments.push({ author: state.value.playerName, text })
     if (state.value.classmates[post.authorId]) {
-      const cm = state.value.classmates[post.authorId]
-      cm.affinity = Math.min(100, cm.affinity + 3)
-      showToast(`评论互动成功（${post.authorName}好感 +3）`)
+      const gained = addFavor(state.value, post.authorId, 1.5)
+      showToast(`评论互动成功（${post.authorName}好感 +${gained}）`)
     } else {
       applyVitals(state.value, { mood: 2 })
       showToast('评论成功（心情 +2）')
     }
+    soundEngine.play('click')
   }
 
   function markMessagesRead(): void {
@@ -528,7 +772,18 @@ export function useGameStore() {
     msg.read = true
     state.value.money += msg.redPacketAmount
     applyVitals(state.value, { mood: 6 })
+    soundEngine.play('gain')
     showToast(`领取红包 ¥${msg.redPacketAmount}，心情 +6！`)
+  }
+
+  function getItemEffectivePrice(itemId: string, basePrice: number): number {
+    if (
+      state.value.negotiationLevels?.gearSubsidy &&
+      (itemId === 'gear_tablet_pen' || itemId === 'gear_anc_earphone')
+    ) {
+      return Math.round(basePrice * 0.5)
+    }
+    return basePrice
   }
 
   function buyShopItem(itemId: string, giftTargetId?: string): void {
@@ -538,11 +793,34 @@ export function useGameStore() {
       showToast('该装备已拥有')
       return
     }
-    if (state.value.money < item.price) {
-      showToast(`零花钱不足（需 ¥${item.price}）`)
+    const price = getItemEffectivePrice(item.id, item.price)
+    if (state.value.money < price) {
+      showToast(`零花钱不足（需 ¥${price}）`)
       return
     }
-    state.value.money -= item.price
+
+    if (item.category === 'gift' && giftTargetId) {
+      const def = CLASSMATE_MAP[giftTargetId]
+      const cmState = state.value.classmates[giftTargetId]
+      if (!def || !cmState) return
+      if (cmState.giftedThisTurn) {
+        showToast(`本回合已经送过 ${def.name} 礼物了，下回合再来吧。`)
+        return
+      }
+      state.value.money -= price
+      cmState.giftedThisTurn = true
+      const isFav = def.favoriteGiftIds.includes(item.id)
+      const gained = addFavor(state.value, giftTargetId, isFav ? 12 : 7)
+      applyVitals(state.value, { mood: 4 })
+      soundEngine.play('gain')
+      pushFloatingPopup(`${def.name}好感 +${gained}`, 'positive')
+      showToast(
+        `送给 ${def.name}【${item.name}】${isFav ? '（TA超喜欢！）' : ''}：好感 +${gained}`
+      )
+      return
+    }
+
+    state.value.money -= price
 
     if (item.category === 'gear') {
       state.value.ownedGear.push(item.id)
@@ -556,7 +834,8 @@ export function useGameStore() {
         }
       }
       if (item.id === 'gear_anc_earphone') applyStats(state.value, { grit: 3 })
-      showToast(`购入学习装备【${item.name}】！`)
+      soundEngine.play('levelUp')
+      showToast(`购入学习装备【${item.name}】（¥${price}）！`)
       return
     }
 
@@ -568,22 +847,35 @@ export function useGameStore() {
       } else if (item.id === 'item_massage') {
         applyVitals(state.value, { health: 10, stress: -18, energy: 10 })
       }
+      soundEngine.play('gain')
       showToast(`使用了【${item.name}】！`)
-      return
     }
+  }
 
-    if (item.category === 'gift' && giftTargetId) {
-      const def = CLASSMATE_MAP[giftTargetId]
-      const cmState = state.value.classmates[giftTargetId]
-      if (!def || !cmState) return
-      const isFav = def.favoriteGiftIds.includes(item.id)
-      const gain = isFav ? 14 : 9
-      cmState.affinity = Math.min(100, cmState.affinity + gain)
-      applyVitals(state.value, { mood: 5 })
-      showToast(
-        `送给 ${def.name}【${item.name}】${isFav ? '（TA超喜欢！）' : ''}：好感 +${gain}`
-      )
+  function unlockHonorShopItem(shopId: string): boolean {
+    const item = HONOR_SHOP_ITEMS.find((i) => i.id === shopId)
+    if (!item) return false
+    const meta = getMetaProfile()
+    if (meta.unlockedShopIds.includes(shopId)) {
+      showToast('已解锁该项目')
+      return false
     }
+    if (meta.honorPoints < item.cost) {
+      showToast(`荣誉点不足（需要 ${item.cost}，当前 ${meta.honorPoints}）`)
+      return false
+    }
+    meta.honorPoints -= item.cost
+    meta.unlockedShopIds.push(shopId)
+    if (shopId === 'shop_talent_1' || shopId === 'shop_talent_2') {
+      meta.talentBonusPoints += 2
+    } else if (shopId === 'shop_talent_3' || shopId === 'shop_talent_4') {
+      meta.talentBonusPoints += 3
+    }
+    saveMetaProfile(meta)
+    metaProfile.value = meta
+    soundEngine.play('levelUp')
+    showToast(`时光档案馆解锁【${item.name}】！`)
+    return true
   }
 
   function getVolunteerChoices(): VolunteerOption[] {
@@ -592,24 +884,33 @@ export function useGameStore() {
 
   function finalizeVolunteerEnding(option: VolunteerOption): void {
     resolveEnding(state.value, option)
+    metaProfile.value = getMetaProfile()
     hallOfFame.value = recordHallOfFame(state.value)
     saveToSlot('auto', state.value)
+    soundEngine.play('levelUp')
   }
 
   return reactive({
     screen,
     state,
+    viewMode,
     activeDrawer,
+    notebookTab,
     deviceDrawerOpen,
     selectedSubject,
     selectedClassmateId,
     toastMsg,
     perfMode,
     togglePerfMode,
+    isMuted,
+    toggleSoundMute,
+    lastEventOutcome,
+    dismissEventOutcome,
     floatingPopups,
     protagonistMood,
     protagonistBubble,
     hallOfFame,
+    metaProfile,
     calendar,
     currentTurnInfo,
     currentStage,
@@ -621,18 +922,38 @@ export function useGameStore() {
     studyEfficiency,
     maxEnergy,
     turnEnergyRecovery,
+    studyRank,
+    socialCapacity,
+    logicLv,
+    eqLv,
+    healthLv,
+    expLv,
+    achTitle,
+    nextStudyPressure,
+    examCompletedThisTurn,
     ownedBooksCount,
     finishedBooksCount,
     keepsakesCount,
     strategySlotLimit,
     unreadMessagesCount,
+    notebookAlertCount,
     countdownText,
     activeBlockingModal,
     pendingEvent,
     availableRouteEvents,
     availableRouteCount,
+    openNotebook,
+    visitCityLocation,
     getRouteEventFor,
     startRouteChapter,
+    toggleFollow,
+    openConfession,
+    submitConfession,
+    pickAchIncentive,
+    refreshAch,
+    pickWorldview,
+    buyExplorePerk,
+    buyHighSchoolStrategy,
     startNewGame,
     loadGame,
     replaceState,
@@ -642,6 +963,7 @@ export function useGameStore() {
     selectActiveBook,
     talkToParents,
     finishAiMinigame,
+    finishNegotiation,
     answerStudyQuiz,
     nextTurn,
     chooseEventOption,
@@ -653,7 +975,9 @@ export function useGameStore() {
     commentPost,
     markMessagesRead,
     claimRedPacket,
+    getItemEffectivePrice,
     buyShopItem,
+    unlockHonorShopItem,
     getVolunteerChoices,
     finalizeVolunteerEnding
   })

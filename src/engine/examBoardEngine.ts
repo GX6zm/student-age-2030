@@ -7,6 +7,7 @@ import type {
   SubjectId,
   TurnInfo
 } from '../types/game'
+import { getAttrLevel } from './studentAgeEngine'
 
 export function isMajorBoardExam(turnInfo: TurnInfo): boolean {
   return Boolean(
@@ -29,6 +30,60 @@ export function getAdjacentIndices(index: number): number[] {
   return out
 }
 
+function getSurrounding3x3Indices(index: number): number[] {
+  const r0 = Math.floor(index / 5)
+  const c0 = index % 5
+  const out: number[] = []
+  for (let dr = -1; dr <= 1; dr++) {
+    for (let dc = -1; dc <= 1; dc++) {
+      const nr = r0 + dr
+      const nc = c0 + dc
+      if (nr >= 0 && nr < 5 && nc >= 0 && nc < 5) {
+        out.push(nr * 5 + nc)
+      }
+    }
+  }
+  return out
+}
+
+export function updateAdjacentClues(board: ExamBoardState, state: GameState): void {
+  const logicLv = getAttrLevel(state.stats.logic)
+  const showDetail = logicLv >= 3 || state.stats.discipline >= 50 || (state.highSchoolStrategies ?? []).includes('hs_fast_read')
+
+  for (const t of board.tiles) {
+    if (t.revealed) {
+      t.adjacentHint = undefined
+      t.adjacentHintColor = undefined
+      continue
+    }
+    const reachable = getAdjacentIndices(t.index).some((n) => board.tiles[n]?.revealed)
+    if (!reachable) {
+      t.adjacentHint = undefined
+      t.adjacentHintColor = undefined
+      continue
+    }
+    if (t.kind === 'subject' && t.subjectId) {
+      t.adjacentHint = showDetail ? SUBJECT_META[t.subjectId].shortName : '科'
+      t.adjacentHintColor = SUBJECT_META[t.subjectId].color
+    } else if (t.kind === 'insight') {
+      t.adjacentHint = '✦'
+      t.adjacentHintColor = '#d97706'
+    } else if (t.kind === 'crown') {
+      t.adjacentHint = '★'
+      t.adjacentHintColor = '#9333ea'
+    } else if (t.kind === 'eq_intuition' || t.kind === 'body_focus' || t.kind === 'review') {
+      t.adjacentHint = '+'
+      t.adjacentHintColor = '#16a34a'
+    } else if (t.kind === 'trap') {
+      t.adjacentHint = t.markedTrap || logicLv >= 5 ? '!' : '·'
+      t.adjacentHintColor = t.markedTrap || logicLv >= 5 ? '#dc2626' : '#8c735b'
+    } else if (t.kind === 'bell') {
+      t.adjacentHint = '终'
+      t.adjacentHintColor = '#ea580c'
+    }
+  }
+}
+
 export function createExamBoard(
   state: GameState,
   strategy: ExamStrategyId
@@ -46,17 +101,18 @@ export function createExamBoard(
     subjects.reduce((acc, sid) => acc + (state.subjects[sid]?.mastery ?? 45), 0) /
     Math.max(1, subjects.length)
 
-  const hasFlow = state.vitals.mood >= 72 && state.vitals.stress <= 38
+  const hasFlow = state.vitals.mood >= 90 && state.vitals.stress <= 38
   const ks = state.keepsakes ?? []
   const ksSteps =
     (ks.includes('ks_threebody_mark') ? 1 : 0) +
-    (ks.includes('ks_lighthouse_mark') ? 1 : 0)
+    (ks.includes('ks_lighthouse_mark') ? 1 : 0) +
+    ((state.explorePerks ?? []).includes('exp_exam_aura') ? 2 : 0)
   const maxSteps = Math.max(
-    12,
+    11,
     Math.min(
-      20,
-      11 +
-        Math.floor(avgMastery / 18) +
+      22,
+      10 +
+        Math.floor(avgMastery / 16) +
         (strategy === 'careful' ? 1 : 0) +
         (hasFlow ? 1 : 0) +
         ksSteps
@@ -89,23 +145,26 @@ export function createExamBoard(
     col: 4,
     kind: 'bell',
     label: '交卷铃',
-    points: 35,
+    points: 36,
     revealed: false
   }
 
-  // 生成中间 23 格（1..23）的内容并做确定性洗牌
+  const eqLv = getAttrLevel(state.stats.eq)
+  const healthLv = getAttrLevel(state.vitals.health)
+
   const pool: Array<Omit<ExamBoardTile, 'index' | 'row' | 'col' | 'revealed'>> = [
     { kind: 'crown', label: '压轴真题', points: 55 },
     { kind: 'crown', label: '压轴真题', points: 55 },
-    { kind: 'insight', label: '灵光一闪', points: 12 },
-    { kind: 'insight', label: '灵光一闪', points: 12 },
-    { kind: 'insight', label: '灵光一闪', points: 12 },
+    { kind: 'insight', label: '触类旁通', points: 16 },
+    { kind: 'insight', label: '触类旁通', points: 16 },
+    { kind: 'eq_intuition', label: '揣摩题意', points: Math.max(14, 10 + eqLv * 5) },
+    { kind: 'body_focus', label: '集中精神', points: Math.max(14, 10 + healthLv * 5) },
     { kind: 'trap', label: '思路卡壳', points: 0 },
     { kind: 'trap', label: '思路卡壳', points: 0 },
     { kind: 'trap', label: '思路卡壳', points: 0 },
     stage === 'elementary'
-      ? { kind: 'insight', label: '灵光一闪', points: 12 }
-      : { kind: 'review', label: '冷静复查', points: 20 }
+      ? { kind: 'insight', label: '触类旁通', points: 16 }
+      : { kind: 'review', label: '冷静复查', points: 22 }
   ]
 
   let subCursor = 0
@@ -116,7 +175,7 @@ export function createExamBoard(
       kind: 'subject',
       subjectId: sid,
       label: SUBJECT_META[sid].shortName,
-      points: Math.round(12 + m * 0.22)
+      points: Math.round(13 + m * 0.22)
     })
     subCursor++
   }
@@ -148,8 +207,7 @@ export function createExamBoard(
     }
   }
 
-  // 稳查策略或高自律自动标记 2 个陷阱提示
-  if (strategy === 'careful' || state.stats.discipline >= 55) {
+  if (strategy === 'careful' || state.stats.discipline >= 52) {
     let marked = 0
     for (const t of tiles) {
       if (t.kind === 'trap' && marked < 2) {
@@ -162,18 +220,20 @@ export function createExamBoard(
   const metMates = Object.values(state.classmates).filter((c) => c.met)
   const peekCharges = metMates.some((c) => c.relationMode === 'romance')
     ? 2
-    : metMates.some((c) => c.affinity >= 45 || c.relationMode === 'bestie')
+    : metMates.some((c) => c.affinity >= 150 || c.relationMode === 'bestie')
       ? 1
-      : 0
+      : (state.highSchoolStrategies ?? []).includes('hs_fast_read')
+        ? 1
+        : 0
 
-  return {
+  const board: ExamBoardState = {
     rows: 5,
     cols: 5,
     tiles,
     stepsLeft: maxSteps,
     maxSteps,
     score: 0,
-    targetScore: 180,
+    targetScore: 185,
     combo: 0,
     lastSubjectId: null,
     nextDouble: false,
@@ -181,9 +241,11 @@ export function createExamBoard(
     finished: false,
     activeCrownTileIndex: null,
     log: [
-      `考场开卷！共 ${maxSteps} 步思路，串联相同学科触发连击，直达右下角「交卷铃」结算高分奖励。`
+      `考场开卷！共 ${maxSteps} 步思路，已开启邻格线索提示：串联同科格触发连击，直达右下角「交卷铃」结算高分加成。`
     ]
   }
+  updateAdjacentClues(board, state)
+  return board
 }
 
 export function canFlipTile(board: ExamBoardState, index: number): boolean {
@@ -216,6 +278,7 @@ export function flipExamTile(
       tile.cleared = true
       const msg = '同伴灵光透视避开「思路卡壳」，不扣步数！'
       board.log.unshift(msg)
+      updateAdjacentClues(board, state)
       return { triggeredCrownQuiz: false, message: msg }
     }
     if (tile.kind === 'bell') {
@@ -224,18 +287,21 @@ export function flipExamTile(
       board.finished = true
       const msg = `直达交卷铃！提前交卷复查奖励 +${bonus} 分`
       board.log.unshift(msg)
+      updateAdjacentClues(board, state)
       return { triggeredCrownQuiz: false, message: msg }
     }
     if (tile.kind === 'crown') {
       board.activeCrownTileIndex = index
       const msg = '透视翻开「压轴真题」！答对可赢爆发得分！'
       board.log.unshift(msg)
+      updateAdjacentClues(board, state)
       return { triggeredCrownQuiz: true, message: msg }
     }
     const bonus = tile.points
     board.score += bonus
     const msg = `同伴透视零耗翻开【${tile.label}】+${bonus} 分`
     board.log.unshift(msg)
+    updateAdjacentClues(board, state)
     return { triggeredCrownQuiz: false, message: msg }
   }
 
@@ -254,7 +320,7 @@ export function flipExamTile(
     } else {
       board.combo = 0
     }
-    const comboMult = 1 + Math.min(3, board.combo) * 0.35
+    const comboMult = 1 + Math.min(4, board.combo) * 0.35
     const doubleMult = board.nextDouble ? 2 : 1
     board.nextDouble = false
     const pts = Math.round(tile.points * comboMult * doubleMult)
@@ -262,22 +328,37 @@ export function flipExamTile(
     board.lastSubjectId = tile.subjectId ?? null
     const tagParts: string[] = []
     if (board.combo > 0) tagParts.push(`${board.combo}连击`)
-    if (doubleMult > 1) tagParts.push('灵光×2')
+    if (doubleMult > 1) tagParts.push('灵感×2')
     const tag = tagParts.length > 0 ? `（${tagParts.join(' · ')}）` : ''
     msg = `攻克【${tile.label}】题块 +${pts} 分${tag}`
   } else if (tile.kind === 'insight') {
+    // 触类旁通：步数+1、下一格×2、照亮周围3×3格线索
     board.stepsLeft += 1
     board.nextDouble = true
     board.score += tile.points
-    msg = `触发灵光一闪！思路步数 +1，下一学科格得分 ×2（+${tile.points}）`
+    for (const ni of getSurrounding3x3Indices(index)) {
+      const nb = board.tiles[ni]
+      if (nb && !nb.revealed && nb.kind === 'trap') {
+        nb.markedTrap = true
+      }
+    }
+    msg = `触发触类旁通！步数 +1，下格 ×2，并排查周围 3×3 陷阱！（+${tile.points}）`
+  } else if (tile.kind === 'eq_intuition') {
+    board.score += tile.points
+    msg = `揣摩题意（情商加成）：精准踩中命题思路 +${tile.points} 分`
+  } else if (tile.kind === 'body_focus') {
+    board.score += tile.points
+    msg = `集中精神（体魄加成）：稳定发挥拿下 +${tile.points} 分`
   } else if (tile.kind === 'trap') {
     board.combo = 0
     board.lastSubjectId = null
-    if (state.stats.grit < 60) {
+    const immune =
+      state.stats.grit >= 60 || (state.achIncentives ?? []).includes('inc_iron')
+    if (!immune) {
       board.stepsLeft = Math.max(0, board.stepsLeft - 1)
-      msg = '踩中思路卡壳！连击中断且额外消耗 1 步（抗压 ≥ 60 可免疫）'
+      msg = '踩中思路卡壳！连击中断且额外消耗 1 步（抗压≥60或铁人三项可免疫）'
     } else {
-      msg = '虽遇卡壳但心态够稳（抗压 ≥ 60），仅中断连击未扣步！'
+      msg = '心态稳健免疫卡壳扣步，仅中断当前连击！'
     }
   } else if (tile.kind === 'review') {
     board.score += tile.points
@@ -294,6 +375,7 @@ export function flipExamTile(
   }
 
   board.log.unshift(msg)
+  updateAdjacentClues(board, state)
   if (board.stepsLeft <= 0 && !triggeredCrownQuiz) {
     board.finished = true
   }
@@ -325,6 +407,6 @@ export function resolveCrownQuiz(board: ExamBoardState, correct: boolean): strin
 
 export function computeBoardBonusPct(board: ExamBoardState): number {
   const ratio = board.score / Math.max(1, board.targetScore)
-  const raw = ratio <= 1 ? -0.01 + ratio * 0.08 : 0.07 + (ratio - 1) * 0.1
+  const raw = ratio <= 1 ? -0.01 + ratio * 0.085 : 0.075 + (ratio - 1) * 0.09
   return Math.round(Math.max(-0.01, Math.min(0.11, raw)) * 1000) / 1000
 }

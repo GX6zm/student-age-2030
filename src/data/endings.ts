@@ -19,6 +19,10 @@ export interface CareerSpec {
   id: string
   title: string
   summary: string
+  weights: { logic: number; eq: number; health: number }
+  scoreRate: number
+  star3MinPotential: number
+  star3MinStudyRankLv: number // 1..12
 }
 
 export const UNIVERSITY_TIERS: UniversityTierSpec[] = [
@@ -125,49 +129,81 @@ export const CAREER_ENDINGS: Record<string, CareerSpec> = {
     id: 'ai_architect',
     title: '多模态大模型系统架构师',
     summary:
-      '你没有被 AI 工具替代，反而成为驯服算力与模型的人。大学期间深耕算法与系统工程，2034 年加入前沿实验室，负责下一代教育与科学推理智能体研发。'
+      '你没有被 AI 工具替代，反而成为驯服算力与模型的人。大学期间深耕算法与系统工程，2034 年加入前沿实验室，负责下一代教育与科学推理智能体研发。',
+    weights: { logic: 2.2, eq: 1.0, health: 0.6 },
+    scoreRate: 10,
+    star3MinPotential: 2600,
+    star3MinStudyRankLv: 9
   },
   robotics_engineer: {
     id: 'robotics_engineer',
     title: '具身智能与芯片研发工程师',
     summary:
-      '从中学实验室焊电路板到大学参与机器人竞赛，你把数理功底化作了看得见、摸得着的精密机械与国产算力芯片。'
+      '从中学实验室焊电路板到大学参与机器人竞赛，你把数理功底化作了看得见、摸得着的精密机械与国产算力芯片。',
+    weights: { logic: 2.0, eq: 0.8, health: 1.0 },
+    scoreRate: 10,
+    star3MinPotential: 2500,
+    star3MinStudyRankLv: 9
   },
   clinical_doctor: {
     id: 'clinical_doctor',
     title: '三甲医院青年主治医师 / 医学研究者',
     summary:
-      '熬过了医学院漫长而严谨的记忆与临床考验，如今站在无影灯与 AI 辅助诊断屏幕前，你始终记得当初选科时写下的那句“医者仁心”。'
+      '熬过了医学院漫长而严谨的记忆与临床考验，如今站在无影灯与 AI 辅助诊断屏幕前，你始终记得当初选科时写下的那句“医者仁心”。',
+    weights: { logic: 1.6, eq: 1.3, health: 1.1 },
+    scoreRate: 12,
+    star3MinPotential: 2700,
+    star3MinStudyRankLv: 10
   },
   research_fellow: {
     id: 'research_fellow',
     title: '国家实验室基础学科青年研究员',
     summary:
-      '拒绝短平快的浮躁，用十几年练就的专注与数理定力，你在基础数学与量子物理交叉前沿静静推进人类知识的边界。'
+      '拒绝短平快的浮躁，用十几年练就的专注与数理定力，你在基础数学与量子物理交叉前沿静静推进人类知识的边界。',
+    weights: { logic: 2.4, eq: 0.6, health: 0.7 },
+    scoreRate: 12,
+    star3MinPotential: 2800,
+    star3MinStudyRankLv: 10
   },
   quant_analyst: {
     id: 'quant_analyst',
     title: '绿色产业投研与数据策略分析师',
     summary:
-      '敏锐的逻辑直觉加上极佳的情商与沟通能力，让你在复杂的数据模型与真实产业决策之间游刃有余。'
+      '敏锐的逻辑直觉加上极佳的情商与沟通能力，让你在复杂的数据模型与真实产业决策之间游刃有余。',
+    weights: { logic: 1.5, eq: 1.7, health: 0.6 },
+    scoreRate: 8,
+    star3MinPotential: 2300,
+    star3MinStudyRankLv: 8
   },
   digital_counsel: {
     id: 'digital_counsel',
     title: '涉外科技合规律师 / 公务骨干',
     summary:
-      '在 AI 版权、算法伦理与数字经济立法蓬勃发展的 2030 年代，你以扎实的法律条文功底与人文关怀守护规则与公平。'
+      '在 AI 版权、算法伦理与数字经济立法蓬勃发展的 2030 年代，你以扎实的法律条文功底与人文关怀守护规则与公平。',
+    weights: { logic: 1.2, eq: 2.0, health: 0.7 },
+    scoreRate: 10,
+    star3MinPotential: 2450,
+    star3MinStudyRankLv: 9
   },
   indie_creator: {
     id: 'indie_creator',
     title: '独立游戏制作人 / 互动内容主理人',
     summary:
-      '中学时在校园墙和社团里积攒的吐槽与脑洞最终开花结果——你亲手做出了让无数同龄人共鸣的数字作品。'
+      '中学时在校园墙和社团里积攒的吐槽与脑洞最终开花结果——你亲手做出了让无数同龄人共鸣的数字作品。',
+    weights: { logic: 1.3, eq: 1.5, health: 1.0 },
+    scoreRate: 6,
+    star3MinPotential: 2100,
+    star3MinStudyRankLv: 7
   },
   cultural_editor: {
     id: 'cultural_editor',
     title: '深度非虚构作家 / 青年文化出版人',
     summary:
-      '在信息爆炸的时代，你依然相信文字的温度与历史的纵深，用纪录片与长篇文字记录下 2010 后这一代人独特的青春。'
+      '在信息爆炸的时代，你依然相信文字的温度与历史的纵深，用纪录片与长篇文字记录下 2010 后这一代人独特的青春。',
+    weights: { logic: 1.2, eq: 1.9, health: 0.7 },
+    scoreRate: 10,
+    star3MinPotential: 2400,
+    star3MinStudyRankLv: 8
   }
 }
 
@@ -181,11 +217,11 @@ export const ACHIEVEMENT_DEFINITIONS: Array<{
   { id: 'ach_top_school', name: '一中传说', desc: '以最高学校档位参加高考' },
   { id: 'ach_650', name: '六五零俱乐部', desc: '高考总分达到 650 分及以上' },
   { id: 'ach_olympiad', name: '竞赛摘星者', desc: '学科竞赛积分达到 25 分以上' },
-  { id: 'ach_iron_body', name: '健康第一', desc: '毕业时体魄 ≥ 80 且经历过体育中考' },
-  { id: 'ach_best_friend', name: '青春同行人', desc: '至少一位同学好感度达到 85+' },
-  { id: 'ach_social_butterfly', name: '校园人脉王', desc: '四位同学好感度均达到 55+' },
+  { id: 'ach_iron_body', name: '体魄过人', desc: '毕业时体魄达到 Lv.7（450）以上' },
+  { id: 'ach_best_friend', name: '高山流水', desc: '至少一位同学好感度达到挚友（250+）' },
+  { id: 'ach_soulmate', name: '此生至交', desc: '至少一位同学达到至交（400+）或表白相守' },
   { id: 'ach_route_lin', name: '十二年之约', desc: '走完林知夏五幕专属个人线' },
-  { id: 'ach_route_lu', name: '双星并肩', desc: '走完陆沉舟五幕专属个人线' },
-  { id: 'ach_route_chen', name: '热血不散场', desc: '走完陈燃五幕专属个人线' },
+  { id: 'ach_route_lu', name: '双星并肩', desc: '走完陆沉舟五幕兄弟线' },
+  { id: 'ach_route_chen', name: '热血不散场', desc: '走完陈燃五幕兄弟线' },
   { id: 'ach_route_su', name: '理性与微光', desc: '走完苏晚晴五幕专属个人线' }
 ]

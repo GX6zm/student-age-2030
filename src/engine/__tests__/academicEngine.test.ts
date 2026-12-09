@@ -90,8 +90,8 @@ describe('academicEngine', () => {
   })
 
   it('tracks hot subjects, cross-subject synergy, streak fatigue, and stage-gated drill/water actions', () => {
-    expect(getMasteryTier(35).label).toBe('入门')
-    expect(getMasteryTier(78).label).toBe('拔尖')
+    expect(getMasteryTier(35).label).toBe('追赶')
+    expect(getMasteryTier(82).label).toBe('拔尖')
     expect(pickTurnHotSubjects(1, ['chinese', 'math', 'english', 'general'])).toHaveLength(1)
     expect(
       pickTurnHotSubjects(20, ['chinese', 'math', 'english', 'physics'])
