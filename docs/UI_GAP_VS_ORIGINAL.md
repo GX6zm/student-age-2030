@@ -60,7 +60,7 @@
 | 事件 | `EvtCfg` | **677+** | `data/events.ts` **19** | **35.6×** |
 | 选项 | `OptionCfg` | **1067+** | 事件内联 | —— |
 | 台词 | `TalkCfg` | **68.2MB** | `data/dialogues.ts` 157 行（约 6KB） | **>1000×** |
-| 个性路线 | —— | —— | `data/characterRoutes.ts` 40 条 / 122 阶段 | —— |
+| 个性路线 | —— | —— | `data/characterRoutes.ts` 8 人 × 5 章 = 40 个事件 / 219 行台词 | —— |
 | 结局碎片 | `EndingPartCfg` | **1028** | `data/endings.ts` 26 大学档 + 8 职业结局 | **≈30×** |
 | 手机消息 | `PhoneMsgCfg` | **959** | 无（设备抽屉动态墙） | **∞** |
 | 朋友圈 | `KZoneContentCfg` | **370** | `data/socialFeed.ts` **20** | **18.5×** |
