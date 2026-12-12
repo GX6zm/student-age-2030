@@ -189,26 +189,35 @@ const moodBadgeText = computed(() => {
   right: -6px;
   font-size: 10.5px;
   font-weight: 800;
+  letter-spacing: 0.02em;
   padding: 2px 8px;
   border-radius: 999px;
-  background: #fcf8f0;
-  color: #3f362e;
-  border: 1.5px solid #8c735b;
+  background: #fdf7e7;
+  color: #5b4126;
+  border: 1.5px solid #b98b57;
+  box-shadow:
+    0 2px 0 rgba(139, 94, 52, 0.22),
+    0 4px 10px rgba(45, 36, 26, 0.14);
 }
 .standing-mood {
   bottom: 8px;
   right: 4px;
+  transform: rotate(-3deg);
 }
 .mood-happy {
-  background: #e4f5ec;
-  color: #1f6448;
+  background: #e8f4e4;
+  color: #2f6b40;
 }
 .mood-tired {
-  background: #fffbeb;
-  color: #b45309;
+  background: #f6eddc;
+  color: #8a6a35;
 }
 .mood-determined {
-  background: #eef2ff;
-  color: #4338ca;
+  background: #e7eefa;
+  color: #2f5382;
+}
+.mood-shock {
+  background: #fbe9ee;
+  color: #96322c;
 }
 </style>

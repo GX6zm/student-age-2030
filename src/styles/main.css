@@ -1,42 +1,76 @@
+/* ============================================================
+   学生时代 2030 · 视觉系统（《学生时代》参考风格）
+   ------------------------------------------------------------
+   语言：奶油纸面 + 木纹描边 + 胶带标签 + 书法标题 + 场景氛围
+   层级：tokens → 基础排版 → 场景层 → 控件 → 纸面 → 弹窗 → 动画
+   ============================================================ */
+
 :root {
-  --paper: #fcf8f0;
-  --paper-card: #fffdf8;
-  --paper-soft: #f5ede0;
-  --paper-glass: rgba(252, 248, 240, 0.96);
-  --paper-strong: #fffdf9;
-  --ink: #2c241e;
-  --ink-soft: #6f5d4d;
-  --border-warm: #cdbba6;
-  --border-ink: #8c735b;
-  --accent: #3a6fa8;
-  --accent-soft: #e9f1fa;
-  --accent-text: #275382;
-  --warm-amber: #d97236;
-  --success: #2e6f56;
-  --warn: #d48221;
-  --danger: #c43e3e;
-  --radius: 16px;
-  --shadow-card: 0 4px 0 rgba(107, 83, 59, 0.14), 0 10px 24px rgba(45, 36, 26, 0.10);
-  --shadow-float: 0 6px 0 rgba(90, 68, 48, 0.16), 0 20px 44px rgba(45, 36, 26, 0.18);
-  --font-sans: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  /* 纸 */
+  --paper: #fbf3e3;
+  --paper-card: #fffdf6;
+  --paper-soft: #f5e8cd;
+  --paper-deep: #f0ddb8;
+  --paper-glass: rgba(255, 253, 246, 0.94);
+  --paper-strong: #fffdf7;
+
+  /* 墨 */
+  --ink: #3f2d1d;
+  --ink-soft: #7c6547;
+  --ink-faint: #a48a67;
+
+  /* 木与胶带 */
+  --wood: #b98b57;
+  --wood-dark: #8b5e34;
+  --wood-light: #ddbb8c;
+  --tape: #f2d79f;
+  --tape-dark: #d9b269;
+  --border-warm: #dcc19a;
+  --border-ink: #b98b57;
+
+  /* 强调色（学段主题） */
+  --accent: #4e7fb0;
+  --accent-soft: #e3edf8;
+  --accent-text: #2f5b85;
+  --tan: #f0cf95;
+  --tan-deep: #d5a45c;
+  --gold: #e0a53f;
+  --warm-amber: #d1813c;
+  --rose: #d9879e;
+
+  /* 状态 */
+  --success: #4e8c63;
+  --warn: #c98a2c;
+  --danger: #b8453f;
+
+  /* 形状与阴影 */
+  --radius: 13px;
+  --radius-lg: 18px;
+  --shadow-card: 0 2px 0 rgba(122, 88, 52, 0.16), 0 10px 22px rgba(58, 40, 24, 0.14);
+  --shadow-float: 0 4px 0 rgba(110, 78, 44, 0.2), 0 26px 52px rgba(40, 28, 16, 0.28);
+  --shadow-inset: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+
+  /* 字体 */
+  --font-sans: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei UI', 'Microsoft YaHei', 'Segoe UI', system-ui, sans-serif;
+  --font-display: 'STKaiti', 'KaiTi', 'Kaiti SC', 'Songti SC', 'SimSun', serif;
 }
 
 [data-stage='elementary'] {
-  --accent: #d97236;
-  --accent-soft: #fff1e5;
-  --accent-text: #a54a17;
+  --accent: #c9762f;
+  --accent-soft: #fbeadb;
+  --accent-text: #96531f;
 }
 
 [data-stage='middle'] {
-  --accent: #3a6fa8;
-  --accent-soft: #e9f1fa;
-  --accent-text: #255284;
+  --accent: #4e7fb0;
+  --accent-soft: #e3edf8;
+  --accent-text: #2f5b85;
 }
 
 [data-stage='high'] {
-  --accent: #4c58c4;
-  --accent-soft: #eef0fc;
-  --accent-text: #3741a3;
+  --accent: #5765b8;
+  --accent-soft: #e8eaf9;
+  --accent-text: #3a4590;
 }
 
 * {
@@ -47,9 +81,10 @@ body {
   margin: 0;
   font-family: var(--font-sans);
   color: var(--ink);
-  background: #f5ede0;
+  background: #f3e6c9;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 button {
@@ -57,7 +92,38 @@ button {
   cursor: pointer;
 }
 
-/* 全屏手账舞台 */
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  letter-spacing: 0.01em;
+}
+
+/*
+ * 纸面纹理
+ * ---------------------------------------------------------------
+ * 以下位图取自《学生时代》原版资源包（Unity Addressables 解包）：
+ *   assets/ui/panel-frame.png  弹窗外框：木边 + 米色纸面 + 左下折角（9 宫格切片 34）
+ *   assets/ui/sheet-card.png   卡片纸：金色细边 + 底层露出的青蓝纸（切片 26）
+ *   assets/ui/paper-grain.png  纸张纤维，平铺用
+ *   assets/ui/note-sticky.png  卷角便利贴
+ *   assets/ui/page-holes.png   右侧装订孔活页纸
+ *   assets/ui/wood-cabinet.png 木柜（档案 / 名人堂用）
+ * 仅作视觉还原用途，版权归原项目所有；若需发布请替换为自绘纹理。
+ */
+.paper-texture,
+.notebook-card,
+.glass-card {
+  background-color: var(--paper);
+  background-image: url('../assets/ui/paper-grain.png');
+  background-size: 420px;
+  background-repeat: repeat;
+}
+
+/* ============================================================
+   一、全屏舞台
+   ============================================================ */
+
 .game-stage {
   position: relative;
   height: 100vh;
@@ -78,16 +144,17 @@ button {
   object-fit: cover;
   z-index: 0;
   pointer-events: none;
-  transition: opacity 0.35s ease;
+  transition: opacity 0.4s ease, filter 0.4s ease;
 }
 
+/* 场景顶部/底部渐隐，保证白色 HUD 文字可读 */
 .stage-veil {
   position: fixed;
   inset: 0;
   z-index: 1;
   pointer-events: none;
   background:
-    linear-gradient(180deg, rgba(44, 34, 24, 0.18) 0%, rgba(255, 252, 245, 0.02) 32%, rgba(255, 252, 245, 0.04) 72%, rgba(36, 28, 20, 0.24) 100%);
+    linear-gradient(180deg, rgba(30, 22, 14, 0.34) 0%, rgba(30, 22, 14, 0) 22%, rgba(30, 22, 14, 0) 62%, rgba(28, 20, 12, 0.42) 100%);
 }
 
 .stage-layer {
@@ -95,7 +162,6 @@ button {
   z-index: 2;
 }
 
-/* 流畅模式仅禁用虚化与闲置晃动，保留核心交互提示（如飘字） */
 [data-perf='smooth'] .modal-backdrop,
 [data-perf='smooth'] .drawer-backdrop,
 [data-perf='smooth'] .vn-backdrop {
@@ -107,43 +173,220 @@ button {
   animation: none !important;
 }
 
-/* 校园手账纸卡片（带 1.5px 柔和深棕描边与轻微实体压感） */
+/* ============================================================
+   二、纸面与卡片
+   ============================================================ */
+
 .notebook-card,
 .glass-card {
-  background: var(--paper-card);
+  background-color: var(--paper-card);
   border: 1.5px solid var(--border-ink);
   border-radius: var(--radius);
   box-shadow: var(--shadow-card);
 }
 
 .card {
-  background: var(--paper-card);
+  background-color: var(--paper-card);
+  background-image: url('../assets/ui/paper-grain.png');
+  background-size: 420px;
   border: 1.5px solid var(--border-warm);
   border-radius: var(--radius);
   box-shadow: var(--shadow-card);
   padding: 16px;
 }
 
-/* 实体手账按钮体系 */
+/* 通用纸面：外木框 + 内亮线 */
+.paper-panel {
+  position: relative;
+  /* 原版卡片纸：细金边 + 底下露出的青蓝纸层，改用位图九宫格，不再用 CSS 描边 */
+  border: 14px solid transparent;
+  border-image: url('../assets/ui/sheet-card.png') 26 fill stretch;
+  background: none;
+  border-radius: 3px;
+  box-shadow: var(--shadow-card);
+  padding: 4px 6px 8px;
+}
+
+.paper-panel::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgba(221, 187, 140, 0.5);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+/* 木框深色版：用于主行动板 */
+.wood-frame {
+  position: relative;
+  background:
+    linear-gradient(180deg, #c89a63 0%, #b1804c 100%);
+  border: 2px solid var(--wood-dark);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card), inset 0 2px 0 rgba(255, 240, 214, 0.5);
+  padding: 3px;
+}
+
+.wood-frame > .wood-inner {
+  background-color: var(--paper-card);
+  border-radius: calc(var(--radius-lg) - 4px);
+  border: 1px solid rgba(139, 94, 52, 0.28);
+  box-shadow: inset 0 1px 6px rgba(120, 86, 50, 0.12);
+}
+
+/* ============================================================
+   三、书法标题 / 胶带标签 / 缎带
+   ============================================================ */
+
+/* 场景大标题：白字 + 深投影，模仿《学生时代》主视觉 */
+.scene-logo {
+  font-family: var(--font-display);
+  color: #fff;
+  text-shadow:
+    0 2px 0 rgba(58, 40, 22, 0.55),
+    0 4px 10px rgba(38, 26, 14, 0.55),
+    0 10px 30px rgba(38, 26, 14, 0.35);
+  letter-spacing: 0.06em;
+}
+
+.scene-logo-sub {
+  font-family: var(--font-sans);
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.86);
+  text-shadow: 0 2px 6px rgba(38, 26, 14, 0.6);
+}
+
+/* 胶带标签（可旋转） */
+.tape-label {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 5px 20px;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #6a4a25;
+  background: linear-gradient(180deg, #faebc6 0%, var(--tape) 56%, #e5c286 100%);
+  border-top: 1px solid #fdf3da;
+  border-bottom: 1px solid #cfa867;
+  box-shadow: 0 3px 8px rgba(90, 60, 30, 0.22);
+  transform: rotate(-1.6deg);
+}
+
+/* 胶带两端撕口 */
+.tape-label::before,
+.tape-label::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 7px;
+  background: inherit;
+  -webkit-mask: linear-gradient(90deg, #000 70%, transparent 0);
+  mask: linear-gradient(90deg, #000 70%, transparent 0);
+}
+.tape-label::before {
+  left: -6px;
+}
+.tape-label::after {
+  right: -6px;
+  transform: scaleX(-1);
+}
+
+/* 弹窗标题胶带：压在卡片顶边 */
+.modal-tape {
+  position: absolute;
+  top: -14px;
+  left: 26px;
+  z-index: 3;
+  transform: rotate(-1.4deg);
+}
+
+/*
+ * 弹窗自带滚动容器（overflow-y:auto），负向偏移的胶带会被裁切。
+ * 因此作为弹窗直接子元素时，胶带默认改为「文件夹标签」样式贴在内容顶边内侧；
+ * 需要真正压边的弹窗给 .modal-panel 加 .tape-outside（并自行 overflow:visible）。
+ */
+.modal-panel > .modal-tape {
+  top: 0;
+  left: 22px;
+  padding: 4px 18px;
+  font-size: 14px;
+  transform: none;
+  border-radius: 0 0 7px 7px;
+  border-top: none;
+  box-shadow: 0 2px 6px rgba(90, 60, 30, 0.18);
+}
+
+.modal-panel:has(> .modal-tape) {
+  padding-top: 32px;
+}
+
+.modal-panel.tape-outside {
+  overflow: visible;
+}
+
+.modal-panel.tape-outside > .modal-tape {
+  top: -14px;
+  left: 26px;
+  padding: 5px 20px;
+  font-size: 15px;
+  transform: rotate(-1.4deg);
+  border-radius: 0;
+  border-top: 1px solid #fdf3da;
+  box-shadow: 0 3px 8px rgba(90, 60, 30, 0.22);
+}
+
+.modal-panel.tape-outside:has(> .modal-tape) {
+  padding-top: 34px;
+}
+
+/* 细分隔线 */
+.divider-dash {
+  height: 0;
+  border-top: 1.5px dashed var(--border-warm);
+}
+
+/* 小标签 */
+.label-cap {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: var(--ink-faint);
+  text-transform: uppercase;
+}
+
+/* ============================================================
+   四、按钮体系
+   ============================================================ */
+
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  border: 1.5px solid var(--border-ink);
-  background: var(--paper-card);
+  border: 1.5px solid var(--wood);
+  background: linear-gradient(180deg, #fffdf5 0%, #f7ead0 100%);
   color: var(--ink);
-  border-radius: 11px;
+  border-radius: 10px;
   padding: 6px 13px;
   font-size: 13px;
   font-weight: 700;
-  box-shadow: 0 2px 0 rgba(107, 83, 59, 0.16);
-  transition: transform 0.12s ease, background 0.12s ease;
+  box-shadow: var(--shadow-inset), 0 2px 0 rgba(122, 88, 52, 0.18);
+  transition: transform 0.12s ease, background 0.12s ease, border-color 0.12s ease;
 }
 
 .btn:hover:not(:disabled) {
-  border-color: var(--accent);
-  color: var(--accent-text);
+  border-color: var(--wood-dark);
+  background: linear-gradient(180deg, #fffef9 0%, #fdf2da 100%);
   transform: translateY(-1px);
 }
 
@@ -158,38 +401,181 @@ button {
   box-shadow: none;
 }
 
+/* 主按钮：琥珀渐变 + 深棕描边（参考图里的“开始游戏” tan 按钮） */
 .btn-primary {
-  background: var(--accent);
-  border-color: rgba(34, 24, 16, 0.25);
-  color: #fff;
-  box-shadow: 0 3px 0 rgba(25, 36, 62, 0.22);
+  background: linear-gradient(180deg, #f8dfae 0%, var(--tan) 48%, var(--tan-deep) 100%);
+  border-color: #a3763c;
+  color: #4a3016;
+  text-shadow: 0 1px 0 rgba(255, 250, 235, 0.55);
+  box-shadow: var(--shadow-inset), 0 3px 0 rgba(120, 82, 40, 0.32);
 }
 
 .btn-primary:hover:not(:disabled) {
-  filter: brightness(1.07);
-  color: #fff;
+  background: linear-gradient(180deg, #fce8c0 0%, #f6d9a5 48%, #dfae66 100%);
+  color: #4a3016;
+  filter: none;
 }
 
 .btn-soft {
-  background: var(--accent-soft);
+  background: linear-gradient(180deg, #fffdf7 0%, var(--accent-soft) 100%);
   border-color: var(--accent);
   color: var(--accent-text);
 }
 
-/* 进度条与 AI 水分斜纹 */
+/* 深色小按钮：场景上的 菜单 / 信息 */
+.btn-scene {
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  background: rgba(48, 34, 20, 0.46);
+  color: #fffaf0;
+  border-radius: 10px;
+  padding: 5px 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  box-shadow: 0 2px 10px rgba(30, 20, 10, 0.25);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.btn-scene:hover:not(:disabled) {
+  background: rgba(56, 40, 24, 0.62);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.btn-scene:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* 方形图标按钮（关闭 ×） */
+.icon-square {
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  border: 1.5px solid var(--wood);
+  background: linear-gradient(180deg, #fffdf5, #f6e8cd);
+  color: var(--ink-soft);
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1;
+  box-shadow: var(--shadow-inset), 0 2px 0 rgba(122, 88, 52, 0.16);
+}
+
+.icon-square:hover {
+  color: var(--danger);
+  border-color: var(--danger);
+}
+
+/* ============================================================
+   五、场景 HUD（胶囊 / 芯片 / 资源条）
+   ============================================================ */
+
+/* 顶部年份·年龄胶囊：近黑半透明 + 细白边 */
+.hud-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(44, 31, 18, 0.5);
+  color: #fffaf0;
+  font-size: 12px;
+  font-weight: 700;
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+  box-shadow: 0 2px 10px rgba(28, 18, 8, 0.25);
+  white-space: nowrap;
+}
+
+.hud-chip.plain {
+  background: rgba(255, 253, 246, 0.9);
+  border-color: rgba(185, 139, 87, 0.6);
+  color: var(--ink);
+}
+
+.hud-chip .hud-strong {
+  font-size: 13.5px;
+  font-weight: 800;
+}
+
+/* 纸面资源芯片（顶栏内部） */
+.res-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(185, 139, 87, 0.45);
+  background-color: #fdf7e9;
+  background-image: url('../assets/ui/paper-grain.png');
+  background-size: 300px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.res-chip .res-k {
+  color: var(--ink-soft);
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
+.res-chip.warn {
+  background-color: #fbe7e5;
+  background-image: url('../assets/ui/paper-grain.png');
+  background-size: 300px;
+  border-color: rgba(184, 69, 63, 0.6);
+  color: #8d2f2a;
+}
+
+/* 三维徽记 */
+.attr-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 7px;
+  border-radius: 7px;
+  background-color: rgba(255, 253, 246, 0.9);
+  background-image: url('../assets/ui/paper-grain.png');
+  background-size: 260px;
+  border: 1px solid rgba(185, 139, 87, 0.5);
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.attr-mark b {
+  font-size: 12.5px;
+  color: var(--accent-text);
+}
+
+/* ============================================================
+   六、进度条 / 徽章
+   ============================================================ */
+
 .progress-track {
   position: relative;
   width: 100%;
   height: 7px;
-  background: rgba(140, 115, 91, 0.18);
+  background: rgba(139, 112, 78, 0.22);
   border-radius: 999px;
   overflow: hidden;
+  box-shadow: inset 0 1px 2px rgba(90, 62, 32, 0.22);
 }
 
 .progress-fill {
   height: 100%;
   border-radius: 999px;
   transition: width 0.28s ease;
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.45);
 }
 
 .progress-inflated {
@@ -198,15 +584,14 @@ button {
   height: 100%;
   background: repeating-linear-gradient(
     45deg,
-    rgba(217, 114, 54, 0.92),
-    rgba(217, 114, 54, 0.92) 4px,
-    rgba(254, 243, 199, 0.95) 4px,
-    rgba(254, 243, 199, 0.95) 8px
+    rgba(209, 129, 60, 0.92),
+    rgba(209, 129, 60, 0.92) 4px,
+    rgba(250, 235, 198, 0.95) 4px,
+    rgba(250, 235, 198, 0.95) 8px
   );
   border-radius: 0 999px 999px 0;
 }
 
-/* 徽章标签 */
 .badge {
   display: inline-flex;
   align-items: center;
@@ -215,40 +600,152 @@ button {
   font-weight: 700;
   padding: 2px 8px;
   border-radius: 999px;
-  border: 1px solid rgba(140, 115, 91, 0.2);
+  border: 1px solid rgba(185, 139, 87, 0.35);
+  background: var(--paper-card);
 }
 
 .badge-buff {
-  background: #e4f5ec;
-  color: #1f6448;
-  border-color: rgba(46, 111, 86, 0.3);
+  background: #e6f2e6;
+  color: #2f6b40;
+  border-color: rgba(78, 140, 99, 0.4);
 }
 
 .badge-debuff {
-  background: #fdecec;
-  color: #a82e2e;
-  border-color: rgba(196, 62, 62, 0.3);
+  background: #fbe9e7;
+  color: #96322c;
+  border-color: rgba(184, 69, 63, 0.4);
 }
 
 .badge-warn {
-  background: #fef3dc;
-  color: #9e5612;
-  border-color: rgba(212, 130, 33, 0.35);
+  background: #fdf1d8;
+  color: #92581a;
+  border-color: rgba(201, 138, 44, 0.45);
 }
 
 .badge-accent {
   background: var(--accent-soft);
   color: var(--accent-text);
-  border-color: rgba(58, 111, 168, 0.25);
+  border-color: rgba(78, 127, 176, 0.4);
 }
 
-/* 统一手账弹窗样式 */
+/* ============================================================
+   七、视觉小说对话框（参考图中的白色圆角对话盒）
+   ============================================================ */
+
+.vn-box {
+  position: relative;
+  width: 100%;
+  padding: 20px 22px 14px;
+  border-radius: 16px;
+  border: 1.5px solid rgba(185, 139, 87, 0.55);
+  background-color: rgba(253, 248, 236, 0.97);
+  background-image: url('../assets/ui/paper-grain.png');
+  background-size: 460px;
+  background-blend-mode: multiply;
+  box-shadow: 0 6px 0 rgba(120, 86, 50, 0.12), 0 22px 44px rgba(40, 28, 16, 0.24);
+  cursor: pointer;
+}
+
+/* 便利贴：用于提示 / 任务 / 吐槽，来自原版卷角便签 */
+.note-sticky {
+  position: relative;
+  color: #5b421f;
+  background-image: url('../assets/ui/note-sticky.png');
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 8px 14px rgba(70, 46, 18, 0.26));
+}
+
+/* 活页纸：右侧带装订孔，用于手账 / 长列表 */
+.page-holed {
+  background-image: url('../assets/ui/page-holes.png');
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  color: #4e3a1d;
+}
+
+/* 说话人名牌：压在对话框左上角 */
+.vn-name-tab {
+  position: absolute;
+  top: -14px;
+  left: 22px;
+  padding: 3px 16px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #fffdf5, #f3e3c4);
+  border: 1.5px solid var(--wood);
+  color: #5a3f22;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  box-shadow: 0 2px 8px rgba(90, 60, 30, 0.18);
+}
+
+.vn-text {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.75;
+  color: var(--ink);
+  min-height: 54px;
+}
+
+.vn-hint {
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink-faint);
+}
+
+/* 选项：参考图里居中的浅色条，选中泛光 */
+.choice-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.choice-chip {
+  position: relative;
+  width: min(560px, 100%);
+  text-align: left;
+  padding: 10px 18px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(185, 139, 87, 0.7);
+  background: linear-gradient(180deg, rgba(255, 254, 248, 0.96), rgba(248, 238, 218, 0.96));
+  box-shadow: 0 3px 0 rgba(120, 86, 50, 0.16), 0 10px 20px rgba(50, 34, 18, 0.14);
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 700;
+  transition: transform 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
+}
+
+.choice-chip:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: var(--tan-deep);
+  box-shadow: 0 5px 0 rgba(120, 86, 50, 0.18), 0 16px 28px rgba(50, 34, 18, 0.2);
+}
+
+.choice-chip:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ============================================================
+   八、弹窗
+   ============================================================ */
+
 .modal-backdrop {
   position: fixed;
   inset: 0;
   z-index: 60;
-  background: rgba(34, 26, 19, 0.5);
-  backdrop-filter: blur(3px);
+  background: rgba(32, 22, 13, 0.58);
+  backdrop-filter: blur(4px) saturate(0.9);
+  -webkit-backdrop-filter: blur(4px) saturate(0.9);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -256,16 +753,18 @@ button {
 }
 
 .modal-panel {
+  position: relative;
   width: 100%;
   max-width: 780px;
   max-height: 91vh;
   overflow-y: auto;
-  background: var(--paper);
-  border: 2px solid var(--border-ink);
-  border-radius: 20px;
+  /* 原版弹窗外框：木边 + 纸面 + 左下折角，直接九宫格铺开 */
+  border: 16px solid transparent;
+  border-image: url('../assets/ui/panel-frame.png') 34 fill stretch;
+  background: none;
+  border-radius: 3px;
   box-shadow: var(--shadow-float);
-  padding: 22px 24px;
-  position: relative;
+  padding: 6px 8px 10px;
   animation: modalIn 0.2s ease-out;
 }
 
@@ -285,10 +784,12 @@ button {
 
 .modal-header h2 {
   margin: 0;
-  font-size: 18.5px;
+  font-size: 20px;
+  color: #52381c;
   display: flex;
   align-items: center;
   gap: 8px;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
 }
 
 .toast-banner {
@@ -297,14 +798,15 @@ button {
   left: 50%;
   transform: translateX(-50%);
   z-index: 95;
-  background: #2c241e;
-  color: #fcf8f0;
-  border: 1.5px solid #8c735b;
-  padding: 7px 16px;
+  background: linear-gradient(180deg, #4a3524, #35251a);
+  color: #fdf4e0;
+  border: 1.5px solid var(--wood-light);
+  padding: 7px 20px;
   border-radius: 999px;
   font-size: 12.5px;
   font-weight: 700;
-  box-shadow: 0 8px 24px rgba(34, 26, 19, 0.28);
+  letter-spacing: 0.02em;
+  box-shadow: 0 10px 26px rgba(30, 20, 12, 0.38);
   pointer-events: none;
   animation: modalIn 0.16s ease-out;
 }
@@ -315,6 +817,32 @@ button {
 
 .small {
   font-size: 12px;
+}
+
+/* ============================================================
+   九、滚动条与动画
+   ============================================================ */
+
+*::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+*::-webkit-scrollbar-track {
+  background: rgba(185, 139, 87, 0.1);
+  border-radius: 999px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: rgba(185, 139, 87, 0.62);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: rgba(139, 94, 52, 0.78);
+  background-clip: padding-box;
 }
 
 @keyframes floatGentle {
@@ -349,7 +877,7 @@ button {
 @keyframes modalIn {
   from {
     opacity: 0;
-    transform: translateY(8px) scale(0.985);
+    transform: translateY(10px) scale(0.985);
   }
   to {
     opacity: 1;
@@ -366,4 +894,50 @@ button {
     opacity: 1;
     transform: translateX(0);
   }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sunGlow {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 0.82;
+  }
+}
+
+/* ===== 手绘物件图标（UiIcon） ===== */
+.ui-icon-img {
+  display: inline-block;
+  flex: 0 0 auto;
+  object-fit: contain;
+  vertical-align: middle;
+  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.5));
+}
+
+.ui-icon-chip {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #d8b98a;
+  border-radius: 8px;
+  background: radial-gradient(120% 120% at 30% 16%, #fffaf0 0%, #f7e9cf 62%, #eeddbd 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 2px 4px rgba(92, 62, 24, 0.14);
+}
+
+.ui-icon-chip img {
+  display: block;
+  object-fit: contain;
 }

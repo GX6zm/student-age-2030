@@ -43,6 +43,9 @@ const talents = reactive<Record<TalentId, number>>({
   turn_mood: 1
 })
 
+/* 主菜单 / 弹窗开关 */
+const showStart = ref(false)
+const startStep = ref<1 | 2>(1)
 const showHall = ref(false)
 const showArchive = ref(false)
 const showTalents = ref(false)
@@ -80,11 +83,26 @@ const perkOptions: Array<{ id: FamilyPerkId; title: string; desc: string }> = [
   }
 ]
 
+const stageOptions = [
+  { id: 'elementary', label: '小学' },
+  { id: 'middle', label: '初中' },
+  { id: 'high', label: '高中' }
+] as const
+
+const currentPerk = computed(() =>
+  perkOptions.find((p) => p.id === familyPerk.value)
+)
+
 function adjustTalent(id: TalentId, delta: number, maxLevel: number): void {
   const cur = talents[id]
   if (delta > 0 && (cur >= maxLevel || remainingTalentPoints.value <= 0)) return
   if (delta < 0 && cur <= 0) return
   talents[id] = cur + delta
+}
+
+function openStart(): void {
+  startStep.value = 1
+  showStart.value = true
 }
 
 function onStart(): void {
@@ -101,264 +119,314 @@ function onStart(): void {
 </script>
 
 <template>
-  <div class="title-stage" :data-perf="store.perfMode">
-    <img :src="TITLE_BG" alt="" class="stage-bg" />
+  <div class="title-stage" :data-perf="store.perfMode" :data-stage="'middle'">
+    <img :src="TITLE_BG" alt="" class="stage-bg title-bg" />
     <div class="title-veil" />
+    <div class="title-sun" />
 
-    <div class="top-floating-pills">
-      <button
-        type="button"
-        class="perf-floating-pill notebook-card"
-        @click="showArchive = !showArchive"
-      >
-        🏛 时光档案馆（荣誉 {{ store.metaProfile.honorPoints }}）
+    <!-- 右上角快捷入口 -->
+    <div class="title-top-right">
+      <button type="button" class="btn-scene" @click="showArchive = true">
+        <GameIcon name="trophy" :size="14" />
+        <span>时光档案馆</span>
+        <b class="honor-num">{{ store.metaProfile.honorPoints }}</b>
       </button>
-      <button
-        type="button"
-        class="perf-floating-pill notebook-card"
-        @click="store.togglePerfMode"
-      >
-        <GameIcon name="bolt" :size="13" />
+      <button type="button" class="btn-scene" @click="store.togglePerfMode">
+        <GameIcon name="bolt" :size="14" />
         <span>{{ store.perfMode === 'smooth' ? '流畅版' : '标准动效' }}</span>
       </button>
     </div>
 
-    <div class="title-container">
-      <!-- 左侧校园主题视觉与主角预览 -->
-      <div class="title-brand-side">
-        <div class="hero-tag">
-          <GameIcon name="sparkle" :size="14" />
-          2018 → 2030 · 小初高十二年成长物语
+    <!-- 主视觉：书法标题 + 竖排菜单 -->
+    <div class="title-main">
+      <div class="logo-wrap">
+        <span class="logo-ribbon">2018 — 2030 · 小初高十二年成长物语</span>
+        <h1 class="scene-logo logo-cn">学生时代</h1>
+        <div class="logo-en-row">
+          <span class="logo-rule" />
+          <span class="scene-logo-sub">School Days</span>
+          <span class="logo-rule" />
         </div>
-        <h1>学生时代 2030</h1>
-        <p class="hero-sub">
-          手绘滨河小城自由探索、三维 11 级指数成长、新高考 <strong>3+1+2</strong> 选科与家庭议事交涉。
-          重温 2011–2012 一代人的青葱岁月与时代答卷。
-        </p>
-
-        <div class="preview-card notebook-card">
-          <CharacterAvatar
-            :character-id="gender === 'boy' ? 'player_boy' : 'player_girl'"
-            :gender="gender"
-            :stage="previewStage"
-            mood="happy"
-            variant="standing"
-            :size="220"
-            show-mood-badge
-          />
-          <div style="flex: 1">
-            <div class="preview-name">{{ playerName.trim() || '林致远' }}</div>
-            <div class="small muted">
-              {{ birthYear }} 年生 · {{ birthYear + 18 }} 届高考生 ·
-              {{ gender === 'boy' ? '男生视角（推荐）' : '女生视角' }}
-            </div>
-            <div class="stage-preview-pills">
-              <button
-                v-for="st in ([
-                  { id: 'elementary', label: '小学' },
-                  { id: 'middle', label: '初中' },
-                  { id: 'high', label: '高中' }
-                ] as const)"
-                :key="st.id"
-                type="button"
-                :class="['mini-stage-pill', previewStage === st.id ? 'active' : '']"
-                @click="previewStage = st.id"
-              >
-                {{ st.label }}
-              </button>
-            </div>
-            <div class="preview-quote">
-              “十二年的每次微小选择，最终都会把你推向理想的远方。”
-            </div>
-          </div>
-        </div>
+        <div class="logo-year">2030</div>
       </div>
 
-      <!-- 右侧创建档案卡片 -->
-      <div class="title-form-card notebook-card">
-        <h2 class="form-title">新生入学手账</h2>
+      <nav class="title-menu">
+        <button type="button" class="menu-item" @click="openStart">
+          <span class="menu-tick">◆</span>新生入学
+        </button>
+        <button
+          type="button"
+          class="menu-item"
+          :disabled="!hasAutoSave"
+          :title="hasAutoSave ? '读取自动存档' : '暂无自动存档'"
+          @click="store.loadGame('auto')"
+        >
+          <span class="menu-tick">◆</span>继续上次
+        </button>
+        <button type="button" class="menu-item" @click="showArchive = true">
+          <span class="menu-tick">◆</span>时光档案馆
+        </button>
+        <button type="button" class="menu-item" @click="showHall = true">
+          <span class="menu-tick">◆</span>毕业名人堂
+        </button>
+        <button type="button" class="menu-item" @click="store.togglePerfMode">
+          <span class="menu-tick">◆</span>{{ store.perfMode === 'smooth' ? '切换标准动效' : '切换流畅模式' }}
+        </button>
+      </nav>
+    </div>
 
-        <div class="two-col">
-          <div class="field">
-            <label>主角姓名</label>
-            <input v-model="playerName" maxlength="10" placeholder="输入你的名字" />
+    <!-- 左下角吉祥物与版本 -->
+    <div class="title-bottom-left">
+      <span class="chicken-chip">🐤 鸡哥巡校中</span>
+      <span class="title-version">v0.3.3 · UI 重制版</span>
+    </div>
+
+    <!-- ============ 新生入学卡（两步创建） ============ -->
+    <div v-if="showStart" class="modal-backdrop" @click.self="showStart = false">
+      <div class="modal-panel create-panel tape-outside">
+        <div class="tape-label modal-tape">新的开始</div>
+        <button type="button" class="icon-square create-close" @click="showStart = false">
+          ✕
+        </button>
+
+        <div class="step-dots">
+          <span :class="['step-dot', startStep === 1 ? 'on' : '']">① 选择角色</span>
+          <span class="step-line" />
+          <span :class="['step-dot', startStep === 2 ? 'on' : '']">② 起步设定</span>
+        </div>
+
+        <!-- 第一步：性别 + 姓名 + 届别 -->
+        <div v-if="startStep === 1" class="step-body">
+          <div class="gender-row">
+            <button
+              type="button"
+              :class="['polaroid', 'boy', gender === 'boy' ? 'picked' : '']"
+              @click="gender = 'boy'"
+            >
+              <span class="polaroid-tape" />
+              <span class="polaroid-frame">
+                <CharacterAvatar character-id="player_boy" gender="boy" :stage="previewStage" variant="portrait" :size="132" />
+                <span class="polaroid-symbol male">♂</span>
+              </span>
+              <strong class="polaroid-name">男生视角</strong>
+            </button>
+
+            <button
+              type="button"
+              :class="['polaroid', 'girl', gender === 'girl' ? 'picked' : '']"
+              @click="gender = 'girl'; playerName = playerName === '林致远' ? '林知夏' : playerName"
+            >
+              <span class="polaroid-tape" />
+              <span class="polaroid-frame">
+                <CharacterAvatar character-id="player_girl" gender="girl" :stage="previewStage" variant="portrait" :size="132" />
+                <span class="polaroid-symbol female">♀</span>
+              </span>
+              <strong class="polaroid-name">女生视角</strong>
+            </button>
           </div>
-          <div class="field">
-            <label>出生届别</label>
-            <div class="seg-row">
-              <button
-                type="button"
-                :class="['btn', birthYear === 2012 ? 'btn-primary' : '']"
-                @click="birthYear = 2012"
-              >
-                2030届
-              </button>
-              <button
-                type="button"
-                :class="['btn', birthYear === 2011 ? 'btn-primary' : '']"
-                @click="birthYear = 2011"
-              >
-                2029届
-              </button>
+
+          <p class="gender-note">性别只影响剧情差异与部分对话，不改变能力上限与职业走向。</p>
+
+          <div class="create-fields">
+            <label class="field-row">
+              <span class="field-cap">姓名</span>
+              <input v-model="playerName" maxlength="10" placeholder="输入你的名字" />
+            </label>
+            <div class="field-row">
+              <span class="field-cap">届别</span>
+              <div class="seg-row">
+                <button
+                  type="button"
+                  :class="['btn', birthYear === 2012 ? 'btn-primary' : '']"
+                  @click="birthYear = 2012"
+                >
+                  2030 届
+                </button>
+                <button
+                  type="button"
+                  :class="['btn', birthYear === 2011 ? 'btn-primary' : '']"
+                  @click="birthYear = 2011"
+                >
+                  2029 届
+                </button>
+              </div>
             </div>
-          </div>
-        </div>
-
-        <div class="field">
-          <label>难度选择</label>
-          <div class="seg-row">
-            <button
-              v-for="d in DIFFICULTIES"
-              :key="d.id"
-              type="button"
-              :class="['btn', difficulty === d.id ? 'btn-primary' : '']"
-              :title="d.desc"
-              @click="difficulty = d.id"
-            >
-              {{ d.name }}
-            </button>
-          </div>
-          <div class="small muted" style="margin-top: 4px">
-            {{ DIFFICULTIES.find((d) => d.id === difficulty)?.desc }}
-          </div>
-        </div>
-
-        <div class="field">
-          <label>成长起点氛围</label>
-          <div class="perk-list">
-            <button
-              v-for="p in perkOptions"
-              :key="p.id"
-              type="button"
-              :class="['perk-card', familyPerk === p.id ? 'active' : '']"
-              @click="familyPerk = p.id"
-            >
-              <div class="perk-title">{{ p.title }}</div>
-              <div class="small muted">{{ p.desc }}</div>
-            </button>
-          </div>
-        </div>
-
-        <!-- 性格轴 + 天赋点加点折迭区 -->
-        <div class="setup-toggles">
-          <button
-            type="button"
-            class="btn"
-            style="flex: 1; font-size: 12px"
-            @click="showTalents = !showTalents"
-          >
-            {{ showTalents ? '收起性格与天赋' : `性格测试 & 天赋加点（余 ${remainingTalentPoints} 点）` }}
-          </button>
-        </div>
-
-        <div v-if="showTalents" class="talent-panel">
-          <div class="axes-row">
-            <button
-              type="button"
-              class="btn mini"
-              @click="axes.social = axes.social === 'extrovert' ? 'introvert' : 'extrovert'"
-            >
-              {{ axes.social === 'extrovert' ? '外向(+热情)' : '内向(+阅读)' }}
-            </button>
-            <button
-              type="button"
-              class="btn mini"
-              @click="axes.mindset = axes.mindset === 'open' ? 'pragmatic' : 'open'"
-            >
-              {{ axes.mindset === 'open' ? '开放(+阅历)' : '务实(+零花)' }}
-            </button>
-            <button
-              type="button"
-              class="btn mini"
-              @click="axes.judgment = axes.judgment === 'rational' ? 'emotional' : 'rational'"
-            >
-              {{ axes.judgment === 'rational' ? '理性(+智力)' : '感性(+情商)' }}
-            </button>
-            <button
-              type="button"
-              class="btn mini"
-              @click="axes.drive = axes.drive === 'driven' ? 'chill' : 'driven'"
-            >
-              {{ axes.drive === 'driven' ? '上进(+动力)' : '随性(+心情)' }}
-            </button>
-          </div>
-          <div class="talent-list">
-            <div v-for="t in TALENTS" :key="t.id" class="t-row">
-              <span class="small"><strong>{{ t.name }}</strong> <span class="muted">{{ t.desc }}</span></span>
-              <div class="t-ctrl">
-                <button type="button" class="t-btn" @click="adjustTalent(t.id, -1, t.maxLevel)">-</button>
-                <strong>{{ talents[t.id] }}/{{ t.maxLevel }}</strong>
-                <button type="button" class="t-btn" @click="adjustTalent(t.id, 1, t.maxLevel)">+</button>
+            <div class="field-row">
+              <span class="field-cap">预览</span>
+              <div class="seg-row">
+                <button
+                  v-for="st in stageOptions"
+                  :key="st.id"
+                  type="button"
+                  :class="['btn', previewStage === st.id ? 'btn-primary' : '']"
+                  @click="previewStage = st.id"
+                >
+                  {{ st.label }}
+                </button>
               </div>
             </div>
           </div>
         </div>
 
-        <div class="cta-row">
+        <!-- 第二步：难度 + 家庭氛围 + 性格天赋 -->
+        <div v-else class="step-body">
+          <div class="field-block">
+            <span class="field-cap">难度选择</span>
+            <div class="seg-row">
+              <button
+                v-for="d in DIFFICULTIES"
+                :key="d.id"
+                type="button"
+                :class="['btn', difficulty === d.id ? 'btn-primary' : '']"
+                :title="d.desc"
+                @click="difficulty = d.id"
+              >
+                {{ d.name }}
+              </button>
+            </div>
+            <p class="field-hint">{{ DIFFICULTIES.find((d) => d.id === difficulty)?.desc }}</p>
+          </div>
+
+          <div class="field-block">
+            <span class="field-cap">成长起点氛围</span>
+            <div class="perk-list">
+              <button
+                v-for="p in perkOptions"
+                :key="p.id"
+                type="button"
+                :class="['perk-card', familyPerk === p.id ? 'active' : '']"
+                @click="familyPerk = p.id"
+              >
+                <div class="perk-title">{{ p.title }}</div>
+                <div class="perk-desc">{{ p.desc }}</div>
+              </button>
+            </div>
+          </div>
+
+          <button type="button" class="talent-toggle" @click="showTalents = !showTalents">
+            <GameIcon name="sparkle" :size="14" />
+            性格测试 &amp; 天赋加点（已分配 {{ usedTalentPoints }} / {{ totalTalentBudget }} 点）
+            <em v-if="remainingTalentPoints > 0" class="talent-left">余 {{ remainingTalentPoints }}</em>
+            <span class="talent-caret">{{ showTalents ? '▾' : '▸' }}</span>
+          </button>
+
+          <div v-if="showTalents" class="talent-panel">
+            <div class="axes-row">
+              <button type="button" class="btn mini" @click="axes.social = axes.social === 'extrovert' ? 'introvert' : 'extrovert'">
+                {{ axes.social === 'extrovert' ? '外向 · 热情↑' : '内向 · 阅读↑' }}
+              </button>
+              <button type="button" class="btn mini" @click="axes.mindset = axes.mindset === 'open' ? 'pragmatic' : 'open'">
+                {{ axes.mindset === 'open' ? '开放 · 阅历↑' : '务实 · 零花↑' }}
+              </button>
+              <button type="button" class="btn mini" @click="axes.judgment = axes.judgment === 'rational' ? 'emotional' : 'rational'">
+                {{ axes.judgment === 'rational' ? '理性 · 智力↑' : '感性 · 情商↑' }}
+              </button>
+              <button type="button" class="btn mini" @click="axes.drive = axes.drive === 'driven' ? 'chill' : 'driven'">
+                {{ axes.drive === 'driven' ? '上进 · 动力↑' : '随性 · 心情↑' }}
+              </button>
+            </div>
+            <div class="talent-list">
+              <div v-for="t in TALENTS" :key="t.id" class="t-row">
+                <span class="t-name"><strong>{{ t.name }}</strong> <span class="muted">{{ t.desc }}</span></span>
+                <div class="t-ctrl">
+                  <button type="button" class="t-btn" @click="adjustTalent(t.id, -1, t.maxLevel)">-</button>
+                  <strong>{{ talents[t.id] }}</strong>
+                  <button type="button" class="t-btn" @click="adjustTalent(t.id, 1, t.maxLevel)">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <p class="start-summary">
+            {{ playerName.trim() || '林致远' }} · {{ birthYear }} 年生 · {{ birthYear + 18 }} 届高考 ·
+            {{ gender === 'boy' ? '男生' : '女生' }} · {{ currentPerk?.title }}
+          </p>
+        </div>
+
+        <footer class="create-footer">
           <button
+            v-if="startStep === 2"
+            type="button"
+            class="btn"
+            @click="startStep = 1"
+          >
+            ← 上一步
+          </button>
+          <span class="footer-spacer" />
+          <button
+            v-if="startStep === 1"
             type="button"
             class="btn btn-primary btn-lg"
-            style="flex: 1"
-            @click="onStart"
+            @click="startStep = 2"
           >
-            开启 12 年学业之旅
-            <GameIcon name="arrowRight" :size="16" />
+            下一步 →
           </button>
           <button
-            v-if="hasAutoSave"
+            v-else
             type="button"
-            class="btn btn-soft btn-lg"
-            @click="store.loadGame('auto')"
+            class="btn btn-primary btn-lg"
+            @click="onStart"
           >
-            继续上次存档
+            开始游戏
+            <GameIcon name="arrowRight" :size="15" />
           </button>
-        </div>
-
-        <div class="form-footer">
-          <button type="button" class="link-btn" @click="showHall = !showHall">
-            <GameIcon name="trophy" :size="14" />
-            {{ showHall ? '收起名人堂' : `毕业纪念名人堂 (${store.hallOfFame.length})` }}
-          </button>
-        </div>
-
-        <div v-if="showHall" class="hall-box">
-          <div v-if="store.hallOfFame.length === 0" class="muted small">
-            完成 2030 高考志愿填报后，你的专属毕业档案将收藏在这里。
-          </div>
-          <div v-for="h in store.hallOfFame" :key="h.id" class="hall-item">
-            <strong>{{ h.playerName }}（{{ h.birthYear }}生）</strong>
-            <span class="small">{{ h.finalScore }} 分 · {{ h.universityName }}</span>
-            <span class="badge badge-accent">{{ h.careerTitle }}</span>
-          </div>
-        </div>
+        </footer>
       </div>
     </div>
 
-    <!-- 时光档案馆（荣誉商店多周目弹窗） -->
+    <!-- ============ 时光档案馆 ============ -->
     <div v-if="showArchive" class="modal-backdrop" @click.self="showArchive = false">
-      <div class="modal-panel wide">
-        <div class="modal-header">
-          <h2>🏛 时光档案馆 · 多周目荣誉传承（可用荣誉：{{ store.metaProfile.honorPoints }}）</h2>
-          <button type="button" class="btn" @click="showArchive = false">关闭</button>
-        </div>
-        <p class="small muted">
-          通关一周目结算总分可赢取 80 ~ 1890 点荣誉。已累计通关 {{ store.metaProfile.totalRuns }} 次，天赋上限扩容 +{{ store.metaProfile.talentBonusPoints }} 点。
+      <div class="modal-panel wide archive-panel">
+        <div class="tape-label modal-tape">时光档案馆</div>
+        <button type="button" class="icon-square create-close" @click="showArchive = false">✕</button>
+        <p class="archive-intro">
+          多周目荣誉传承 · 可用荣誉 <b>{{ store.metaProfile.honorPoints }}</b>。
+          通关一周目结算总分可赢取 80 ~ 1890 点荣誉，已通关 {{ store.metaProfile.totalRuns }} 次，
+          天赋上限扩容 +{{ store.metaProfile.talentBonusPoints }} 点。
         </p>
         <div class="archive-grid">
           <div v-for="item in HONOR_SHOP_ITEMS" :key="item.id" class="archive-card">
-            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
+            <span class="archive-pin" aria-hidden="true" />
+            <div class="archive-card-head">
               <strong>{{ item.name }}</strong>
               <button
                 type="button"
-                class="btn btn-primary"
-                style="padding: 4px 10px; font-size: 12px"
+                class="btn archive-buy"
                 :disabled="store.metaProfile.unlockedShopIds.includes(item.id) || store.metaProfile.honorPoints < item.cost"
                 @click="store.unlockHonorShopItem(item.id)"
               >
                 {{ store.metaProfile.unlockedShopIds.includes(item.id) ? '已传承' : `${item.cost} 荣誉` }}
               </button>
             </div>
-            <div class="small muted" style="margin-top: 4px">{{ item.desc }}</div>
+            <div class="archive-desc">{{ item.desc }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ 毕业名人堂 ============ -->
+    <div v-if="showHall" class="modal-backdrop" @click.self="showHall = false">
+      <div class="modal-panel hall-panel">
+        <div class="tape-label modal-tape">毕业纪念名人堂</div>
+        <button type="button" class="icon-square create-close" @click="showHall = false">✕</button>
+        <div v-if="store.hallOfFame.length === 0" class="empty-hall">
+          <div class="empty-frame">
+            <div class="empty-emoji">🎓</div>
+            <strong class="empty-title">名人堂还空着</strong>
+            <p class="empty-text">完成 2030 高考志愿填报后，你的专属毕业档案会收藏在这里。</p>
+            <button type="button" class="btn-scene btn-primary" @click="showHall = false; openStart()">
+              去开启第一段十二年 →
+            </button>
+          </div>
+        </div>
+        <div v-else class="hall-list">
+          <div v-for="h in store.hallOfFame" :key="h.id" class="hall-item">
+            <div class="hall-rank">🎓</div>
+            <div class="hall-info">
+              <strong>{{ h.playerName }}（{{ h.birthYear }}生）</strong>
+              <span class="small muted">{{ h.finalScore }} 分 · {{ h.universityName }}</span>
+            </div>
+            <span class="badge badge-accent">{{ h.careerTitle }}</span>
           </div>
         </div>
       </div>
@@ -367,277 +435,761 @@ function onStart(): void {
 </template>
 
 <style scoped>
+/* ================= 舞台 ================= */
 .title-stage {
   position: relative;
   min-height: 100vh;
+  width: 100%;
+  overflow: hidden;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  padding: 28px 20px;
+  justify-content: flex-start;
+  padding: 8vh 20px 6vh;
 }
-.top-floating-pills {
+
+.title-bg {
+  filter: saturate(1.06) brightness(0.94);
+}
+
+.title-veil {
   position: fixed;
-  top: 14px;
+  inset: 0;
+  z-index: 1;
+  background:
+    radial-gradient(120% 85% at 50% 34%, rgba(38, 26, 14, 0.06) 0%, rgba(30, 20, 12, 0.42) 100%),
+    linear-gradient(180deg, rgba(34, 24, 14, 0.42) 0%, rgba(34, 24, 14, 0) 30%, rgba(28, 20, 12, 0) 62%, rgba(24, 16, 10, 0.5) 100%);
+}
+
+/* 左上角暖阳光斑 */
+.title-sun {
+  position: fixed;
+  z-index: 1;
+  top: -18%;
+  left: -8%;
+  width: 62vw;
+  height: 62vw;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(255, 236, 190, 0.5) 0%, rgba(255, 226, 160, 0.16) 38%, rgba(255, 226, 160, 0) 68%);
+  animation: sunGlow 9s ease-in-out infinite;
+}
+
+/* ================= 右上快捷 ================= */
+.title-top-right {
+  position: fixed;
+  top: 16px;
   right: 18px;
   z-index: 10;
   display: flex;
   gap: 8px;
 }
-.perf-floating-pill {
+
+.honor-num {
+  padding: 0 6px;
+  border-radius: 999px;
+  background: rgba(255, 226, 158, 0.9);
+  color: #5a3f1c;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+/* ================= 主视觉 ================= */
+.title-main {
+  position: relative;
+  z-index: 3;
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  animation: fadeUp 0.6s ease-out both;
+}
+
+.logo-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+}
+
+.logo-ribbon {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  color: rgba(255, 250, 238, 0.92);
+  text-shadow: 0 2px 8px rgba(30, 20, 10, 0.7);
+  padding: 3px 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.34);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.34);
+}
+
+.logo-cn {
+  margin: 2px 0 0;
+  font-size: clamp(58px, 8.4vw, 96px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: 0.1em;
+  text-indent: 0.1em;
+}
+
+.logo-en-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 2px;
+}
+
+.logo-en-row .scene-logo-sub {
+  font-size: 12.5px;
+}
+
+.logo-rule {
+  width: clamp(38px, 7vw, 76px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8), transparent);
+}
+
+.logo-year {
+  margin-top: 2px;
+  font-family: var(--font-display);
+  font-size: clamp(24px, 3.2vw, 34px);
+  font-weight: 700;
+  letter-spacing: 0.32em;
+  text-indent: 0.32em;
+  color: rgba(255, 246, 226, 0.94);
+  text-shadow: 0 3px 12px rgba(30, 20, 10, 0.75);
+}
+
+/* 竖排菜单：白字 + 深影，悬停泛起描边 */
+.title-menu {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  margin-bottom: 2vh;
+  padding: 14px 0;
+  isolation: isolate;
+}
+
+/* 菜单底部柔光暗场，保证白字在明亮背景上可读 */
+.title-menu::before {
+  content: '';
+  position: absolute;
+  inset: -26px -90px -30px;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(22, 14, 6, 0.62) 0%, rgba(22, 14, 6, 0.34) 50%, rgba(22, 14, 6, 0) 80%);
+  filter: blur(2px);
+  pointer-events: none;
+}
+
+.menu-item {
+  position: relative;
+  border: none;
+  background: transparent;
+  padding: 6px 34px;
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: 0.26em;
+  text-indent: 0.26em;
+  color: #fffaf0;
+  text-shadow:
+    0 1px 1px rgba(28, 18, 8, 0.85),
+    0 3px 8px rgba(24, 15, 6, 0.6),
+    0 10px 26px rgba(20, 12, 4, 0.55);
+  transition: transform 0.16s ease, color 0.16s ease;
+}
+
+.menu-item .menu-tick {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%) scale(0.7);
+  opacity: 0;
+  color: #ffe1a3;
+  font-size: 10px;
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+
+.menu-item:hover:not(:disabled),
+.menu-item:focus-visible:not(:disabled) {
+  transform: translateY(-1px);
+  color: #fff3d2;
+  outline: none;
+}
+
+.menu-item:hover:not(:disabled) .menu-tick,
+.menu-item:focus-visible:not(:disabled) .menu-tick {
+  opacity: 1;
+  transform: translateY(-50%) scale(1);
+}
+
+.menu-item:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+/* ================= 左下角 ================= */
+.title-bottom-left {
+  position: fixed;
+  left: 20px;
+  bottom: 16px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.chicken-chip {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 6px 12px;
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--ink);
-}
-.stage-preview-pills {
-  display: flex;
-  gap: 6px;
-  margin-top: 7px;
-}
-.mini-stage-pill {
-  border: 1px solid var(--border-warm);
-  background: rgba(255, 255, 255, 0.85);
-  color: var(--ink-soft);
-  border-radius: 999px;
-  padding: 2px 10px;
-  font-size: 11px;
-  font-weight: 700;
-}
-.mini-stage-pill.active {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #fff;
-}
-.title-veil {
-  position: fixed;
-  inset: 0;
-  z-index: 1;
-  background: linear-gradient(
-    115deg,
-    rgba(252, 248, 240, 0.78) 0%,
-    rgba(252, 248, 240, 0.56) 55%,
-    rgba(252, 248, 240, 0.72) 100%
-  );
-}
-.title-container {
-  position: relative;
-  z-index: 2;
-  max-width: 1100px;
-  width: 100%;
-  display: grid;
-  grid-template-columns: 1fr 480px;
-  gap: 28px;
-  align-items: center;
-}
-@media (max-width: 920px) {
-  .title-container {
-    grid-template-columns: 1fr;
-  }
-}
-.hero-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 12px;
-  font-weight: 700;
-  color: #a54a17;
-  background: #fcf8f0;
-  border: 1.5px solid #d97236;
   padding: 4px 12px;
   border-radius: 999px;
+  background: rgba(255, 251, 240, 0.9);
+  border: 1.5px solid var(--wood);
+  color: #6a4a25;
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: 0 3px 10px rgba(40, 26, 14, 0.28);
 }
-h1 {
-  margin: 12px 0 8px;
-  font-size: 40px;
-  font-weight: 800;
-  color: #2c241e;
+
+.title-version {
+  font-size: 11px;
+  color: rgba(255, 250, 238, 0.7);
+  letter-spacing: 0.1em;
+  text-shadow: 0 2px 6px rgba(20, 12, 6, 0.6);
 }
-.hero-sub {
-  margin: 0 0 18px;
-  font-size: 14.5px;
-  color: #4f4236;
-  max-width: 480px;
+
+/* ================= 入学卡 ================= */
+.create-panel {
+  max-width: 620px;
+  padding: 26px 26px 18px;
+  overflow: visible;
 }
-.preview-card {
+
+.create-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 4;
+}
+
+.step-dots {
   display: flex;
   align-items: center;
-  gap: 16px;
-  padding: 14px 16px;
-  max-width: 480px;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding: 0 34px 0 4px;
 }
-.preview-name {
-  font-size: 18px;
-  font-weight: 800;
-}
-.preview-quote {
-  margin-top: 8px;
-  font-size: 12.5px;
-  color: #6f5d4d;
-  font-style: italic;
-}
-.title-form-card {
-  padding: 20px 22px;
-}
-.form-title {
-  margin: 0 0 12px;
-  font-size: 18px;
-  font-weight: 800;
-}
-.field {
-  margin-bottom: 11px;
-}
-.field label {
-  display: block;
+
+.step-dot {
   font-size: 11.5px;
-  font-weight: 700;
-  color: var(--ink-soft);
-  margin-bottom: 4px;
+  font-weight: 800;
+  color: var(--ink-faint);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
 }
-.field input {
-  width: 100%;
-  padding: 8px 10px;
-  border-radius: 10px;
-  border: 1.5px solid var(--border-warm);
-  background: #fff;
-  font-size: 13.5px;
+
+.step-dot.on {
+  color: #7a5225;
 }
-.two-col {
+
+.step-line {
+  flex: 1;
+  height: 0;
+  border-top: 1.5px dashed var(--border-warm);
+}
+
+.step-body {
+  animation: fadeUp 0.24s ease-out both;
+}
+
+/* 两张拍立得 */
+.gender-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  padding: 4px 6px 0;
+}
+
+.polaroid {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 10px 10px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(185, 139, 87, 0.5);
+  background: linear-gradient(180deg, #fffdf6, #f7ecd6);
+  box-shadow: 0 3px 0 rgba(120, 86, 50, 0.14), 0 12px 22px rgba(50, 34, 18, 0.14);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.polaroid.boy {
+  transform: rotate(-1.2deg);
+}
+
+.polaroid.girl {
+  transform: rotate(1.2deg);
+}
+
+.polaroid:hover {
+  transform: translateY(-3px) rotate(0deg);
+}
+
+.polaroid.picked {
+  border-color: var(--tan-deep);
+  box-shadow: 0 0 0 2px rgba(240, 207, 149, 0.9), 0 4px 0 rgba(120, 86, 50, 0.18), 0 16px 28px rgba(50, 34, 18, 0.2);
+}
+
+/* 拍立得顶部的胶带 */
+.polaroid-tape {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-2deg);
+  width: 74px;
+  height: 16px;
+  background: linear-gradient(180deg, rgba(250, 235, 198, 0.95), rgba(226, 195, 138, 0.95));
+  border-left: 1px solid rgba(255, 250, 235, 0.8);
+  border-right: 1px solid rgba(255, 250, 235, 0.8);
+  box-shadow: 0 2px 6px rgba(90, 60, 30, 0.18);
+}
+
+.polaroid-frame {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  border-radius: 8px;
+  background: #fff;
+  border: 1px solid rgba(185, 139, 87, 0.28);
+}
+
+.polaroid.boy .polaroid-frame {
+  background: linear-gradient(170deg, #eaf3fb 0%, #d7e7f7 100%);
+}
+
+.polaroid.girl .polaroid-frame {
+  background: linear-gradient(170deg, #fdeef1 0%, #f8dbe3 100%);
+}
+
+.polaroid-symbol {
+  position: absolute;
+  right: 12px;
+  top: 22px;
+  font-size: 26px;
+  font-weight: 800;
+  opacity: 0.62;
+  line-height: 1;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9);
+  pointer-events: none;
+}
+
+.polaroid-symbol.male {
+  color: #4e7fb0;
+}
+
+.polaroid-symbol.female {
+  color: #d9879e;
+}
+
+.polaroid-name {
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  letter-spacing: 0.08em;
+  color: #5a3f22;
+}
+
+.gender-note {
+  margin: 12px 0 14px;
+  text-align: center;
+  font-size: 11.5px;
+  color: var(--ink-soft);
+}
+
+/* 表单 */
+.create-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.field-row {
+  display: flex;
+  align-items: center;
   gap: 10px;
 }
+
+.field-cap {
+  flex: 0 0 42px;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--ink-soft);
+  letter-spacing: 0.08em;
+}
+
+.field-row input {
+  flex: 1;
+  padding: 8px 11px;
+  border-radius: 9px;
+  border: 1.5px solid var(--border-warm);
+  background: #fffdf7;
+  font-size: 13.5px;
+  color: var(--ink);
+  box-shadow: inset 0 1px 2px rgba(120, 86, 50, 0.1);
+}
+
+.field-row input:focus {
+  outline: none;
+  border-color: var(--tan-deep);
+  box-shadow: 0 0 0 3px rgba(240, 207, 149, 0.45);
+}
+
 .seg-row {
   display: flex;
+  flex: 1;
   gap: 6px;
 }
+
 .seg-row .btn {
   flex: 1;
-  padding: 6px 6px;
+  padding: 6px 8px;
   font-size: 12px;
 }
+
+.field-block {
+  margin-bottom: 13px;
+}
+
+.field-hint {
+  margin: 6px 0 0;
+  font-size: 11.5px;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+
 .perk-list {
   display: flex;
   flex-direction: column;
   gap: 6px;
+  margin-top: 6px;
 }
+
 .perk-card {
   text-align: left;
-  padding: 8px 11px;
-  border-radius: 11px;
-  border: 1.5px solid var(--border-warm);
-  background: var(--paper-soft);
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(185, 139, 87, 0.45);
+  background: linear-gradient(180deg, #fffdf6, #f8eed8);
+  transition: border-color 0.14s ease, background 0.14s ease;
 }
+
 .perk-card.active {
-  border-color: var(--accent);
-  background: var(--accent-soft);
+  border-color: var(--tan-deep);
+  background: linear-gradient(180deg, #fffaf0, #f9e6c3);
+  box-shadow: inset 0 0 0 1px rgba(213, 164, 92, 0.35);
 }
+
 .perk-title {
-  font-weight: 700;
+  font-weight: 800;
   font-size: 13px;
+  color: #52381c;
 }
-.setup-toggles {
+
+.perk-desc {
+  font-size: 11.5px;
+  color: var(--ink-soft);
+  margin-top: 1px;
+}
+
+.talent-toggle {
+  width: 100%;
   display: flex;
+  align-items: center;
+  justify-content: center;
   gap: 6px;
-  margin-bottom: 8px;
+  padding: 7px;
+  border-radius: 9px;
+  border: 1.5px dashed var(--border-warm);
+  background: rgba(255, 253, 246, 0.6);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-soft);
 }
+
+.talent-toggle:hover {
+  border-color: var(--tan-deep);
+  color: #6a4a25;
+}
+
+.talent-caret {
+  font-size: 10px;
+  margin-left: 2px;
+}
+
+.talent-left {
+  font-style: normal;
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: #e7f1e6;
+  border: 1px solid rgba(78, 140, 99, 0.45);
+  color: #2f6b40;
+}
+
 .talent-panel {
+  margin-top: 8px;
   padding: 10px;
-  border-radius: 12px;
-  background: var(--paper-soft);
+  border-radius: 11px;
+  background: rgba(255, 253, 246, 0.72);
   border: 1.5px solid var(--border-warm);
-  margin-bottom: 10px;
 }
+
 .axes-row {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 5px;
   margin-bottom: 8px;
 }
+
 .btn.mini {
   padding: 4px 6px;
   font-size: 11px;
 }
+
 .talent-list {
-  max-height: 150px;
+  max-height: 148px;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
   gap: 4px;
+  padding-right: 2px;
 }
+
 .t-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 8px;
   font-size: 11.5px;
 }
+
+.t-name {
+  flex: 1;
+  min-width: 0;
+}
+
 .t-ctrl {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
 }
+
+.t-ctrl strong {
+  min-width: 14px;
+  text-align: center;
+}
+
 .t-btn {
   width: 20px;
   height: 20px;
   border-radius: 6px;
-  border: 1px solid var(--border-ink);
-  background: #fff;
+  border: 1px solid var(--wood);
+  background: #fffdf7;
   font-weight: 800;
+  color: var(--ink);
+  line-height: 1;
 }
-.cta-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 12px;
-}
-.btn-lg {
-  padding: 10px 16px;
-  font-size: 14px;
-}
-.form-footer {
-  margin-top: 10px;
-  text-align: center;
-}
-.link-btn {
-  border: none;
-  background: transparent;
-  color: var(--ink-soft);
-  font-size: 12px;
-  font-weight: 600;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-}
-.hall-box {
-  margin-top: 10px;
-  padding-top: 10px;
-  border-top: 1px solid var(--border-warm);
-  max-height: 140px;
-  overflow-y: auto;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-.hall-item {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  align-items: center;
-  padding: 6px 10px;
-  border-radius: 8px;
+
+.t-btn:hover {
   background: var(--paper-soft);
 }
+
+.start-summary {
+  margin: 10px 0 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(227, 237, 248, 0.7);
+  border: 1px dashed rgba(78, 127, 176, 0.45);
+  font-size: 11.5px;
+  color: var(--accent-text);
+  font-weight: 700;
+  text-align: center;
+}
+
+.create-footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1.5px dashed var(--border-warm);
+}
+
+.footer-spacer {
+  flex: 1;
+}
+
+.btn-lg {
+  padding: 9px 22px;
+  font-size: 14.5px;
+  letter-spacing: 0.06em;
+}
+
+/* ================= 档案 / 名人堂 ================= */
+.archive-panel,
+.hall-panel {
+  max-width: 780px;
+}
+
+.archive-intro {
+  margin: 6px 0 14px;
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  line-height: 1.7;
+}
+
 .archive-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
   gap: 10px;
 }
+
 .archive-card {
-  padding: 12px;
+  position: relative;
+  padding: 11px 12px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(185, 139, 87, 0.45);
+  background: linear-gradient(180deg, #fffdf6, #f7edd8);
+  box-shadow: 0 2px 0 rgba(139, 94, 52, 0.12);
+}
+
+.archive-pin {
+  position: absolute;
+  top: -5px;
+  left: 14px;
+  width: 26px;
+  height: 9px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #f7e4bb, var(--tape));
+  box-shadow: 0 1px 2px rgba(90, 60, 30, 0.2);
+  transform: rotate(-2deg);
+}
+
+.archive-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.archive-buy {
+  padding: 3px 10px;
+  font-size: 11.5px;
+  color: #6b4113;
+  background: linear-gradient(180deg, #fff7e4, #f3dfb4);
+  border-color: rgba(185, 139, 87, 0.65);
+}
+
+.archive-buy:not(:disabled):hover {
+  border-color: var(--tan-deep);
+  color: #4a3016;
+}
+
+.archive-desc {
+  margin-top: 5px;
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: var(--ink-faint);
+}
+
+.empty-hall {
+  text-align: center;
+  padding: 14px 10px 8px;
+  color: var(--ink-soft);
+}
+
+.empty-frame {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  padding: 26px 20px 22px;
+  border: 1.5px dashed rgba(185, 139, 87, 0.55);
   border-radius: 12px;
-  border: 1.5px solid var(--border-warm);
-  background: var(--paper-soft);
+  background: rgba(255, 253, 246, 0.55);
+}
+
+.empty-emoji {
+  font-size: 34px;
+  line-height: 1;
+  filter: drop-shadow(0 3px 5px rgba(90, 60, 30, 0.18));
+}
+
+.empty-title {
+  font-family: var(--font-display);
+  font-size: 19px;
+  color: #52381c;
+}
+
+.empty-text {
+  margin: 0 0 4px;
+  max-width: 380px;
+  font-size: 12.5px;
+  line-height: 1.8;
+  color: var(--ink-faint);
+}
+
+.hall-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.hall-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #fffdf6, #f7edd8);
+  border: 1.5px solid rgba(185, 139, 87, 0.4);
+}
+
+.hall-rank {
+  font-size: 19px;
+}
+
+.hall-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.35;
+}
+
+@media (max-width: 640px) {
+  .gender-row {
+    gap: 10px;
+  }
+  .polaroid-frame :deep(img) {
+    width: 92px;
+    height: 92px;
+  }
+  .field-row {
+    flex-wrap: wrap;
+  }
+  .field-cap {
+    flex-basis: 100%;
+  }
 }
 </style>

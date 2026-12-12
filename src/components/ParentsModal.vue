@@ -14,6 +14,7 @@ const hasFamilyPhoto = computed(() =>
   (store.state.keepsakes ?? []).includes('ks_family_photo')
 )
 const activeParentId = computed(() => (store.state.turn % 2 === 1 ? 'mom' : 'dad'))
+const activeParentName = computed(() => (activeParentId.value === 'mom' ? '妈妈' : '爸爸'))
 
 function chooseTopic(topicId: ParentTopicId): void {
   const res = store.talkToParents(topicId)
@@ -25,13 +26,24 @@ function chooseTopic(topicId: ParentTopicId): void {
 
 <template>
   <div class="modal-backdrop" @click.self="store.activeDrawer = null">
-    <div class="modal-panel wide">
-      <div class="modal-header">
+    <div class="modal-panel wide parents-panel">
+      <div class="tape-label modal-tape">家里客厅</div>
+      <button
+        type="button"
+        class="icon-square parents-close"
+        title="关闭"
+        aria-label="关闭家庭议事"
+        @click="store.activeDrawer = null"
+      >
+        ✕
+      </button>
+
+      <div class="modal-header parents-head">
         <h2>
           <GameIcon name="home" :size="19" />
-          家里客厅 · 和爸妈聊聊
+          和爸妈聊聊家常
         </h2>
-        <div style="display: flex; gap: 8px">
+        <div class="parents-head-side">
           <button
             type="button"
             class="btn btn-soft"
@@ -45,76 +57,104 @@ function chooseTopic(topicId: ParentTopicId): void {
         </div>
       </div>
 
-      <div class="parents-layout">
-        <div class="parent-sprite-col">
-          <CharacterAvatar
-            :character-id="activeParentId"
-            :stage="store.currentStage"
-            variant="standing"
-            :size="225"
-          />
-        </div>
-
-        <div style="flex: 1">
-          <div class="bond-card">
-            <div class="bond-top">
-              <span>
-                亲子默契 <strong>{{ bond }} / 100</strong> ·
-                <span style="color: var(--accent-text)">现有信任 {{ Math.round(store.state.trust) }}</span>
-              </span>
-              <span class="small muted">
-                精力 {{ Math.round(store.state.vitals.energy) }}/{{ store.maxEnergy }}
-              </span>
+      <div class="parents-body">
+        <div class="parents-layout">
+          <div class="parent-stage">
+            <div class="parent-stage-label">
+              <span class="label-cap">家庭场景</span>
+              <span>晚饭后 · 客厅</span>
             </div>
-            <div class="progress-track" style="margin: 6px 0">
-              <div
-                class="progress-fill"
-                :style="{ width: `${bond}%`, backgroundColor: '#d97236' }"
+            <div class="parent-portrait">
+              <CharacterAvatar
+                :character-id="activeParentId"
+                :stage="store.currentStage"
+                variant="standing"
+                :size="212"
               />
+              <span class="parent-name-plate">{{ activeParentName }}</span>
             </div>
-            <div class="small muted">
-              {{
-                hasFamilyPhoto
-                  ? '已收藏珍视物「暖光全家福相框」（每回合压力 -3，回精力 +5，信任获取 +10%）'
-                  : '默契度达到 65 可解锁珍视物「暖光全家福相框」；积累「信任」可在家庭议事交涉赢永久加成。'
-              }}
+            <div class="parent-stage-note small muted">
+              灯光很暖，电视里放着晚间新闻
             </div>
           </div>
 
-          <div v-if="lastDialogue" class="dialogue-reply">
-            <div class="small" style="font-weight: 700; margin-bottom: 3px">
-              客厅里的对话
-            </div>
-            <div>{{ lastDialogue }}</div>
-          </div>
-
-          <div class="topics-grid">
-            <button
-              v-for="topic in PARENT_TOPICS"
-              :key="topic.id"
-              type="button"
-              class="topic-card"
-              :disabled="
-                Boolean(store.state.parentTalkedThisTurn) ||
-                store.state.vitals.energy < topic.energyCost
-              "
-              @click="chooseTopic(topic.id)"
-            >
-              <div class="topic-head">
-                <strong>{{ topic.name }}</strong>
-                <span class="badge badge-accent">
-                  {{
-                    store.state.parentTalkedThisTurn
-                      ? '本回合已交流'
-                      : `-${topic.energyCost} 精力`
-                  }}
+          <div class="parents-main">
+            <div class="bond-card">
+              <div class="bond-head">
+                <span class="bond-title">
+                  <GameIcon name="heart" :size="13" />
+                  亲子默契
+                  <b>{{ bond }}</b>
+                  <span class="bond-max">/ 100</span>
+                </span>
+                <span class="res-chip bond-res">
+                  <GameIcon name="users" :size="11" />
+                  <span class="res-k">信任</span>
+                  <b>{{ Math.round(store.state.trust) }}</b>
+                </span>
+                <span class="res-chip bond-res">
+                  <GameIcon name="bolt" :size="11" />
+                  <span class="res-k">精力</span>
+                  <b>{{ Math.round(store.state.vitals.energy) }}/{{ store.maxEnergy }}</b>
                 </span>
               </div>
-              <div class="small muted" style="margin: 4px 0">{{ topic.desc }}</div>
-              <div class="small" style="font-weight: 700; color: var(--accent-text)">
-                {{ topic.effectHint }}
+              <div class="progress-track bond-track">
+                <div
+                  class="progress-fill"
+                  :style="{ width: `${bond}%`, backgroundColor: '#d97236' }"
+                />
               </div>
-            </button>
+              <div class="bond-note small muted">
+                {{
+                  hasFamilyPhoto
+                    ? '已收藏珍视物「暖光全家福相框」（每回合压力 -3，回精力 +5，信任获取 +10%）'
+                    : '默契度达到 65 可解锁珍视物「暖光全家福相框」；积累「信任」可在家庭议事交涉赢永久加成。'
+                }}
+              </div>
+            </div>
+
+            <div v-if="lastDialogue" class="vn-box dialogue-box">
+              <div class="vn-name-tab">{{ activeParentName }}</div>
+              <p class="vn-text dialogue-text">{{ lastDialogue }}</p>
+              <div class="vn-hint">— 聊完后，客厅里的气氛又暖了一点</div>
+            </div>
+            <div v-else class="vn-box dialogue-box idle-box">
+              <div class="vn-name-tab">旁白</div>
+              <p class="vn-text dialogue-text">
+                晚饭后的客厅很安静。爸妈坐在沙发上，好像正等着你说点什么……
+              </p>
+              <div class="vn-hint">— 挑一个话题，开始聊天</div>
+            </div>
+
+            <div class="topics-grid">
+              <button
+                v-for="topic in PARENT_TOPICS"
+                :key="topic.id"
+                type="button"
+                class="choice-chip topic-choice"
+                :disabled="
+                  Boolean(store.state.parentTalkedThisTurn) ||
+                  store.state.vitals.energy < topic.energyCost
+                "
+                @click="chooseTopic(topic.id)"
+              >
+                <div class="topic-head">
+                  <strong>{{ topic.name }}</strong>
+                  <span
+                    class="badge"
+                    :class="store.state.parentTalkedThisTurn ? 'badge-warn' : 'badge-accent'"
+                  >
+                    {{
+                      store.state.parentTalkedThisTurn
+                        ? '本回合已交流'
+                        : `-${topic.energyCost} 精力`
+                    }}
+                  </span>
+                </div>
+                <div class="topic-desc small muted">{{ topic.desc }}</div>
+                <div class="topic-effect small">{{ topic.effectHint }}</div>
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -123,65 +163,239 @@ function chooseTopic(topicId: ParentTopicId): void {
 </template>
 
 <style scoped>
+.parents-panel {
+  display: flex;
+  flex-direction: column;
+  overflow: visible;
+}
+
+.parents-close {
+  position: absolute;
+  top: 13px;
+  right: 13px;
+  z-index: 4;
+}
+
+.parents-head {
+  padding-right: 36px;
+}
+
+.parents-head-side {
+  display: inline-flex;
+  gap: 8px;
+}
+
+.parents-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 2px 4px 2px 2px;
+}
+
 .parents-layout {
   display: flex;
   gap: 18px;
-  align-items: center;
+  align-items: flex-start;
 }
-@media (max-width: 720px) {
+
+/* ---------- 左侧：客厅里的爸妈 ---------- */
+.parent-stage {
+  flex-shrink: 0;
+  width: 232px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.parent-stage-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-faint);
+}
+
+.parent-portrait {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  width: 100%;
+  min-height: 226px;
+  border-radius: 14px;
+  border: 1.5px solid var(--border-warm);
+  background:
+    radial-gradient(120% 90% at 50% 12%, rgba(255, 253, 246, 0.95), rgba(246, 232, 203, 0.72) 70%, rgba(232, 213, 178, 0.6));
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.parent-portrait::after {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 1px dashed rgba(185, 139, 87, 0.4);
+  border-radius: 10px;
+  pointer-events: none;
+}
+
+.parent-name-plate {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-1.2deg);
+  padding: 2px 14px;
+  border-radius: 999px;
+  border: 1.5px solid var(--wood);
+  background: linear-gradient(180deg, #fffdf5, #f3e3c4);
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #5a3f22;
+  box-shadow: 0 2px 6px rgba(90, 60, 30, 0.2);
+  white-space: nowrap;
+}
+
+.parent-stage-note {
+  text-align: center;
+  font-size: 10.5px;
+  line-height: 1.5;
+}
+
+/* ---------- 右侧主区 ---------- */
+.parents-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.bond-card {
+  position: relative;
+  padding: 10px 13px 11px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border-warm);
+  background: linear-gradient(180deg, #fffdf6, #f9edd7);
+  box-shadow: var(--shadow-card);
+}
+
+.bond-head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+
+.bond-title {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--ink-soft);
+}
+
+.bond-title b {
+  font-family: var(--font-display);
+  font-size: 21px;
+  line-height: 1;
+  color: #b0531f;
+}
+
+.bond-max {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--ink-faint);
+}
+
+.bond-res {
+  margin-left: auto;
+}
+
+.bond-res + .bond-res {
+  margin-left: 0;
+}
+
+.bond-track {
+  height: 9px;
+  margin: 8px 0 7px;
+  background: rgba(139, 112, 78, 0.24);
+}
+
+.bond-note {
+  font-size: 10.5px;
+  line-height: 1.5;
+}
+
+/* ---------- 对话盒 ---------- */
+.dialogue-box {
+  cursor: default;
+  padding: 18px 20px 12px;
+}
+
+.idle-box {
+  background: linear-gradient(180deg, rgba(255, 254, 249, 0.9), rgba(248, 238, 218, 0.92));
+}
+
+.dialogue-text {
+  min-height: 42px;
+  font-size: 14.5px;
+  line-height: 1.7;
+}
+
+/* ---------- 话题选项 ---------- */
+.topics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.topic-choice {
+  width: 100%;
+  padding: 9px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: left;
+}
+
+.topic-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.topic-head strong {
+  font-size: 13.5px;
+  color: #4a3016;
+}
+
+.topic-desc {
+  line-height: 1.5;
+}
+
+.topic-effect {
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--accent-text);
+}
+
+@media (max-width: 860px) {
   .parents-layout {
     flex-direction: column;
   }
-}
-.parent-sprite-col {
-  flex-shrink: 0;
-}
-.bond-card {
-  padding: 11px 13px;
-  border-radius: 12px;
-  background: var(--paper-soft);
-  border: 1px solid var(--border-warm);
-  margin-bottom: 10px;
-}
-.bond-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 13px;
-}
-.dialogue-reply {
-  padding: 10px 13px;
-  border-radius: 12px;
-  background: #fff7ed;
-  border: 1.5px solid rgba(217, 114, 54, 0.45);
-  margin-bottom: 10px;
-  font-size: 13px;
-  line-height: 1.55;
-}
-.topics-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 8px;
-}
-.topic-card {
-  text-align: left;
-  padding: 10px 12px;
-  border-radius: 12px;
-  border: 1.5px solid var(--border-warm);
-  background: var(--paper-soft);
-}
-.topic-card:hover:not(:disabled) {
-  border-color: var(--accent);
-  background: #fff;
-}
-.topic-card:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-.topic-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 6px;
+
+  .parent-stage {
+    width: 100%;
+  }
+
+  .topics-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 </style>

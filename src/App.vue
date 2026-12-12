@@ -80,20 +80,18 @@ const isNotebookDrawer = computed(() => {
     <!-- 剧情结果叙事结算卡（不再吞掉 resultText） -->
     <div
       v-else-if="store.lastEventOutcome"
-      class="modal-backdrop"
+      class="modal-backdrop outcome-backdrop"
       @click.self="store.dismissEventOutcome()"
     >
-      <div class="modal-panel" style="max-width: 560px">
-        <div class="modal-header">
-          <h2>✦ {{ store.lastEventOutcome.title }} · 剧情回顾</h2>
+      <div class="modal-panel outcome-panel">
+        <span class="tape-label modal-tape">剧情回顾</span>
+        <div class="outcome-head">
+          <span class="outcome-kicker">✦ 本回合发生了什么</span>
+          <h2 class="outcome-title">{{ store.lastEventOutcome.title }}</h2>
         </div>
-        <p style="font-size: 14.5px; line-height: 1.7">
-          {{ store.lastEventOutcome.resultText }}
-        </p>
-        <div
-          v-if="store.lastEventOutcome.tags.length > 0"
-          style="display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0"
-        >
+        <div class="divider-dash" />
+        <p class="outcome-text">{{ store.lastEventOutcome.resultText }}</p>
+        <div v-if="store.lastEventOutcome.tags.length > 0" class="outcome-tags">
           <span
             v-for="tag in store.lastEventOutcome.tags"
             :key="tag"
@@ -102,13 +100,14 @@ const isNotebookDrawer = computed(() => {
             {{ tag }}
           </span>
         </div>
-        <div style="text-align: right; margin-top: 14px">
+        <div class="outcome-foot">
+          <span class="outcome-hint">这段回忆会收进你的手账</span>
           <button
             type="button"
-            class="btn btn-primary"
+            class="btn-scene btn-primary"
             @click="store.dismissEventOutcome()"
           >
-            收进回忆继续
+            收进回忆继续 →
           </button>
         </div>
       </div>
@@ -128,3 +127,78 @@ const isNotebookDrawer = computed(() => {
     {{ store.toastMsg }}
   </div>
 </template>
+
+<style scoped>
+.outcome-backdrop {
+  z-index: 60;
+}
+
+.outcome-panel {
+  position: relative;
+  width: min(580px, 92vw);
+  padding: 30px 26px 20px;
+  animation: outcome-in 0.26s ease both;
+}
+
+@keyframes outcome-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.985);
+  }
+}
+
+.outcome-head {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0 2px 8px;
+}
+
+.outcome-kicker {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: var(--ink-faint);
+}
+
+.outcome-title {
+  font-family: var(--font-display);
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+  margin: 0;
+}
+
+.outcome-text {
+  margin: 12px 2px 0;
+  font-size: 14.5px;
+  line-height: 1.85;
+  color: #4a3624;
+  text-indent: 2em;
+}
+
+.outcome-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 14px;
+  padding: 0 2px;
+}
+
+.outcome-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 18px;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(185, 139, 87, 0.34);
+}
+
+.outcome-hint {
+  font-size: 11px;
+  color: var(--ink-faint);
+  letter-spacing: 0.04em;
+}
+</style>

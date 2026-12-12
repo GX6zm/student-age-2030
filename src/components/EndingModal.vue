@@ -16,6 +16,8 @@ function modeLabel(mode?: RelationMode): string {
   return '青春同窗'
 }
 
+const volIndex = ['①', '②', '③', '④', '⑤', '⑥']
+
 const store = useGameStore()
 
 const effectiveScore = computed(() => getEffectiveGaokaoScore(store.state))
@@ -23,46 +25,54 @@ const volunteerOptions = computed(() => store.getVolunteerChoices())
 </script>
 
 <template>
-  <div class="modal-backdrop">
-    <div class="modal-panel wide">
-      <div
-        class="grad-header"
-        :style="{
-          backgroundImage: `linear-gradient(90deg, rgba(44, 36, 30, 0.8), rgba(76, 88, 196, 0.65)), url(${GRADUATION_BG})`
-        }"
-      >
-        <GameIcon name="trophy" :size="20" />
-        <h2>
-          {{
-            store.state.endingResult
-              ? `${store.state.birthYear + 18}届 十二年青春纪念册`
-              : `${store.state.birthYear + 18} 高考志愿填报系统`
-          }}
-        </h2>
-      </div>
+  <div class="modal-backdrop ending-backdrop">
+    <div class="modal-panel wide ending-panel">
+      <span class="tape-label modal-tape">
+        {{ store.state.endingResult ? '毕业纪念册' : '志愿填报' }}
+      </span>
 
       <!-- 阶段一：填报志愿 -->
-      <div v-if="!store.state.endingResult">
+      <template v-if="!store.state.endingResult">
+        <div
+          class="grad-strip"
+          :style="{
+            backgroundImage: `linear-gradient(100deg, rgba(38, 26, 14, 0.82) 0%, rgba(38, 26, 14, 0.45) 58%, rgba(224, 165, 63, 0.28) 100%), url(${GRADUATION_BG})`
+          }"
+        >
+          <span class="grad-kicker">2018 — 2030 · 十二年青春</span>
+          <h2 class="grad-title">{{ store.state.birthYear + 18 }} 届 · 高考志愿填报</h2>
+          <span class="grad-sub">这一纸志愿，是十二年的落款</span>
+        </div>
+
         <div class="score-hero">
-          <div>
-            <div class="small muted">高考投档总分（含竞赛/强基综合折算）</div>
-            <strong class="big-score">{{ effectiveScore }} / 750</strong>
+          <div class="score-stamp">
+            <span class="stamp-num">{{ effectiveScore }}</span>
+            <span class="stamp-unit">/ 750 分</span>
           </div>
-          <div class="small muted">
-            以下结合你的 3+1+2 选科限制与综合分数，筛选出最匹配的院校专业组志愿：
+          <div class="score-note">
+            <span class="label-cap">高考投档总分</span>
+            <p class="score-desc">
+              含竞赛 / 强基综合折算。以下结合你的 3+1+2 选科限制，筛选出最匹配的院校专业组志愿。
+            </p>
           </div>
+        </div>
+
+        <div class="vol-head-row">
+          <span class="label-cap">可填报志愿 · {{ volunteerOptions.length }} 项</span>
+          <span class="vol-tip">点击其中一项即可定稿</span>
         </div>
 
         <div class="vol-grid">
           <button
-            v-for="opt in volunteerOptions"
+            v-for="(opt, idx) in volunteerOptions"
             :key="opt.id"
             type="button"
             class="vol-card"
             @click="store.finalizeVolunteerEnding(opt)"
           >
+            <span class="vol-index">{{ volIndex[idx] ?? idx + 1 }}</span>
             <div class="vol-head">
-              <strong>{{ opt.universityName }}</strong>
+              <strong class="vol-uni">{{ opt.universityName }}</strong>
               <span
                 :class="[
                   'badge',
@@ -73,137 +83,140 @@ const volunteerOptions = computed(() => store.getVolunteerChoices())
                       : 'badge-buff'
                 ]"
               >
-                {{ opt.admissionTag }} · 门槛 {{ opt.minScore }}分
+                {{ opt.admissionTag }} · 门槛 {{ opt.minScore }} 分
               </span>
             </div>
-            <div style="font-weight: 700; margin: 4px 0">{{ opt.majorName }}</div>
-            <div class="small muted">{{ opt.requirementsDesc }}</div>
+            <div class="vol-major">{{ opt.majorName }}</div>
+            <div class="vol-desc">{{ opt.requirementsDesc }}</div>
+            <span class="vol-arrow">填报 →</span>
           </button>
         </div>
-      </div>
+      </template>
 
       <!-- 阶段二：最终结局纪念册 -->
       <div v-else class="ending-book">
-        <div class="end-banner">
-          <div class="small">录取院校与专业</div>
-          <h3>
-            {{ store.state.endingResult.universityName }} ·
-            {{ store.state.endingResult.majorName }}
-          </h3>
-          <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
-            <span class="career-pill">
-              职业归宿：{{ store.state.endingResult.careerTitle }}
-              （{{ '★'.repeat(store.state.endingResult.careerStars ?? 1) }}）
-            </span>
-            <span v-if="store.state.endingResult.honorRankTitle" class="badge badge-warn">
-              周目评级：{{ store.state.endingResult.honorRankTitle }}（{{ store.state.endingResult.runTotalScore }} 分 · +{{ store.state.endingResult.honorEarned }} 荣誉点）
-            </span>
-          </div>
-        </div>
-
-        <p style="font-size: 14.5px">
-          {{ store.state.endingResult.careerSummary }}
-        </p>
-
-        <div class="epilogue-card">
-          <div class="epilogue-hero">
-            <CharacterAvatar
-              v-if="
-                store.state.endingResult.bestClassmateId &&
-                CLASSMATE_MAP[store.state.endingResult.bestClassmateId]
-              "
-              :character-id="store.state.endingResult.bestClassmateId"
-              :appearance="
-                CLASSMATE_MAP[store.state.endingResult.bestClassmateId].appearance
-              "
-              stage="high"
-              mood="happy"
-              :size="64"
-            />
-            <div style="flex: 1">
-              <div class="epilogue-head-row">
-                <strong style="display: inline-flex; align-items: center; gap: 6px">
-                  <GameIcon name="users" :size="15" />
-                  核心同伴回响
-                  <template v-if="store.state.endingResult.bestClassmateName">
-                    · {{ store.state.endingResult.bestClassmateName }}
-                  </template>
-                </strong>
-                <span
-                  v-if="store.state.endingResult.bestClassmateName"
-                  :class="[
-                    'badge',
-                    store.state.endingResult.bestRelationMode === 'romance'
-                      ? 'badge-romance'
-                      : 'badge-accent'
-                  ]"
-                >
-                  {{ modeLabel(store.state.endingResult.bestRelationMode) }}
-                </span>
-              </div>
-              <p class="small" style="margin: 6px 0 0">
-                {{ store.state.endingResult.classmateEpilogue }}
-              </p>
+        <section class="offer-letter">
+          <div class="offer-frame">
+            <span class="offer-kicker">录 取 通 知</span>
+            <h3 class="offer-title">
+              {{ store.state.endingResult.universityName }}<i>·</i>{{ store.state.endingResult.majorName }}
+            </h3>
+            <div class="offer-tags">
+              <span class="career-pill">
+                职业归宿：{{ store.state.endingResult.careerTitle }}
+                <b>{{ '★'.repeat(store.state.endingResult.careerStars ?? 1) }}</b>
+              </span>
+              <span
+                v-if="store.state.endingResult.honorRankTitle"
+                class="badge badge-warn"
+              >
+                周目评级：{{ store.state.endingResult.honorRankTitle }}（{{
+                  store.state.endingResult.runTotalScore
+                }}
+                分 · +{{ store.state.endingResult.honorEarned }} 荣誉点）
+              </span>
             </div>
+            <p class="offer-summary">{{ store.state.endingResult.careerSummary }}</p>
           </div>
-        </div>
+        </section>
 
-        <div
-          v-if="store.state.endingResult.classmateUpdates?.length"
-          class="mates-future-wrap"
-        >
-          <strong class="small">2030 同学们各自奔赴的远方：</strong>
-          <div class="mates-future-grid">
-            <div
+        <section class="epilogue-card">
+          <CharacterAvatar
+            v-if="
+              store.state.endingResult.bestClassmateId &&
+              CLASSMATE_MAP[store.state.endingResult.bestClassmateId]
+            "
+            :character-id="store.state.endingResult.bestClassmateId"
+            :appearance="CLASSMATE_MAP[store.state.endingResult.bestClassmateId].appearance"
+            stage="high"
+            mood="happy"
+            :size="58"
+          />
+          <div class="epilogue-body">
+            <div class="epilogue-head-row">
+              <strong class="epilogue-name">
+                <GameIcon name="users" :size="14" />
+                核心同伴回响
+                <template v-if="store.state.endingResult.bestClassmateName">
+                  · {{ store.state.endingResult.bestClassmateName }}
+                </template>
+              </strong>
+              <span
+                v-if="store.state.endingResult.bestClassmateName"
+                :class="[
+                  'badge',
+                  store.state.endingResult.bestRelationMode === 'romance'
+                    ? 'badge-romance'
+                    : 'badge-accent'
+                ]"
+              >
+                {{ modeLabel(store.state.endingResult.bestRelationMode) }}
+              </span>
+            </div>
+            <p class="epilogue-text">{{ store.state.endingResult.classmateEpilogue }}</p>
+          </div>
+        </section>
+
+        <section v-if="store.state.endingResult.classmateUpdates?.length" class="mates-wrap">
+          <span class="label-cap">2030 · 同学们各自奔赴的远方</span>
+          <div class="mates-grid">
+            <article
               v-for="mu in store.state.endingResult.classmateUpdates.filter((m) => !m.isPlaceholder)"
               :key="mu.id"
-              class="mate-future-card"
+              class="mate-card"
             >
-              <div class="mate-future-top">
+              <div class="mate-top">
                 <CharacterAvatar
                   v-if="CLASSMATE_MAP[mu.id]"
                   :character-id="mu.id"
                   :appearance="CLASSMATE_MAP[mu.id].appearance"
                   stage="high"
                   mood="normal"
-                  :size="44"
+                  :size="42"
                 />
-                <div style="flex: 1; min-width: 0">
-                  <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap">
-                    <strong style="font-size: 13.5px">{{ mu.name }}</strong>
+                <div class="mate-id">
+                  <div class="mate-name-row">
+                    <strong>{{ mu.name }}</strong>
                     <span class="badge badge-accent">{{ mu.tierLabel }}</span>
-                    <span class="small muted">剧情 {{ mu.routeStage }}/5</span>
                   </div>
-                  <div class="small muted">{{ mu.roleTag }} · 好感 {{ Math.round(mu.affinity) }}</div>
+                  <div class="mate-meta">
+                    剧情 {{ mu.routeStage }}/5 · {{ mu.roleTag }} · 好感
+                    {{ Math.round(mu.affinity) }}
+                  </div>
                 </div>
               </div>
-              <p class="small" style="margin: 7px 0 0; line-height: 1.5">
-                {{ mu.summary }}
-              </p>
-            </div>
+              <p class="mate-summary">{{ mu.summary }}</p>
+            </article>
           </div>
-        </div>
+        </section>
 
         <div class="stats-row">
-          <div class="stat-pill">
-            高考得分：<strong>{{ store.state.endingResult.finalScore }}</strong>
+          <div class="stat-stamp">
+            <span class="stat-k">高考得分</span>
+            <strong class="stat-v">{{ store.state.endingResult.finalScore }}</strong>
           </div>
-          <div class="stat-pill">
-            生涯最佳排名：<strong>第 {{ store.state.endingResult.peakRank }} 名</strong>
+          <div class="stat-stamp">
+            <span class="stat-k">生涯最佳排名</span>
+            <strong class="stat-v">第 {{ store.state.endingResult.peakRank }} 名</strong>
           </div>
-          <div class="stat-pill">
-            智力/情商/体魄：<strong>{{ Math.round(store.state.stats.logic) }} / {{ Math.round(store.state.stats.eq) }} / {{ Math.round(store.state.vitals.health) }}</strong>
+          <div class="stat-stamp">
+            <span class="stat-k">智力 / 情商 / 体魄</span>
+            <strong class="stat-v">
+              {{ Math.round(store.state.stats.logic) }} /
+              {{ Math.round(store.state.stats.eq) }} /
+              {{ Math.round(store.state.vitals.health) }}
+            </strong>
           </div>
         </div>
 
-        <div class="chart-wrap">
-          <strong class="small">十二年大考年级排名轨迹</strong>
+        <section class="chart-wrap">
+          <span class="label-cap">十二年大考年级排名轨迹</span>
           <RankTrendChart :history="store.state.examHistory" />
-        </div>
+        </section>
 
-        <div v-if="store.state.endingResult.achievements.length > 0" style="margin-top: 12px">
-          <strong class="small">解锁成就勋章：</strong>
-          <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px">
+        <section v-if="store.state.endingResult.achievements.length > 0" class="badges-block">
+          <span class="label-cap">解锁成就勋章</span>
+          <div class="badge-row">
             <span
               v-for="a in store.state.endingResult.achievements"
               :key="a"
@@ -213,11 +226,11 @@ const volunteerOptions = computed(() => store.getVolunteerChoices())
               {{ a }}
             </span>
           </div>
-        </div>
+        </section>
 
-        <div v-if="(store.state.keepsakes?.length ?? 0) > 0" style="margin-top: 10px">
-          <strong class="small">珍视回忆收藏：</strong>
-          <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px">
+        <section v-if="(store.state.keepsakes?.length ?? 0) > 0" class="badges-block">
+          <span class="label-cap">珍视回忆收藏</span>
+          <div class="badge-row">
             <span
               v-for="ksId in store.state.keepsakes"
               :key="ksId"
@@ -227,11 +240,12 @@ const volunteerOptions = computed(() => store.getVolunteerChoices())
               {{ KEEPSAKE_MAP[ksId]?.name ?? ksId }}
             </span>
           </div>
-        </div>
+        </section>
 
         <div class="end-actions">
-          <button type="button" class="btn btn-primary" @click="store.screen = 'title'">
-            返回主菜单 / 进入时光档案馆
+          <span class="end-hint">这一册会留在时光档案馆里</span>
+          <button type="button" class="btn-scene btn-primary" @click="store.screen = 'title'">
+            返回主菜单 · 进入时光档案馆 →
           </button>
         </div>
       </div>
@@ -240,135 +254,461 @@ const volunteerOptions = computed(() => store.getVolunteerChoices())
 </template>
 
 <style scoped>
-.grad-header {
+.ending-backdrop {
+  padding: 3vh 0;
+}
+
+.ending-panel {
+  position: relative;
+  padding: 30px 24px 22px;
+  max-height: 94vh;
+  overflow-y: auto;
+}
+
+/* ==== 志愿填报阶段 ==== */
+.grad-strip {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin: 2px 0 14px;
+  padding: 18px 22px;
+  border-radius: 6px;
+  border: 5px solid #fffdf6;
+  outline: 1.5px solid rgba(185, 139, 87, 0.55);
+  background-size: cover;
+  background-position: center 42%;
+  box-shadow:
+    0 4px 0 rgba(139, 94, 52, 0.2),
+    0 16px 30px rgba(40, 28, 16, 0.22);
+  color: #fffaf0;
+}
+
+.grad-kicker {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  color: #f6dfae;
+}
+
+.grad-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 27px;
+  letter-spacing: 0.06em;
+  text-shadow: 0 2px 10px rgba(28, 18, 8, 0.7);
+}
+
+.grad-sub {
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: rgba(255, 246, 226, 0.82);
+}
+
+.score-hero {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 16px 18px;
-  border-radius: 14px;
-  background-size: cover;
-  background-position: center;
-  color: #fff;
-  margin-bottom: 14px;
-  border: 1.5px solid var(--border-ink);
-}
-.grad-header h2 {
-  margin: 0;
-  font-size: 18.5px;
-}
-.score-hero {
+  gap: 16px;
   padding: 14px 16px;
-  border-radius: 14px;
-  background: var(--accent-soft);
-  margin-bottom: 14px;
+  border-radius: var(--radius);
+  border: 1.5px dashed rgba(185, 139, 87, 0.6);
+  background: linear-gradient(150deg, #fffdf6 0%, #f7ecd5 100%);
+  box-shadow: var(--shadow-inset);
 }
-.big-score {
-  font-size: 28px;
-  color: var(--accent-text);
+
+.score-stamp {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 112px;
+  height: 84px;
+  border-radius: 10px;
+  border: 2px solid rgba(176, 74, 58, 0.55);
+  background: rgba(255, 251, 240, 0.9);
+  transform: rotate(-1.2deg);
+  box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.75);
 }
+
+.stamp-num {
+  font-family: var(--font-display);
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1;
+  color: #a8453c;
+  font-variant-numeric: tabular-nums;
+}
+
+.stamp-unit {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #a8453c;
+  opacity: 0.72;
+  margin-top: 3px;
+}
+
+.score-note {
+  min-width: 0;
+}
+
+.score-desc {
+  margin: 3px 0 0;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+
+.vol-head-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 16px 2px 8px;
+}
+
+.vol-tip {
+  font-size: 11px;
+  color: var(--ink-faint);
+}
+
 .vol-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
   gap: 10px;
 }
+
 .vol-card {
+  position: relative;
   text-align: left;
-  padding: 13px 14px;
-  border-radius: 14px;
-  border: 1.5px solid var(--border-warm);
-  background: var(--paper-soft);
+  padding: 13px 15px 30px;
+  border-radius: 11px;
+  border: 1.5px solid rgba(185, 139, 87, 0.5);
+  background: #fffdf6;
+  box-shadow: 0 2px 0 rgba(139, 94, 52, 0.14);
+  transition:
+    transform 0.16s ease,
+    box-shadow 0.16s ease,
+    border-color 0.16s ease;
 }
+
+.vol-card::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border-radius: 7px;
+  border: 1px dashed rgba(185, 139, 87, 0.34);
+  pointer-events: none;
+}
+
 .vol-card:hover {
-  border-color: var(--accent);
-  background: var(--accent-soft);
+  transform: translateY(-2px);
+  border-color: var(--gold);
+  box-shadow:
+    0 4px 0 rgba(139, 94, 52, 0.18),
+    0 14px 26px rgba(58, 40, 24, 0.16);
 }
+
+.vol-index {
+  position: absolute;
+  left: 9px;
+  top: 8px;
+  font-family: var(--font-display);
+  font-size: 17px;
+  color: rgba(185, 139, 87, 0.75);
+}
+
 .vol-head {
   display: flex;
-  justify-content: space-between;
+  flex-wrap: wrap;
   align-items: center;
+  justify-content: space-between;
   gap: 8px;
+  padding-left: 18px;
 }
-.end-banner {
-  padding: 16px;
-  border-radius: 16px;
-  background: var(--paper-soft);
-  border: 1.5px solid var(--border-warm);
-  margin-bottom: 10px;
+
+.vol-uni {
+  font-size: 14.5px;
+  color: var(--ink);
 }
-.end-banner h3 {
-  margin: 4px 0 8px;
-}
-.career-pill {
-  display: inline-block;
-  font-weight: 700;
+
+.vol-major {
+  margin: 6px 0 4px;
   font-size: 13px;
+  font-weight: 800;
+  color: #7a3f1d;
+}
+
+.vol-desc {
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: var(--ink-faint);
+}
+
+.vol-arrow {
+  position: absolute;
+  right: 12px;
+  bottom: 8px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--accent-text);
+  opacity: 0;
+  transition: opacity 0.16s ease;
+}
+
+.vol-card:hover .vol-arrow {
+  opacity: 1;
+}
+
+/* ==== 结局纪念册 ==== */
+.ending-book {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 4px;
+}
+
+.offer-letter {
+  padding: 8px;
+  border-radius: 5px;
+  background: #fdf8ec;
+  outline: 1.5px solid rgba(185, 139, 87, 0.5);
+  box-shadow: 0 3px 0 rgba(139, 94, 52, 0.16);
+}
+
+.offer-frame {
+  padding: 16px 20px 15px;
+  border: 2px solid rgba(224, 165, 63, 0.72);
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 4px rgba(255, 253, 246, 0.9), inset 0 0 0 5px rgba(224, 165, 63, 0.3);
+  text-align: center;
+  background: radial-gradient(ellipse at 50% 0%, #fffdf4 0%, #fbf1dc 100%);
+}
+
+.offer-kicker {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 12px;
+  letter-spacing: 0.5em;
+  text-indent: 0.5em;
+  color: #a8453c;
+}
+
+.offer-title {
+  margin: 6px 0 8px;
+  font-family: var(--font-display);
+  font-size: 25px;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+}
+
+.offer-title i {
+  font-style: normal;
+  padding: 0 6px;
+  color: var(--wood);
+}
+
+.offer-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+}
+
+.career-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 800;
+  font-size: 12.5px;
   padding: 4px 12px;
   border-radius: 999px;
-  background: var(--accent);
-  color: #fff;
+  background: linear-gradient(180deg, #f0cf95, #e2b56d);
+  border: 1px solid #c99a52;
+  color: #6b4113;
+  box-shadow: 0 2px 0 rgba(139, 94, 52, 0.24);
 }
+
+.career-pill b {
+  color: #a8453c;
+  letter-spacing: 1px;
+}
+
+.offer-summary {
+  margin: 10px 0 0;
+  font-size: 13px;
+  line-height: 1.8;
+  color: #4a3624;
+  text-align: left;
+  text-indent: 2em;
+}
+
 .epilogue-card {
-  padding: 12px 14px;
-  border-radius: 14px;
-  background: var(--paper-soft);
-  border: 1px solid var(--border-warm);
-}
-.epilogue-hero {
   display: flex;
-  gap: 12px;
-  align-items: center;
+  gap: 13px;
+  align-items: flex-start;
+  padding: 13px 15px;
+  border-radius: var(--radius);
+  background: #fffdf6;
+  border: 1.5px solid rgba(185, 139, 87, 0.4);
+  box-shadow: 0 2px 0 rgba(139, 94, 52, 0.12);
 }
+
+.epilogue-body {
+  flex: 1;
+  min-width: 0;
+}
+
 .epilogue-head-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
 }
+
+.epilogue-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13.5px;
+  color: #6b4113;
+}
+
+.epilogue-text {
+  margin: 6px 0 0;
+  font-size: 12.5px;
+  line-height: 1.8;
+  color: var(--ink-soft);
+}
+
 .badge-romance {
-  background: #ffe4e6;
-  color: #be123c;
+  background: #fbe4e9;
+  color: #a8394f;
+  border-color: rgba(217, 135, 158, 0.6);
 }
-.mates-future-wrap {
-  margin-top: 12px;
+
+.mates-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
 }
-.mates-future-grid {
+
+.mates-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   gap: 10px;
-  margin-top: 7px;
 }
-.mate-future-card {
-  padding: 10px 12px;
-  border-radius: 12px;
-  background: var(--paper-soft);
-  border: 1px solid var(--border-warm);
+
+.mate-card {
+  padding: 11px 13px;
+  border-radius: 11px;
+  background: #fffdf6;
+  border: 1.5px solid rgba(185, 139, 87, 0.34);
 }
-.mate-future-top {
+
+.mate-top {
   display: flex;
   align-items: center;
   gap: 10px;
 }
-.stats-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin: 12px 0;
+
+.mate-id {
+  flex: 1;
+  min-width: 0;
 }
-.stat-pill {
-  padding: 8px 12px;
-  border-radius: 12px;
-  background: var(--paper-soft);
-  border: 1px solid var(--border-warm);
+
+.mate-name-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.mate-name-row strong {
   font-size: 13px;
 }
-.chart-wrap {
-  padding: 12px;
-  border-radius: 14px;
-  border: 1px solid var(--border-warm);
-  background: var(--paper-soft);
+
+.mate-meta {
+  margin-top: 2px;
+  font-size: 11px;
+  color: var(--ink-faint);
 }
+
+.mate-summary {
+  margin: 7px 0 0;
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 10px;
+}
+
+.stat-stamp {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 9px 12px;
+  border-radius: 9px;
+  background: #fbf4e4;
+  border: 1px solid rgba(185, 139, 87, 0.38);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.stat-k {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--ink-faint);
+}
+
+.stat-v {
+  font-family: var(--font-display);
+  font-size: 18px;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.chart-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  border: 1px solid rgba(185, 139, 87, 0.34);
+  background: #fdf8ec;
+}
+
+.badges-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
 .end-actions {
-  margin-top: 18px;
-  text-align: right;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 4px;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(185, 139, 87, 0.34);
+}
+
+.end-hint {
+  font-size: 11px;
+  color: var(--ink-faint);
 }
 </style>

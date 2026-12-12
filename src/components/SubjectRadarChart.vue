@@ -11,6 +11,19 @@ const cx = size / 2
 const cy = size / 2
 const radius = 78
 
+/* 暖色纸面调色板（与全局 UI 体系一致） */
+const C = {
+  ring: 'rgba(185, 139, 87, 0.3)',
+  ringOuter: 'rgba(185, 139, 87, 0.46)',
+  axis: 'rgba(185, 139, 87, 0.24)',
+  fill: 'rgba(78, 127, 176, 0.18)',
+  stroke: '#4e7fb0',
+  dot: '#c9762f',
+  dotRing: '#fffdf6',
+  label: '#7c6547',
+  labelStrong: '#52381c'
+}
+
 const points = computed(() => {
   const n = Math.max(3, props.scores.length)
   return props.scores.map((s, idx) => {
@@ -45,16 +58,24 @@ function ringPoints(scale: number): string {
 </script>
 
 <template>
-  <svg :width="size" :height="size" :viewBox="`0 0 ${size} ${size}`">
+  <svg
+    :width="size"
+    :height="size"
+    :viewBox="`0 0 ${size} ${size}`"
+    class="subject-radar"
+    style="font-family: var(--font-sans)"
+  >
+    <!-- 同心刻度环：最外圈略深 -->
     <polygon
       v-for="s in [0.33, 0.66, 1]"
       :key="s"
       :points="ringPoints(s)"
       fill="none"
-      stroke="#cbd5e1"
+      :stroke="s === 1 ? C.ringOuter : C.ring"
       stroke-width="1"
-      stroke-dasharray="3 3"
+      stroke-dasharray="3 4"
     />
+    <!-- 轴线 -->
     <line
       v-for="(p, i) in points"
       :key="'axis-' + i"
@@ -62,24 +83,32 @@ function ringPoints(scale: number): string {
       :y1="cy"
       :x2="p.ax"
       :y2="p.ay"
-      stroke="#e2e8f0"
+      :stroke="C.axis"
       stroke-width="1"
     />
+    <!-- 能力多边形 -->
     <polygon
       v-if="points.length >= 3"
       :points="polygonPoints"
-      fill="rgba(37, 99, 235, 0.22)"
-      stroke="#2563eb"
+      :fill="C.fill"
+      :stroke="C.stroke"
       stroke-width="2"
+      stroke-linejoin="round"
     />
+    <!-- 顶点 -->
     <circle
       v-for="(p, i) in points"
       :key="'dot-' + i"
       :cx="p.x"
       :cy="p.y"
-      r="3.5"
-      fill="#1d4ed8"
-    />
+      r="3.6"
+      :fill="C.dot"
+      :stroke="C.dotRing"
+      stroke-width="1.4"
+    >
+      <title>{{ p.label }} · 达成率 {{ p.pct }}%</title>
+    </circle>
+    <!-- 学科名 -->
     <text
       v-for="(p, i) in points"
       :key="'lbl-' + i"
@@ -88,8 +117,11 @@ function ringPoints(scale: number): string {
       text-anchor="middle"
       dominant-baseline="middle"
       font-size="11"
-      font-weight="600"
-      fill="#334155"
+      font-weight="700"
+      :fill="C.label"
+      style="paint-order: stroke"
+      stroke="#fffdf6"
+      stroke-width="2.4"
     >
       {{ p.label }}
     </text>
