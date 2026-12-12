@@ -16,7 +16,8 @@ export default defineConfig(({ mode }) => {
           '**/.*.tmp',
           '**/*~RF*.TMP',
           '**/*.TMP',
-          '**/*.tmp'
+          '**/*.tmp',
+          '**/*.zip'
         ]
       }
     },
