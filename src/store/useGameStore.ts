@@ -44,6 +44,7 @@ import {
 } from '../engine/saveManager'
 import { soundEngine } from '../engine/soundEngine'
 import { createInitialState, type NewGameConfig } from '../engine/stateFactory'
+import { OPENING_EVENT_ID } from '../data/storyMain'
 import {
   getAchTitleLabel,
   getAttrLevel,
@@ -351,6 +352,9 @@ export function useGameStore() {
 
   function startNewGame(config: NewGameConfig): void {
     state.value = createInitialState(config)
+    if (ALL_EVENTS.some((ev) => ev.id === OPENING_EVENT_ID)) {
+      state.value.pendingEventId = OPENING_EVENT_ID
+    }
     activeDrawer.value = null
     deviceDrawerOpen.value = false
     viewMode.value = 'scene'

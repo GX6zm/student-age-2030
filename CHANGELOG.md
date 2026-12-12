@@ -3,6 +3,52 @@
 本项目的所有重要改动都会记录在此文件中。
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [0.3.5] — 2026-12-12
+
+**卷一 9 章全部落地**：把小说卷一（小学 2018–2024）一次切成 9 个可跑事件、34 个场景、148 句台词、18 个选项。世界线按回合卡点，关系线按「学段窗口 + 好感门槛」放行，末章双岔 A 路要心动、B 路永远可选。
+
+### 新增（Added）
+
+- **卷一事件**：`src/data/storyMain.ts` 的 `STORY_EVENTS` 从 1 章扩到 9 章——①掉在地上的五毛硬币（回合 1）②碰一碰的红表带（回合 3）③屏幕那头的算术声（回合 4）④玻璃罐里的彩色弹珠（陈燃线，好感 ≥ 25）⑤空了一半的四点半教室（回合 7）⑥阁楼上的旧电子琴（温宁线，好感 ≥ 20）⑦少了一箱货的账本（回合 10）⑧退色的星星贴纸（林知夏线，好感 ≥ 45）⑨同学录与没递出的合影（回合 12，双岔）。
+- **两套触发**：世界线用 `condition.exactTurn`（1/3/4/7/10/12）；关系线用 `condition: { stage:'elementary', minTurn, maxTurn, minAffinity }` + `routeCharacterId` + `unlockHint`，好感不到就不进池、过了最晚窗口自然错过。
+- **双岔结局**：第九章 `ch09_chase_her` 要求林知夏好感 ≥ 60（心动）才出现，成功后写入 `setFlag: 'vol1_photo_given'`；`ch09_keep_photo` 无门槛，写入 `vol1_photo_kept`，供卷二回收。
+- **新手期铺垫**：第二章写入 `setFlag: 'vol1_has_watch'`（买了手表）；各章结算只动 `stats / vitals / money / affinity / parentBond / setFlag`，单次好感增量 3–8、花钱 ≤ 20，避免打乱数值曲线。
+
+### 变更（Changed）
+
+- **预留角色出场**：许桃、温宁在事件里先用 `speakerId: 'heroine_3'` / `'heroine_5'` + 明确的 `speakerName` 出场；`src/data/characters.ts` 里的占位名（「待定女角色 ③/④/⑤/⑥」）本次**未改**——改名会牵动个人线文本、首次登场学段与存档，留作单独一步。
+- **Vite watcher**：`vite.config.ts` 的 `server.watch.ignored` 补 `**/*~RF*.TMP`、`**/*.TMP`，修掉工具写入临时文件时 dev server 报 `EBUSY: resource busy or locked` 退出的问题。
+
+### 验证（Verified）
+
+- `vitest run`：9 个文件 43 条用例全通过（storyMain 由 9 条扩到 17 条：章数/回合卡点/关系线门槛/场次上限/单句 ≤92 字/说话人白名单/双岔门槛/结算安全）。
+- `vue-tsc --noEmit`：0 错误。
+- `vite build`：✓ 3.29s。
+- `_ui-tools/compile-check.mjs`：26/26 模块编译通过（无浏览器）。
+
+## [0.3.4] — 2026-12-12
+
+**剧情分场样板**：把小说稿落成能跑的游戏事件——一章＝一个事件，内部按「地点 + 时间」切成 3–6 场，AVG 界面顶部的场景标签随台词逐场切换，开头自动播序章。第一章「掉在地上的五毛硬币」作为端到端样板。
+
+### 新增（Added）
+
+- **分场字段**：`src/types/game.ts` 的 `DialogueLine` 增加可选 `scene`；`src/ui/sceneLabel.ts` 新增 `resolveSceneLabel()`，按当前台词往回找最近一个带 `scene` 的句子，整章第一句之前退回事件的 `sceneTag`（避免每场结束后标签闪回首场）。
+- **第一章样板**：新增 `src/data/storyMain.ts`，导出 `STORY_EVENTS`（第一章：老街小卖部门口 → 河堤路口石墩 → 一（2）班教室 → 课间，27 句）与 `OPENING_EVENT_ID`；两个选项 `ch01_treat_icebar`（花钱请冰棍，好感 +8 / 心情 +6）与 `ch01_keep_money`（攥着不花，好感 +3 / 自律 +2）。
+- **序章推送**：`useGameStore.startNewGame()` 建完档即把 `OPENING_EVENT_ID` 写进 `pendingEventId`（回合 1 落在“回合推进后才判事件”的窗口外，只能手动推），自动存档里也带上，读档继续播。
+- **事件池**：`src/engine/turnEngine.ts` 的 `ALL_EVENTS` 追加 `...STORY_EVENTS`；普通事件仍按 `priority` 取最高的一个。
+- **测试**：新增 `src/engine/__tests__/storyMain.test.ts`（9 条）——场次顺序、单句 ≤ 92 字、说话人白名单、场景标签逐场切换/句子沿用、回合 1 可触发且第 2 回合不再进池、两个选项的结算数值。
+
+### 文档（Docs）
+
+- 新增 `docs/STORY_FORMAT.md`：小说章 → 游戏事件的切分约定（数据形状、单句长度、选项与结算、世界线/关系线两套触发、切一章的五步流程、自检清单）。
+
+### 验证（Verified）
+
+- `vitest run`：9 个文件 35 条用例全通过（新增 9 条）。
+- `vue-tsc --noEmit`：0 错误。
+- `vite build`：✓ 3.80s。
+- 无浏览器验收：场景标签解析、触发与结算由单元测试覆盖；另用 SSR 渲染真实 store 走「新开局 → 序章弹出」，断言场景标签 / 标题 / 名牌 / 对话框 14 条（不启动截图进程）。
+
 ## [0.3.3] — 2026-12-12
 
 **小屏遮挡修复**：窗口调小后立绘会压到「下一回合 / 手表 / 地点胶囊」和右侧行动按钮上，点击也会被吃掉。这次让立绘随视口缩放，并把剧场的图层顺序、点击穿透一并理顺。只动场景页表现层，玩法 / 数值 / 存档不变。

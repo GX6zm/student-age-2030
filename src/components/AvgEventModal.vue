@@ -5,6 +5,7 @@ import { formatText } from '../data/dialogues'
 import { evaluateCondition } from '../engine/conditionEval'
 import { useGameStore } from '../store/useGameStore'
 import type { EventChoice } from '../types/game'
+import { resolveSceneLabel } from '../ui/sceneLabel'
 import CharacterAvatar from './CharacterAvatar.vue'
 import GameIcon from './GameIcon.vue'
 
@@ -17,6 +18,11 @@ const typingDone = ref(false)
 let timer: ReturnType<typeof setInterval> | null = null
 
 const currentLine = computed(() => event.value?.lines[lineIndex.value] ?? null)
+
+/** 逐条分场：台词带 scene 时切换场景标签，否则沿用事件默认场景 */
+const currentScene = computed(() =>
+  resolveSceneLabel(event.value, event.value?.lines, lineIndex.value)
+)
 
 const speakerAvatar = computed(() => {
   const spId = currentLine.value?.speakerId ?? event.value?.speakerId
@@ -138,7 +144,7 @@ onBeforeUnmount(() => {
         <div class="vn-scene-line">
           <span class="vn-scene-chip">
             <GameIcon name="sparkle" :size="12" />
-            {{ event.sceneTag }}
+            {{ currentScene }}
           </span>
         </div>
       </header>

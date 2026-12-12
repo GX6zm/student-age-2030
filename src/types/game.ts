@@ -259,6 +259,11 @@ export interface DialogueLine {
   speakerName: string
   mood?: 'normal' | 'happy' | 'tired' | 'shock' | 'determined'
   text: string
+  /**
+   * 这一幕的分场标签（可选）。一章切成 3–6 场时，在每场第一句上标注，
+   * 界面上方的场景标签会随台词切换；缺省时沿用 EventDef.sceneTag。
+   */
+  scene?: string
 }
 
 export interface EventEffects {

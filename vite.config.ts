@@ -7,10 +7,17 @@ export default defineConfig(({ mode }) => {
   return {
     base: './',
     plugins: isSingle ? [vue(), viteSingleFile()] : [vue()],
-    // 编辑器/工具写入时会短暂创建 .xxx.tmpdir 临时目录，默认 watcher 会 EBUSY 崩溃
+    // 编辑器/工具写入时会短暂创建 .xxx.tmpdir 或 xxx~RFxxxx.TMP 临时文件，默认 watcher 会 EBUSY 崩溃
     server: {
       watch: {
-        ignored: ['**/.*.tmpdir/**', '**/*.tmpdir/**', '**/.*.tmp']
+        ignored: [
+          '**/.*.tmpdir/**',
+          '**/*.tmpdir/**',
+          '**/.*.tmp',
+          '**/*~RF*.TMP',
+          '**/*.TMP',
+          '**/*.tmp'
+        ]
       }
     },
     build: {

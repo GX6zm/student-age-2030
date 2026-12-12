@@ -1,9 +1,10 @@
-﻿import { ACTION_MAP } from '../data/actions'
+import { ACTION_MAP } from '../data/actions'
 import { BOOK_MAP, BOOKS, KEEPSAKE_MAP } from '../data/booksAndKeepsakes'
 import { CHARACTER_ROUTE_EVENTS } from '../data/characterRoutes'
 import { CLASSMATE_MAP, CLASSMATES } from '../data/characters'
 import { formatText } from '../data/dialogues'
 import { EVENTS } from '../data/events'
+import { STORY_EVENTS } from '../data/storyMain'
 import { LOCATION_MAP } from '../data/locations'
 import { EXAM_QUIZ_BANK } from '../data/minigameBank'
 import { PARENT_CHAT_QUOTES, PARENT_TOPICS } from '../data/parents'
@@ -84,7 +85,7 @@ import {
   round1
 } from './studentAgeEngine'
 
-export const ALL_EVENTS: EventDef[] = [...EVENTS, ...CHARACTER_ROUTE_EVENTS]
+export const ALL_EVENTS: EventDef[] = [...EVENTS, ...CHARACTER_ROUTE_EVENTS, ...STORY_EVENTS]
 
 function pushBrief(state: GameState, line: string): void {
   if (!state.turnBrief) state.turnBrief = []

@@ -178,7 +178,7 @@ function onStart(): void {
     <!-- 左下角吉祥物与版本 -->
     <div class="title-bottom-left">
       <span class="chicken-chip">🐤 鸡哥巡校中</span>
-      <span class="title-version">v0.3.3 · UI 重制版</span>
+      <span class="title-version">v0.3.5 · UI 重制版</span>
     </div>
 
     <!-- ============ 新生入学卡（两步创建） ============ -->
