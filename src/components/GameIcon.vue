@@ -145,6 +145,16 @@ withDefaults(
     <template v-else-if="name === 'chevronDown'">
       <polyline points="6 9 12 15 18 9" />
     </template>
+    <template v-else-if="name === 'eye'">
+      <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z" />
+      <circle cx="12" cy="12" r="3" />
+    </template>
+    <template v-else-if="name === 'eyeOff'">
+      <path d="M3 3l18 18" />
+      <path d="M10.6 5.2A10.7 10.7 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-4.2 5" />
+      <path d="M6.5 6.7A17.4 17.4 0 0 0 2 12s3.6 7 10 7a10.4 10.4 0 0 0 4.6-1.1" />
+      <path d="M9.9 9.9a3 3 0 0 0 4.2 4.2" />
+    </template>
     <template v-else>
       <circle cx="12" cy="12" r="8" />
     </template>

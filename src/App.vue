@@ -50,8 +50,16 @@ const isNotebookDrawer = computed(() => {
 <template>
   <TitleScreen v-if="store.screen === 'title'" />
 
-  <div v-else class="game-stage" :data-stage="store.currentStage" :data-perf="store.perfMode">
-    <img :src="currentBg" alt="" class="stage-bg" />
+  <div
+    v-else
+    class="game-stage"
+    :class="{ 'in-event': store.activeBlockingModal === 'event' }"
+    :data-stage="store.currentStage"
+    :data-perf="store.perfMode"
+  >
+    <Transition name="scene-fade" mode="out-in">
+      <img :key="currentBg" :src="currentBg" alt="" class="stage-bg" />
+    </Transition>
     <div class="stage-veil" />
 
     <!-- 顶部统一资源与功能条 -->
@@ -129,6 +137,28 @@ const isNotebookDrawer = computed(() => {
 </template>
 
 <style scoped>
+.scene-fade-enter-active,
+.scene-fade-leave-active {
+  transition:
+    opacity 0.36s ease,
+    transform 0.36s ease;
+}
+
+.scene-fade-enter-from {
+  opacity: 0;
+  transform: scale(1.018);
+}
+
+.scene-fade-leave-to {
+  opacity: 0;
+}
+
+/* 剧情演出时隐藏主场景与顶栏，避免场景里的常驻立绘/行动板在 AVG 背景里形成重影 */
+.game-stage.in-event :deep(.scene-wrapper),
+.game-stage.in-event :deep(.hud-top) {
+  visibility: hidden;
+}
+
 .outcome-backdrop {
   z-index: 60;
 }

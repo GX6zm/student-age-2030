@@ -77,10 +77,6 @@ function socialCapacityPct(): number {
   return Math.max(0, Math.min(100, Math.round((cap.used / cap.total) * 100)))
 }
 
-function routeStagePct(stage: number): number {
-  return Math.max(0, Math.min(100, Math.round((stage / 5) * 100)))
-}
-
 const pendingQuizItem = computed(() => {
   const pq = store.state.pendingStudyQuiz
   return pq ? EXAM_QUIZ_BANK.find((q) => q.id === pq.quizId) ?? null : null
@@ -152,6 +148,9 @@ function attrProgressPct(val: number): number {
       >
         ✕
       </button>
+      <div class="nb-rings" aria-hidden="true">
+        <span v-for="n in 6" :key="n" class="nb-ring" />
+      </div>
 
       <!-- 标题行 -->
       <div class="nb-header">
@@ -537,16 +536,11 @@ function attrProgressPct(val: number): number {
                   </button>
                 </div>
 
-                <div class="route-foot">
-                  <span class="label-cap">剧情进度 {{ store.state.classmates[cm.id]?.routeStage ?? 0 }}/5</span>
-                  <div class="progress-track route-track">
-                    <div
-                      class="progress-fill"
-                      :style="{ width: `${routeStagePct(store.state.classmates[cm.id]?.routeStage ?? 0)}%`, backgroundColor: 'var(--accent)' }"
-                    />
-                  </div>
+                <div
+                  v-if="(store.state.classmates[cm.id]?.routeStage ?? 0) < 5 && !store.getRouteEventFor(cm.id)"
+                  class="route-foot"
+                >
                   <span
-                    v-if="(store.state.classmates[cm.id]?.routeStage ?? 0) < 5 && !store.getRouteEventFor(cm.id)"
                     class="route-hint small muted"
                   >
                     下一幕：{{ getNextLockedHint(cm.id, store.state.classmates[cm.id]?.routeStage ?? 0) }}
@@ -718,6 +712,57 @@ function attrProgressPct(val: number): number {
   z-index: 6;
 }
 
+/* 活页本左侧装订环 */
+.nb-rings {
+  position: absolute;
+  left: 9px;
+  top: 158px;
+  bottom: 66px;
+  z-index: 7;
+  width: 34px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.nb-ring {
+  position: relative;
+  display: block;
+  width: 34px;
+  height: 24px;
+}
+
+.nb-ring::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 3px;
+  width: 29px;
+  height: 18px;
+  border-radius: 999px;
+  border: 3px solid #b4ad9f;
+  border-top-color: #eee9dd;
+  border-bottom-color: #90897a;
+  box-shadow:
+    0 2px 3px rgba(40, 28, 16, 0.32),
+    inset 0 1px 2px rgba(255, 255, 255, 0.55);
+}
+
+.nb-ring::after {
+  content: '';
+  position: absolute;
+  left: 11px;
+  top: 9px;
+  width: 11px;
+  height: 7px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 42%, #2a2018 0%, #4a3a28 62%, #6e5a40 100%);
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.55),
+    0 1px 0 rgba(255, 255, 255, 0.42);
+}
+
 .nb-header {
   display: flex;
   align-items: flex-end;
@@ -844,6 +889,20 @@ function attrProgressPct(val: number): number {
   top: 12px;
   bottom: 12px;
   border-left: 1.5px dashed rgba(185, 139, 87, 0.26);
+  pointer-events: none;
+}
+
+/* 纸页右下翻角 */
+.nb-paper::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 26px;
+  height: 26px;
+  border-top-left-radius: 5px;
+  background: linear-gradient(135deg, transparent 47%, rgba(196, 160, 108, 0.5) 50%, #fdf8ee 53%, #f1e3c8 100%);
+  box-shadow: -2px -2px 5px rgba(120, 86, 50, 0.14);
   pointer-events: none;
 }
 
@@ -1336,22 +1395,9 @@ function attrProgressPct(val: number): number {
 }
 
 .route-foot {
-  display: grid;
-  grid-template-columns: auto minmax(0, 150px);
-  align-items: center;
-  justify-content: start;
-  gap: 4px 8px;
   margin-top: 2px;
   padding-top: 6px;
   border-top: 1.5px dashed rgba(185, 139, 87, 0.3);
-}
-
-.route-track {
-  height: 5px;
-}
-
-.route-hint {
-  grid-column: 1 / -1;
 }
 
 /* ============================================================
@@ -1470,6 +1516,10 @@ function attrProgressPct(val: number): number {
    自适应
    ============================================================ */
 @media (max-width: 880px) {
+  .nb-rings {
+    display: none;
+  }
+
   .attr-cards {
     grid-template-columns: repeat(2, 1fr);
   }

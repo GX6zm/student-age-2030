@@ -208,7 +208,7 @@ export function resolveEnding(
     const affinity = cs?.affinity ?? 0
     const routeStage = cs?.routeStage ?? 0
     const relationMode: RelationMode =
-      !def.canRomance && cs?.relationMode === 'romance'
+      (!def.canRomance || def.isPlaceholder) && cs?.relationMode === 'romance'
         ? 'bestie'
         : (cs?.relationMode ?? 'normal')
     const tierLabel = getRelationTier(affinity, relationMode).label

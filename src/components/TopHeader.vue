@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import { TOTAL_TURNS } from '../data/phases'
 import { useGameStore } from '../store/useGameStore'
 import GameIcon from './GameIcon.vue'
@@ -7,23 +7,44 @@ import UiIcon from './UiIcon.vue'
 
 const store = useGameStore()
 const menuOpen = ref(false)
+const infoOpen = ref(false)
+
+const age = computed(() =>
+  Math.max(6, store.currentTurnInfo.year - store.state.birthYear)
+)
 
 const energyPct = () =>
   Math.min(100, (store.state.vitals.energy / Math.max(1, store.maxEnergy)) * 100)
+
+function openInfo(): void {
+  infoOpen.value = !infoOpen.value
+  menuOpen.value = false
+}
+
+function openMenu(): void {
+  menuOpen.value = !menuOpen.value
+  infoOpen.value = false
+}
+
+function openNotebook(tab: 'profile' | 'academics' | 'social'): void {
+  infoOpen.value = false
+  store.openNotebook(tab)
+}
 </script>
 
 <template>
   <header class="hud-top stage-layer">
-    <!-- 左：年份 · 学段 · 回合（参考图左上角日历胶囊） -->
-    <div class="hud-group">
-      <div class="hud-chip" title="学年 / 学段 / 学期 / 回合进度">
-        <GameIcon name="calendar" :size="13" />
+    <!-- 左：年份 / 年龄 + 精力（参考图左上角日历胶囊） -->
+    <div class="hud-group hud-left">
+      <div
+        class="hud-chip date-chip"
+        :title="`${store.currentTurnInfo.year} 年 · ${store.currentTurnInfo.gradeLabel} · ${store.currentTurnInfo.periodLabel} · 第 ${store.state.turn}/${TOTAL_TURNS} 回合`"
+      >
+        <GameIcon name="calendar" :size="14" />
         <span class="hud-strong">{{ store.currentTurnInfo.year }}</span>
         <span class="hud-sep">/</span>
-        <span>{{ store.currentTurnInfo.gradeLabel }}</span>
-        <span class="hud-sep">·</span>
-        <span class="hud-soft">{{ store.currentTurnInfo.periodLabel }}</span>
-        <span class="hud-turn">R{{ store.state.turn }}/{{ TOTAL_TURNS }}</span>
+        <span class="hud-age">{{ age }}岁</span>
+        <span class="date-grade">{{ store.currentTurnInfo.gradeLabel }} · {{ store.currentTurnInfo.periodLabel }}</span>
       </div>
 
       <div class="hud-chip plain energy-chip" :title="`体魄 Lv.${store.healthLv} · 回复上限 ${store.maxEnergy}，下回合预计恢复 +${store.turnEnergyRecovery}`">
@@ -32,72 +53,9 @@ const energyPct = () =>
         <span class="e-track"><span class="e-fill" :style="{ width: `${energyPct()}%` }" /></span>
         <b>{{ Math.round(store.state.vitals.energy) }}/{{ store.maxEnergy }}</b>
       </div>
-
-      <div class="hud-chip plain countdown-chip">{{ store.countdownText }}</div>
     </div>
 
-    <!-- 中：核心资源 & 三维（参考图右上资源数字） -->
-    <div class="hud-group hud-center">
-      <button
-        type="button"
-        class="res-chip"
-        title="主动学习递增消耗；休息 / 每回合 / 成就激励补充"
-        @click="store.openNotebook('profile')"
-      >
-        <span class="res-k">动力</span>
-        <b>{{ Math.round(store.state.motivation) }}</b>
-      </button>
-      <button
-        type="button"
-        class="res-chip"
-        title="同城同学互动递增消耗热情；价值观与社交容量影响每回合恢复"
-        @click="store.openNotebook('social')"
-      >
-        <span class="res-k">热情</span>
-        <b>{{ Math.round(store.state.enthusiasm) }}</b>
-      </button>
-      <button
-        type="button"
-        class="res-chip"
-        :class="{ warn: store.state.vitals.mood <= 28 }"
-        :title="`每 10 点心情提供 +1% 三维获取率；本回合学业压力将扣 ${store.nextStudyPressure} 心情`"
-        @click="store.openNotebook('profile')"
-      >
-        <span class="res-k">心情</span>
-        <b>{{ Math.round(store.state.vitals.mood) }}</b>
-      </button>
-      <button
-        type="button"
-        class="res-chip"
-        title="家庭议事交涉与正式表白消耗信任"
-        @click="store.activeDrawer = 'parents'"
-      >
-        <span class="res-k">信任</span>
-        <b>{{ Math.round(store.state.trust) }}</b>
-      </button>
-
-      <span class="hud-divider" />
-
-      <button type="button" class="attr-mark" title="智力决定方法论 / 策略点" @click="store.openNotebook('profile')">
-        智 <b>{{ store.logicLv }}</b>
-      </button>
-      <button type="button" class="attr-mark" title="情商决定价值观 / 社交容量" @click="store.openNotebook('profile')">
-        情 <b>{{ store.eqLv }}</b>
-      </button>
-      <button type="button" class="attr-mark" title="体魄决定精力恢复上限" @click="store.openNotebook('profile')">
-        体 <b>{{ store.healthLv }}</b>
-      </button>
-      <button
-        type="button"
-        class="attr-mark rank-mark"
-        title="点击查看学业平时分曲线与查分档案"
-        @click="store.openNotebook('academics')"
-      >
-        {{ store.studyRank.label }}
-      </button>
-    </div>
-
-    <!-- 右：零花钱 + 主控坞 -->
+    <!-- 右：零花钱 + 手账 + 信息 + 菜单 -->
     <nav class="hud-group hud-right">
       <button
         type="button"
@@ -109,35 +67,110 @@ const energyPct = () =>
         <b class="hud-strong">¥{{ store.state.money }}</b>
       </button>
 
-      <button type="button" class="btn-scene dock-book" @click="store.openNotebook('profile')">
+      <button type="button" class="btn-scene dock-book" @click="openNotebook('profile')">
         <UiIcon name="notebook" :size="17" />
         <span>手账</span>
         <span v-if="store.notebookAlertCount > 0" class="unread-badge">{{ store.notebookAlertCount }}</span>
       </button>
 
-      <button type="button" class="icon-square" title="查分" @click="store.activeDrawer = 'scoreHistory'">
-        <UiIcon name="exam" :size="17" />
-      </button>
-
-      <button type="button" class="icon-square" title="小店" @click="store.activeDrawer = 'shop'">
-        <UiIcon name="street" :size="17" />
-      </button>
-
-      <button
-        type="button"
-        class="icon-square"
-        :title="store.isMuted ? '取消静音' : '静音'"
-        @click="store.toggleSoundMute"
-      >
-        <span class="sound-glyph">{{ store.isMuted ? '🔇' : '🔊' }}</span>
-      </button>
+      <!-- 信息纸片：收纳资源 / 三维 / 倒计时 / 查分 / 小店 / 静音 -->
+      <div class="dock-wrap">
+        <button
+          type="button"
+          class="btn-scene info-btn"
+          :class="{ 'is-active': infoOpen }"
+          :aria-expanded="infoOpen"
+          @click="openInfo"
+        >
+          <GameIcon name="chart" :size="14" />
+          <span>信息</span>
+        </button>
+        <div v-if="infoOpen" class="dock-backdrop" @click="infoOpen = false" />
+        <div v-if="infoOpen" class="info-panel">
+          <div class="info-head">
+            <b>成长状态</b>
+            <span class="info-turn">R{{ store.state.turn }}/{{ TOTAL_TURNS }}</span>
+            <button type="button" class="info-close" aria-label="关闭信息面板" @click="infoOpen = false">✕</button>
+          </div>
+          <div class="info-countdown">
+            <GameIcon name="clock" :size="12" />
+            <span>{{ store.countdownText }}</span>
+          </div>
+          <div class="info-grid">
+            <button
+              type="button"
+              class="info-cell"
+              title="主动学习递增消耗；休息 / 每回合 / 成就激励补充"
+              @click="openNotebook('profile')"
+            >
+              <em>动力</em><b>{{ Math.round(store.state.motivation) }}</b>
+            </button>
+            <button
+              type="button"
+              class="info-cell"
+              title="同城同学互动递增消耗热情；价值观与社交容量影响每回合恢复"
+              @click="openNotebook('social')"
+            >
+              <em>热情</em><b>{{ Math.round(store.state.enthusiasm) }}</b>
+            </button>
+            <button
+              type="button"
+              class="info-cell"
+              :class="{ warn: store.state.vitals.mood <= 28 }"
+              :title="`每 10 点心情提供 +1% 三维获取率；本回合学业压力将扣 ${store.nextStudyPressure} 心情`"
+              @click="openNotebook('profile')"
+            >
+              <em>心情</em><b>{{ Math.round(store.state.vitals.mood) }}</b>
+            </button>
+            <button
+              type="button"
+              class="info-cell"
+              title="家庭议事交涉与正式表白消耗信任"
+              @click="infoOpen = false; store.activeDrawer = 'parents'"
+            >
+              <em>信任</em><b>{{ Math.round(store.state.trust) }}</b>
+            </button>
+            <button type="button" class="info-cell" title="智力决定方法论 / 策略点" @click="openNotebook('profile')">
+              <em>智力</em><b>{{ store.logicLv }}</b>
+            </button>
+            <button type="button" class="info-cell" title="情商决定价值观 / 社交容量" @click="openNotebook('profile')">
+              <em>情商</em><b>{{ store.eqLv }}</b>
+            </button>
+            <button type="button" class="info-cell" title="体魄决定精力恢复上限" @click="openNotebook('profile')">
+              <em>体魄</em><b>{{ store.healthLv }}</b>
+            </button>
+            <button
+              type="button"
+              class="info-cell rank-cell"
+              title="点击查看学业平时分曲线与查分档案"
+              @click="openNotebook('academics')"
+            >
+              <em>学业</em><b>{{ store.studyRank.label }}</b>
+            </button>
+          </div>
+          <div class="info-quick">
+            <button type="button" @click="infoOpen = false; store.activeDrawer = 'scoreHistory'">
+              <UiIcon name="exam" :size="14" /><span>查分</span>
+            </button>
+            <button type="button" @click="infoOpen = false; store.activeDrawer = 'shop'">
+              <UiIcon name="street" :size="14" /><span>小店</span>
+            </button>
+            <button type="button" :title="store.isMuted ? '取消静音' : '静音'" @click="store.toggleSoundMute">
+              <span class="sound-glyph">{{ store.isMuted ? '🔇' : '🔊' }}</span>
+              <span>{{ store.isMuted ? '已静音' : '声音开' }}</span>
+            </button>
+          </div>
+          <div class="info-note">点「手账」查看完整档案；点「学业」查看成绩曲线。</div>
+        </div>
+      </div>
 
       <div class="more-wrap">
         <button
           type="button"
           class="btn-scene"
           :class="{ 'is-active': menuOpen }"
-          @click="menuOpen = !menuOpen"
+          :aria-expanded="menuOpen"
+          @click="openMenu"
         >
           <span>菜单</span>
           <GameIcon name="chevronDown" :size="12" />
@@ -165,6 +198,8 @@ const energyPct = () =>
 
 <style scoped>
 .hud-top {
+  position: relative;
+  z-index: 35;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -191,6 +226,32 @@ const energyPct = () =>
 
 .hud-right {
   gap: 5px;
+  margin-left: auto;
+}
+
+.hud-left {
+  gap: 6px;
+}
+
+.date-chip {
+  gap: 5px;
+  padding: 4px 12px;
+}
+
+.hud-age {
+  font-weight: 800;
+  color: #fff7e6;
+  letter-spacing: 0.02em;
+}
+
+.date-grade {
+  margin-left: 2px;
+  padding-left: 8px;
+  border-left: 1px dashed rgba(255, 255, 255, 0.36);
+  font-size: 10.5px;
+  font-weight: 700;
+  color: rgba(255, 247, 232, 0.82);
+  letter-spacing: 0.02em;
 }
 
 .hud-sep {
@@ -322,6 +383,177 @@ const energyPct = () =>
   line-height: 1;
 }
 
+.dock-wrap {
+  position: relative;
+}
+
+.info-btn {
+  padding: 6px 11px;
+  gap: 4px;
+}
+
+.dock-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 39;
+}
+
+.info-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 40;
+  width: 292px;
+  padding: 10px 12px 9px;
+  border-radius: 12px;
+  border: 1.5px solid var(--wood);
+  background:
+    linear-gradient(170deg, rgba(255, 253, 246, 0.98), rgba(247, 236, 214, 0.99));
+  box-shadow:
+    0 4px 0 rgba(120, 86, 50, 0.18),
+    0 20px 38px rgba(40, 28, 16, 0.32);
+  animation: fadeUp 0.16s ease-out both;
+}
+
+.info-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-bottom: 7px;
+  margin-bottom: 7px;
+  border-bottom: 1px dashed rgba(180, 140, 90, 0.5);
+  font-family: var(--font-display);
+  font-size: 14px;
+  color: #4a3016;
+  letter-spacing: 0.06em;
+}
+
+.info-turn {
+  margin-left: auto;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(240, 207, 149, 0.4);
+  color: #7a5225;
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+
+.info-close {
+  border: none;
+  background: transparent;
+  color: #8a6a48;
+  font-size: 11px;
+  line-height: 1;
+  padding: 2px 3px;
+  cursor: pointer;
+}
+
+.info-close:hover {
+  color: #4a3016;
+}
+
+.info-countdown {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 5px 8px;
+  margin-bottom: 7px;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #fff6e2, #f8e2b7);
+  border: 1px solid rgba(212, 164, 92, 0.62);
+  color: #8a5320;
+  font-size: 11.5px;
+  font-weight: 800;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+}
+
+.info-cell {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 6px 8px;
+  border-radius: 7px;
+  border: 1px solid rgba(185, 145, 92, 0.34);
+  background: rgba(255, 253, 247, 0.72);
+  color: #5a3f22;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+
+.info-cell em {
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.info-cell b {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.info-cell:hover {
+  background: rgba(255, 244, 220, 0.95);
+  border-color: rgba(185, 139, 87, 0.65);
+}
+
+.info-cell.warn b {
+  color: #b1473f;
+}
+
+.info-cell.rank-cell b {
+  font-size: 11px;
+  color: #2c6242;
+}
+
+.info-quick {
+  display: flex;
+  gap: 5px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed rgba(180, 140, 90, 0.4);
+}
+
+.info-quick button {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 5px 4px;
+  border-radius: 6px;
+  border: 1px solid rgba(185, 145, 92, 0.42);
+  background: linear-gradient(180deg, #fffdf6, #f6ead3);
+  color: #5a3f22;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.14s ease;
+}
+
+.info-quick button:hover {
+  background: rgba(255, 240, 208, 0.9);
+}
+
+.info-note {
+  margin-top: 6px;
+  font-size: 10px;
+  line-height: 1.5;
+  color: var(--ink-faint);
+  text-align: center;
+}
+
 .more-wrap {
   position: relative;
 }
@@ -369,10 +601,8 @@ const energyPct = () =>
 }
 
 @media (max-width: 1180px) {
-  .hud-center {
-    justify-content: flex-start;
-    order: 3;
-    flex-basis: 100%;
+  .date-grade {
+    display: none;
   }
 }
 </style>

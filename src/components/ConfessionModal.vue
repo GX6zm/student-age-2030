@@ -20,6 +20,9 @@ const canAfford = computed(
     store.state.vitals.mood >= cost.value.mood &&
     store.state.trust >= cost.value.trust
 )
+const isAvailable = computed(
+  () => Boolean(mateDef.value?.canRomance) && !mateDef.value?.isPlaceholder
+)
 
 const attrLabel = computed(() => {
   const k = mateDef.value?.vindicateAttr
@@ -27,6 +30,14 @@ const attrLabel = computed(() => {
 })
 
 function handleConfess(): void {
+  if (!isAvailable.value) {
+    result.value = {
+      done: true,
+      success: false,
+      message: '该角色的专属剧情尚未完成，暂时无法表白。'
+    }
+    return
+  }
   const res = store.submitConfession(targetId.value)
   result.value = {
     done: true,
@@ -36,7 +47,7 @@ function handleConfess(): void {
 }
 
 function close(): void {
-  store.state.pendingConfessionId = null
+  store.closeConfession()
   result.value = null
 }
 </script>
@@ -115,6 +126,10 @@ function close(): void {
               <span class="result-icon">{{ result.success ? '♥' : '…' }}</span>
               <span class="result-text">{{ result.message }}</span>
             </div>
+            <div v-else-if="!isAvailable" class="result-banner lose">
+              <span class="result-icon">…</span>
+              <span class="result-text">该角色的专属剧情尚未完成，暂时无法表白。</span>
+            </div>
 
             <div class="confess-actions">
               <template v-if="!result">
@@ -122,7 +137,7 @@ function close(): void {
                 <button
                   type="button"
                   class="btn btn-primary confess-cta"
-                  :disabled="!canAfford"
+                  :disabled="!canAfford || !isAvailable"
                   @click="handleConfess"
                 >
                   说出心意 ♥（{{ ratePct }}%）

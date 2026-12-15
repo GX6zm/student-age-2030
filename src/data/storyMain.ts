@@ -483,10 +483,9 @@ export const STORY_EVENTS: EventDef[] = [
     stage: 'elementary',
     sceneTag: '老街 · 小卖部屋檐下',
     once: true,
-    priority: 80,
-    condition: { stage: 'elementary', minTurn: 4, maxTurn: 8, minAffinity: { chen_ran: 25 } },
-    unlockHint: '陈燃好感 ≥ 25（熟人）后，小学阶段的一场大雨',
-    routeCharacterId: 'chen_ran',
+    priority: 95,
+    condition: { stage: 'elementary', minTurn: 7, maxTurn: 8 },
+    unlockHint: '小学四年级 · 老街的一场大雨',
     speakerId: 'narrator',
     lines: [
       {
@@ -723,9 +722,8 @@ export const STORY_EVENTS: EventDef[] = [
     sceneTag: '老街 · 琴行门口',
     once: true,
     priority: 80,
-    condition: { stage: 'elementary', minTurn: 6, maxTurn: 10, minAffinity: { heroine_5: 20 } },
-    unlockHint: '温宁好感 ≥ 20（熟人）后，小学阶段蝉声刚起的时候',
-    routeCharacterId: 'heroine_5',
+    condition: { stage: 'elementary', minTurn: 8, maxTurn: 10 },
+    unlockHint: '小学四年级 · 蝉声刚起时的旧琴行',
     speakerId: 'narrator',
     lines: [
       {
@@ -934,9 +932,8 @@ export const STORY_EVENTS: EventDef[] = [
     sceneTag: '教室 · 靠窗第三排',
     once: true,
     priority: 80,
-    condition: { stage: 'elementary', minTurn: 8, maxTurn: 12, minAffinity: { lin_zhixia: 45 } },
-    unlockHint: '林知夏好感 ≥ 45（知己）后，六年级毕业考前',
-    routeCharacterId: 'lin_zhixia',
+    condition: { stage: 'elementary', minTurn: 11, maxTurn: 12 },
+    unlockHint: '小学六年级 · 毕业考前',
     speakerId: 'narrator',
     lines: [
       {

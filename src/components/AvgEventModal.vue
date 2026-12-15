@@ -15,6 +15,8 @@ const event = computed(() => store.pendingEvent)
 const lineIndex = ref(0)
 const displayedText = ref('')
 const typingDone = ref(false)
+const dialogueHidden = ref(false)
+const showLog = ref(false)
 let timer: ReturnType<typeof setInterval> | null = null
 
 const currentLine = computed(() => event.value?.lines[lineIndex.value] ?? null)
@@ -46,6 +48,17 @@ const speakerAvatar = computed(() => {
 const formattedLineText = computed(() =>
   currentLine.value ? formatText(currentLine.value.text, store.state) : ''
 )
+
+/** 对话日志：展示当前事件中已经读到（含当前句）的全部台词 */
+const readLines = computed(() => {
+  if (!event.value) return []
+  return event.value.lines.slice(0, lineIndex.value + 1).map((line, i) => ({
+    key: i,
+    speakerName: line.speakerName,
+    narrator: line.speakerName === '旁白',
+    text: formatText(line.text, store.state)
+  }))
+})
 
 function startTyping(full: string): void {
   if (timer) clearInterval(timer)
@@ -79,6 +92,8 @@ watch(
 
 watch(event, () => {
   lineIndex.value = 0
+  dialogueHidden.value = false
+  showLog.value = false
 })
 
 function advanceDialogue(): void {
@@ -108,6 +123,22 @@ function pickChoice(choice: EventChoice): void {
 
 function onKeyDown(e: KeyboardEvent): void {
   if (!event.value) return
+  if (e.code === 'Escape' && showLog.value) {
+    e.preventDefault()
+    showLog.value = false
+    return
+  }
+  if (e.code === 'KeyL') {
+    e.preventDefault()
+    showLog.value = !showLog.value
+    return
+  }
+  if (showLog.value) return
+  if (e.code === 'KeyH') {
+    e.preventDefault()
+    dialogueHidden.value = !dialogueHidden.value
+    return
+  }
   if (e.code === 'Space' || e.code === 'Enter') {
     if (!isAtChoices.value) {
       e.preventDefault()
@@ -137,9 +168,6 @@ onBeforeUnmount(() => {
   <div v-if="event" class="vn-backdrop" @click="advanceDialogue">
     <div class="vn-stage">
       <header class="vn-head">
-        <span v-if="event.routeChapter" class="tape-label vn-route-tape">
-          专属个人线 · 第 {{ event.routeChapter }}/5 幕
-        </span>
         <h2 class="vn-event-title">{{ event.title }}</h2>
         <div class="vn-scene-line">
           <span class="vn-scene-chip">
@@ -152,6 +180,29 @@ onBeforeUnmount(() => {
       <div class="vn-progress-chip">
         <span class="vn-progress-label">剧情</span>
         {{ lineIndex + 1 }} / {{ event.lines.length }}
+      </div>
+
+      <div class="vn-quickbar" @click.stop>
+        <button
+          type="button"
+          class="vn-quick-btn"
+          :class="{ active: dialogueHidden }"
+          :title="dialogueHidden ? '显示对话 (H)' : '隐藏对话 (H)'"
+          @click="dialogueHidden = !dialogueHidden"
+        >
+          <GameIcon :name="dialogueHidden ? 'eyeOff' : 'eye'" :size="13" />
+          {{ dialogueHidden ? '显示对话' : '隐藏对话' }}
+        </button>
+        <button
+          type="button"
+          class="vn-quick-btn"
+          :class="{ active: showLog }"
+          title="对话日志 (L)"
+          @click="showLog = true"
+        >
+          <GameIcon name="book" :size="13" />
+          日志
+        </button>
       </div>
 
       <div class="vn-center">
@@ -190,7 +241,7 @@ onBeforeUnmount(() => {
         </div>
       </div>
 
-      <div v-if="currentLine" class="vn-dialogue-zone">
+      <div v-if="currentLine && !dialogueHidden" class="vn-dialogue-zone">
         <div class="vn-box">
           <div
             class="vn-name-tab"
@@ -214,6 +265,47 @@ onBeforeUnmount(() => {
           </div>
         </div>
       </div>
+
+      <button
+        v-if="dialogueHidden && currentLine && !isAtChoices"
+        type="button"
+        class="vn-hidden-hint"
+        @click.stop="dialogueHidden = false"
+      >
+        <GameIcon name="eyeOff" :size="14" />
+        对话已隐藏 · 点击画面继续 · <kbd class="vn-key">H</kbd> 显示
+      </button>
+    </div>
+
+    <div v-if="showLog" class="vn-log-mask" @click.self="showLog = false">
+      <section class="vn-log-panel" role="dialog" aria-modal="true" aria-label="对话日志" @click.stop>
+        <header class="vn-log-head">
+          <div class="vn-log-title-wrap">
+            <h3 class="vn-log-title">
+              <GameIcon name="book" :size="17" />
+              对话日志
+            </h3>
+            <span class="vn-log-sub">{{ event.title }}</span>
+          </div>
+          <button type="button" class="vn-log-close" title="关闭日志 (Esc)" @click="showLog = false">
+            ✕
+          </button>
+        </header>
+        <div class="vn-log-list">
+          <div
+            v-for="row in readLines"
+            :key="row.key"
+            class="vn-log-row"
+            :class="{ narrator: row.narrator }"
+          >
+            <span class="vn-log-speaker">{{ row.speakerName }}</span>
+            <p class="vn-log-text">{{ row.text }}</p>
+          </div>
+        </div>
+        <footer class="vn-log-foot">
+          已读 {{ readLines.length }} / {{ event.lines.length }} 句 · 点击空白处或按 Esc 关闭
+        </footer>
+      </section>
     </div>
   </div>
 </template>
@@ -225,10 +317,10 @@ onBeforeUnmount(() => {
   z-index: 65;
   overflow: hidden;
   background:
-    radial-gradient(120% 92% at 50% 34%, rgba(26, 17, 9, 0.22) 0%, rgba(17, 11, 6, 0.62) 100%),
-    linear-gradient(180deg, rgba(20, 13, 7, 0.74) 0%, rgba(20, 14, 8, 0.28) 32%, rgba(12, 8, 4, 0.74) 100%);
-  /* 场景里也有同一角色立绘，重度模糊把它化成色块，避免"重影" */
-  backdrop-filter: blur(14px) saturate(0.92) brightness(0.7);
+    radial-gradient(120% 92% at 50% 34%, rgba(26, 17, 9, 0.1) 0%, rgba(17, 11, 6, 0.46) 100%),
+    linear-gradient(180deg, rgba(20, 13, 7, 0.56) 0%, rgba(20, 14, 8, 0.16) 30%, rgba(12, 8, 4, 0.58) 100%);
+  /* 保留场景轮廓，仅做轻度压暗；避免把背景糊成纯色块 */
+  backdrop-filter: blur(5px) saturate(0.96) brightness(0.8);
   animation: vnFadeIn 0.22s ease-out both;
 }
 .vn-stage {
@@ -250,10 +342,6 @@ onBeforeUnmount(() => {
   gap: 6px;
   text-align: center;
   animation: fadeUp 0.24s ease-out both;
-}
-.vn-route-tape {
-  padding: 4px 18px;
-  font-size: 13px;
 }
 .vn-event-title {
   margin: 2px 0 0;
@@ -291,7 +379,7 @@ onBeforeUnmount(() => {
   position: absolute;
   top: 18px;
   right: 22px;
-  z-index: 4;
+  z-index: 6;
   display: inline-flex;
   align-items: baseline;
   gap: 5px;
@@ -304,6 +392,198 @@ onBeforeUnmount(() => {
   font-weight: 800;
   font-variant-numeric: tabular-nums;
   backdrop-filter: blur(8px);
+}
+
+/* 快捷条：隐藏对话 / 日志 */
+.vn-quickbar {
+  position: absolute;
+  top: 54px;
+  right: 22px;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  animation: fadeUp 0.26s ease-out both;
+}
+.vn-quick-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(120, 86, 50, 0.55);
+  background: linear-gradient(180deg, rgba(255, 252, 243, 0.96), rgba(248, 238, 218, 0.94));
+  color: #5a3c20;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  box-shadow:
+    0 2px 0 rgba(120, 86, 50, 0.22),
+    0 8px 20px rgba(16, 10, 5, 0.28);
+  transition:
+    transform 0.15s ease,
+    background 0.15s ease,
+    color 0.15s ease;
+}
+.vn-quick-btn:hover {
+  transform: translateY(-1px);
+  background: #fffdf7;
+}
+.vn-quick-btn.active {
+  background: linear-gradient(180deg, #4b3724, #362619);
+  border-color: #7a5836;
+  color: #fdf4e0;
+}
+.vn-hidden-hint {
+  position: relative;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 auto 26px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 244, 222, 0.24);
+  background: rgba(40, 27, 14, 0.5);
+  color: #f9eeda;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+}
+.vn-hidden-hint:hover {
+  background: rgba(40, 27, 14, 0.68);
+}
+
+/* 对话日志弹层 */
+.vn-log-mask {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(18, 12, 6, 0.56);
+  backdrop-filter: blur(4px);
+  animation: vnFadeIn 0.16s ease-out both;
+}
+.vn-log-panel {
+  width: min(640px, 94vw);
+  max-height: min(76vh, 660px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1.5px solid rgba(185, 139, 87, 0.72);
+  background:
+    url('../assets/ui/paper-grain.png') 0 0 / 380px repeat,
+    linear-gradient(180deg, #fffdf7, #f7efdf);
+  box-shadow:
+    0 5px 0 rgba(90, 60, 30, 0.18),
+    0 28px 60px rgba(10, 6, 3, 0.5);
+  animation: fadeUp 0.2s ease-out both;
+}
+.vn-log-head {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px 11px;
+  border-bottom: 1.5px dashed var(--border-warm);
+}
+.vn-log-title-wrap {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.vn-log-title {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #52381c;
+}
+.vn-log-sub {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11.5px;
+  color: var(--ink-soft);
+}
+.vn-log-close {
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  border: 1.5px solid rgba(120, 86, 50, 0.45);
+  background: rgba(255, 252, 243, 0.9);
+  color: #6b5134;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.vn-log-close:hover {
+  background: #fff;
+  color: #3f2c18;
+}
+.vn-log-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 13px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.vn-log-row {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 8px 11px;
+  border-radius: 9px;
+  border-left: 3px solid rgba(185, 139, 87, 0.55);
+  background: rgba(255, 255, 252, 0.72);
+}
+.vn-log-row.narrator {
+  border-left-color: rgba(139, 117, 91, 0.4);
+  background: rgba(247, 241, 229, 0.7);
+}
+.vn-log-speaker {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #9a6a2c;
+}
+.vn-log-row.narrator .vn-log-speaker {
+  color: #7d6d58;
+}
+.vn-log-text {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.72;
+  color: #40332a;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.vn-log-foot {
+  flex: 0 0 auto;
+  padding: 9px 18px 12px;
+  border-top: 1px dashed rgba(185, 139, 87, 0.32);
+  text-align: center;
+  font-size: 10.5px;
+  letter-spacing: 0.03em;
+  color: var(--ink-faint);
 }
 .vn-progress-label {
   font-size: 9.5px;
@@ -555,6 +835,21 @@ onBeforeUnmount(() => {
   .vn-progress-chip {
     top: 10px;
     right: 10px;
+  }
+  .vn-quickbar {
+    top: 44px;
+    right: 10px;
+    gap: 5px;
+  }
+  .vn-quick-btn {
+    padding: 5px 9px;
+    font-size: 11px;
+  }
+  .vn-log-mask {
+    padding: 12px;
+  }
+  .vn-log-panel {
+    max-height: 82vh;
   }
   .vn-dialogue-zone {
     width: 94vw;

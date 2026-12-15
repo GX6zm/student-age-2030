@@ -2,7 +2,13 @@ import { describe, expect, it } from 'vitest'
 import { OPENING_EVENT_ID, STORY_EVENTS } from '../../data/storyMain'
 import { resolveSceneLabel } from '../../ui/sceneLabel'
 import { createInitialState } from '../stateFactory'
-import { advanceTurn, applyEventEffects, isEventEligible } from '../turnEngine'
+import {
+  advanceTurn,
+  applyEventEffects,
+  getEligibleAutoEvents,
+  isEventEligible,
+  resolveEventChoice
+} from '../turnEngine'
 
 const chapter = STORY_EVENTS[0]
 
@@ -134,22 +140,24 @@ describe('卷一：9 章全部切成事件', () => {
     }
   })
 
-  it('世界线按回合触发：1 / 3 / 4 / 7 / 10 / 12', () => {
+  it('固定回合章按回合触发：1 / 3 / 4 / 7 / 10 / 12', () => {
     const exactTurns = STORY_EVENTS.map((ev) => ev.condition?.exactTurn).filter(
       (turn): turn is number => typeof turn === 'number'
     )
     expect(exactTurns.sort((a, b) => a - b)).toEqual([1, 3, 4, 7, 10, 12])
   })
 
-  it('三条关系线带学段窗口、好感门槛与解锁提示', () => {
-    const routes = STORY_EVENTS.filter((ev) => ev.routeCharacterId)
-    expect(routes.map((ev) => ev.routeCharacterId).sort()).toEqual([
-      'chen_ran',
-      'heroine_5',
-      'lin_zhixia'
-    ])
+  it('三章关系回走学段窗口自动触发，不再占用个人线', () => {
+    const ids = [
+      'story_e1_ch04_marbles',
+      'story_e1_ch06_piano',
+      'story_e1_ch08_sticker'
+    ]
+    const routes = STORY_EVENTS.filter((ev) => ids.includes(ev.id))
+    expect(routes).toHaveLength(3)
     for (const ev of routes) {
-      expect(ev.condition?.minAffinity).toBeTruthy()
+      expect(ev.routeCharacterId).toBeUndefined()
+      expect(ev.condition?.minAffinity).toBeUndefined()
       expect(typeof ev.condition?.minTurn).toBe('number')
       expect(typeof ev.condition?.maxTurn).toBe('number')
       expect(ev.unlockHint).toBeTruthy()
@@ -205,15 +213,26 @@ describe('卷一：9 章全部切成事件', () => {
     expect(b.condition).toBeUndefined()
   })
 
-  it('关系线按门槛放行：好感不够时不可见，够了才进池', () => {
+  it('三章关系回进入自动池：按学段窗口放行', () => {
     const map = STORY_EVENTS.find((ev) => ev.id === 'story_e1_ch04_marbles')!
     const state = newState()
-    state.turn = 5
-    state.classmates.chen_ran.affinity = 0
+    state.turn = 6
     expect(isEventEligible(state, map)).toBe(false)
 
-    state.classmates.chen_ran.affinity = 30
+    state.turn = 7
+    state.classmates.chen_ran.affinity = 0
     expect(isEventEligible(state, map)).toBe(true)
+  })
+
+  it('第 7 回合先播第四章，结算后自动接上第五章', () => {
+    const state = newState()
+    state.turn = 7
+    const auto = getEligibleAutoEvents(state)
+    expect(auto[0].id).toBe('story_e1_ch04_marbles')
+    expect(auto.some((ev) => ev.id === 'story_e1_ch05_afterschool')).toBe(true)
+    const ch04 = auto[0]
+    resolveEventChoice(state, ch04, ch04.choices![0])
+    expect(state.pendingEventId).toBe('story_e1_ch05_afterschool')
   })
 
   it('所有选项的结算都能安全应用', () => {

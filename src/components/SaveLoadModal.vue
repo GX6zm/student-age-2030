@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import {
+  clearAllSaves,
   deleteSlot,
   exportSaveJson,
   importSaveJson,
@@ -13,25 +14,121 @@ import GameIcon from './GameIcon.vue'
 const store = useGameStore()
 const slots = ref(listSlots())
 const jsonBox = ref('')
+const pendingConfirm = ref<{
+  kind: 'save' | 'load' | 'delete' | 'reset'
+  slotId?: string
+  title: string
+  message: string
+  confirmLabel: string
+  danger?: boolean
+} | null>(null)
+
+const hasAnySave = computed(() => slots.value.some((s) => s.meta))
 
 function refreshSlots(): void {
   slots.value = listSlots()
 }
 
-function handleSave(slotId: string): void {
-  saveToSlot(slotId, store.state)
+function metaFor(slotId: string) {
+  return slots.value.find((s) => s.slotId === slotId)?.meta ?? null
+}
+
+function doSave(slotId: string): void {
+  const meta = saveToSlot(slotId, store.state)
+  if (!meta) {
+    showToast('保存失败：浏览器存储不可用或已满，请检查隐私模式/存储空间')
+    return
+  }
   refreshSlots()
   showToast(`已保存至 ${slotId === 'auto' ? '自动存档位' : slotId}`)
 }
 
-function handleLoad(slotId: string): void {
+function requestSave(slotId: string): void {
+  const old = metaFor(slotId)
+  if (old) {
+    pendingConfirm.value = {
+      kind: 'save',
+      slotId,
+      title: '覆盖这个存档位？',
+      message: `「${slotTitle(slotId)}」里已有 ${old.playerName} · ${old.gradeLabel}（${old.year} 年）的记录，确定用当前进度覆盖吗？`,
+      confirmLabel: '覆盖保存'
+    }
+    return
+  }
+  doSave(slotId)
+}
+
+function doLoad(slotId: string): void {
   store.loadGame(slotId)
 }
 
-function handleDelete(slotId: string): void {
-  deleteSlot(slotId)
+function requestLoad(slotId: string): void {
+  if (isCurrentSlot({ meta: metaFor(slotId) })) {
+    doLoad(slotId)
+    return
+  }
+  pendingConfirm.value = {
+    kind: 'load',
+    slotId,
+    title: '读取这个存档？',
+    message: `读取「${slotTitle(slotId)}」后会替换当前进度；当前进度不会自动另存到手动存档位（自动存档保持不变）。`,
+    confirmLabel: '读取存档'
+  }
+}
+
+function doDelete(slotId: string): void {
+  if (!deleteSlot(slotId)) {
+    showToast('删除失败：浏览器存储不可用')
+    return
+  }
   refreshSlots()
   showToast('已删除该存档')
+}
+
+function requestDelete(slotId: string): void {
+  if (!metaFor(slotId)) return
+  pendingConfirm.value = {
+    kind: 'delete',
+    slotId,
+    title: '删除这个存档？',
+    message: `确定删除「${slotTitle(slotId)}」吗？删除后无法恢复。`,
+    confirmLabel: '删除存档',
+    danger: true
+  }
+}
+
+function requestResetAll(): void {
+  if (!hasAnySave.value) return
+  pendingConfirm.value = {
+    kind: 'reset',
+    title: '清空本机存档？',
+    message:
+      '将删除自动存档与 1–3 号手动存档；时光档案馆、毕业名人堂与跨周目记录会保留。此操作无法撤销。',
+    confirmLabel: '清空全部存档',
+    danger: true
+  }
+}
+
+function doResetAll(): void {
+  const ok = clearAllSaves()
+  refreshSlots()
+  if (!ok) {
+    showToast('清空失败：浏览器存储不可用')
+    return
+  }
+  store.activeDrawer = null
+  store.screen = 'title'
+  showToast('已清空本机存档')
+}
+
+function handleConfirm(): void {
+  const action = pendingConfirm.value
+  if (!action) return
+  pendingConfirm.value = null
+  if (action.kind === 'save' && action.slotId) doSave(action.slotId)
+  else if (action.kind === 'load' && action.slotId) doLoad(action.slotId)
+  else if (action.kind === 'delete' && action.slotId) doDelete(action.slotId)
+  else if (action.kind === 'reset') doResetAll()
 }
 
 function handleExport(): void {
@@ -89,6 +186,14 @@ function slotTitle(slotId: string): string {
       </div>
 
       <div class="save-body">
+        <div v-if="hasAnySave" class="save-reset-row">
+          <span class="save-reset-text">
+            想从头开始？可以清空自动存档与 3 个手动存档位；时光档案馆与名人堂会保留。
+          </span>
+          <button type="button" class="btn save-reset-btn" @click="requestResetAll">
+            清空本机存档
+          </button>
+        </div>
         <div class="slot-grid">
           <div
             v-for="s in slots"
@@ -128,7 +233,7 @@ function slotTitle(slotId: string): string {
                 v-if="s.slotId !== 'auto'"
                 type="button"
                 class="btn btn-primary slot-save"
-                @click="handleSave(s.slotId)"
+                @click="requestSave(s.slotId)"
               >
                 <GameIcon name="save" :size="12" />
                 保存
@@ -137,7 +242,7 @@ function slotTitle(slotId: string): string {
                 type="button"
                 class="btn slot-act"
                 :disabled="!s.meta"
-                @click="handleLoad(s.slotId)"
+                @click="requestLoad(s.slotId)"
               >
                 读取
               </button>
@@ -145,7 +250,7 @@ function slotTitle(slotId: string): string {
                 type="button"
                 class="btn slot-act slot-del"
                 :disabled="!s.meta"
-                @click="handleDelete(s.slotId)"
+                @click="requestDelete(s.slotId)"
               >
                 删除
               </button>
@@ -180,6 +285,25 @@ function slotTitle(slotId: string): string {
           />
         </div>
       </div>
+
+      <div v-if="pendingConfirm" class="confirm-layer" @click.self="pendingConfirm = null">
+        <div class="confirm-card">
+          <div class="tape-label modal-tape">请确认</div>
+          <h3>{{ pendingConfirm.title }}</h3>
+          <p>{{ pendingConfirm.message }}</p>
+          <div class="confirm-actions">
+            <button type="button" class="btn" @click="pendingConfirm = null">取消</button>
+            <button
+              type="button"
+              class="btn"
+              :class="pendingConfirm.danger ? 'btn-confirm-danger' : 'btn-primary'"
+              @click="handleConfirm"
+            >
+              {{ pendingConfirm.confirmLabel }}
+            </button>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </template>
@@ -212,6 +336,40 @@ function slotTitle(slotId: string): string {
   min-height: 0;
   overflow-y: auto;
   padding: 2px 4px 2px 2px;
+}
+
+/* ---------- 清空本机存档 ---------- */
+.save-reset-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding: 8px 12px;
+  border: 1px dashed var(--border-warm);
+  border-radius: 10px;
+  background: rgba(255, 253, 246, 0.55);
+}
+
+.save-reset-text {
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--ink-faint);
+}
+
+.save-reset-btn {
+  flex: 0 0 auto;
+  padding: 3px 10px;
+  font-size: 11.5px;
+  color: var(--danger);
+  border-color: rgba(184, 69, 63, 0.35);
+  background: transparent;
+  box-shadow: none;
+}
+
+.save-reset-btn:hover:not(:disabled) {
+  background: rgba(184, 69, 63, 0.08);
+  border-color: var(--danger);
 }
 
 /* ---------- 存档位：书签卡片 ---------- */
@@ -454,6 +612,65 @@ textarea {
 textarea:focus {
   outline: none;
   border-color: var(--wood);
+}
+
+/* ---------- 二次确认 ---------- */
+.confirm-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(32, 22, 13, 0.58);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.confirm-card {
+  position: relative;
+  width: min(460px, 92vw);
+  padding: 30px 24px 20px;
+  border-radius: 14px;
+  border: 1.5px solid var(--border-warm);
+  background: linear-gradient(180deg, #fffdf6 0%, #fbf1db 70%, #f4e4c3 100%);
+  box-shadow: 0 24px 60px rgba(30, 18, 8, 0.35);
+}
+
+.confirm-card h3 {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: #4a3016;
+}
+
+.confirm-card p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+
+.confirm-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.btn-confirm-danger {
+  border-color: var(--danger);
+  background: var(--danger);
+  color: #fffaf0;
+}
+
+.btn-confirm-danger:hover:not(:disabled) {
+  border-color: #a33a35;
+  background: #a33a35;
+  color: #fffaf0;
 }
 
 @media (max-width: 640px) {

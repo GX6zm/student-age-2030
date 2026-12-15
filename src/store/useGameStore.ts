@@ -364,7 +364,7 @@ export function useGameStore() {
     ensureValidSelections()
     saveToSlot('auto', state.value)
     soundEngine.play('levelUp')
-    showToast(`欢迎开启 ${state.value.birthYear} 届学生时代！`)
+    showToast(`欢迎开启 ${state.value.birthYear + 18} 届学生时代！`)
   }
 
   function loadGame(slotId: string): boolean {
@@ -409,6 +409,7 @@ export function useGameStore() {
       pushFloatingPopup(`偶遇 ${encountered[0]} · 好感↑`, 'positive')
       showToast(`来到${loc.shortName}，正好碰见 ${encountered.join('、')}！`)
     }
+    saveToSlot('auto', state.value)
   }
 
   function runAction(actionId: string, overrideSubject?: SubjectId): void {
@@ -440,6 +441,7 @@ export function useGameStore() {
       showToast(res.message)
       return
     }
+    saveToSlot('auto', state.value)
     if (res.launchesMinigame === 'ai_debug') {
       activeDrawer.value = 'aiMinigame'
       soundEngine.play('page')
@@ -467,7 +469,6 @@ export function useGameStore() {
     soundEngine.play(res.popupText?.includes('豁然开朗') ? 'crit' : 'gain')
     pushFloatingPopup(res.popupText ?? '行动完成', res.popupTone ?? 'positive')
     showToast(res.message)
-    saveToSlot('auto', state.value)
   }
 
   function purchaseBook(bookId: string): void {
@@ -609,6 +610,7 @@ export function useGameStore() {
     activeDrawer.value = null
     lastEventOutcome.value = null
     state.value.pendingEventId = ev.id
+    saveToSlot('auto', state.value)
     soundEngine.play('page')
   }
 
@@ -619,8 +621,25 @@ export function useGameStore() {
   }
 
   function openConfession(classmateId: string): void {
+    const def = CLASSMATE_MAP[classmateId]
+    const cs = state.value.classmates[classmateId]
+    if (!def || !cs || !def.canRomance || def.isPlaceholder) {
+      showToast(
+        def?.isPlaceholder
+          ? `${def.name}的专属剧情尚未完成，暂时无法表白。`
+          : '该同学无法恋爱表白。'
+      )
+      return
+    }
     state.value.pendingConfessionId = classmateId
     activeDrawer.value = null
+    saveToSlot('auto', state.value)
+  }
+
+  function closeConfession(): void {
+    if (state.value.pendingConfessionId === null) return
+    state.value.pendingConfessionId = null
+    saveToSlot('auto', state.value)
   }
 
   function submitConfession(classmateId: string) {
@@ -649,6 +668,7 @@ export function useGameStore() {
   function refreshAch(): void {
     const res = refreshAchChoices(state.value)
     showToast(res.message)
+    if (res.ok) saveToSlot('auto', state.value)
   }
 
   function pickWorldview(worldviewId: WorldviewId): void {
@@ -698,6 +718,15 @@ export function useGameStore() {
     return record
   }
 
+  function enterExam(): void {
+    const turnInfo = currentTurnInfo.value
+    if (!turnInfo.examId || examCompletedThisTurn.value) return
+    if (activeBlockingModal.value !== null && activeBlockingModal.value !== 'exam') return
+    state.value.pendingExamTurn = state.value.turn
+    saveToSlot('auto', state.value)
+    soundEngine.play('page')
+  }
+
   function finishExamModal(): void {
     const turnInfo = currentTurnInfo.value
     state.value.pendingExamTurn = null
@@ -729,6 +758,7 @@ export function useGameStore() {
     const res = toggleStrategyCard(state.value, cardId)
     soundEngine.play(res.ok ? 'click' : 'fail')
     showToast(res.message)
+    if (res.ok) saveToSlot('auto', state.value)
   }
 
   function likePost(postId: string): void {
@@ -744,6 +774,7 @@ export function useGameStore() {
       showToast('已点赞动态（心情 +1）')
     }
     soundEngine.play('click')
+    saveToSlot('auto', state.value)
   }
 
   function commentPost(postId: string): void {
@@ -761,12 +792,14 @@ export function useGameStore() {
       showToast('评论成功（心情 +2）')
     }
     soundEngine.play('click')
+    saveToSlot('auto', state.value)
   }
 
   function markMessagesRead(): void {
     state.value.messages.forEach((m) => {
       m.read = true
     })
+    saveToSlot('auto', state.value)
   }
 
   function claimRedPacket(msgId: string): void {
@@ -778,6 +811,7 @@ export function useGameStore() {
     applyVitals(state.value, { mood: 6 })
     soundEngine.play('gain')
     showToast(`领取红包 ¥${msg.redPacketAmount}，心情 +6！`)
+    saveToSlot('auto', state.value)
   }
 
   function getItemEffectivePrice(itemId: string, basePrice: number): number {
@@ -821,6 +855,7 @@ export function useGameStore() {
       showToast(
         `送给 ${def.name}【${item.name}】${isFav ? '（TA超喜欢！）' : ''}：好感 +${gained}`
       )
+      saveToSlot('auto', state.value)
       return
     }
 
@@ -840,6 +875,7 @@ export function useGameStore() {
       if (item.id === 'gear_anc_earphone') applyStats(state.value, { grit: 3 })
       soundEngine.play('levelUp')
       showToast(`购入学习装备【${item.name}】（¥${price}）！`)
+      saveToSlot('auto', state.value)
       return
     }
 
@@ -854,6 +890,7 @@ export function useGameStore() {
       soundEngine.play('gain')
       showToast(`使用了【${item.name}】！`)
     }
+    saveToSlot('auto', state.value)
   }
 
   function unlockHonorShopItem(shopId: string): boolean {
@@ -952,6 +989,7 @@ export function useGameStore() {
     startRouteChapter,
     toggleFollow,
     openConfession,
+    closeConfession,
     submitConfession,
     pickAchIncentive,
     refreshAch,
@@ -972,6 +1010,7 @@ export function useGameStore() {
     nextTurn,
     chooseEventOption,
     runExam,
+    enterExam,
     finishExamModal,
     submitSubjectSelection,
     toggleStrategy,

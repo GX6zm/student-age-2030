@@ -428,6 +428,13 @@ export function isEventEligible(state: GameState, ev: EventDef): boolean {
   return evaluateCondition(state, ev.condition)
 }
 
+/** 自动事件池：普通事件与主线章节；角色个人线事件由玩家手动开启，不进入池。 */
+export function getEligibleAutoEvents(state: GameState): EventDef[] {
+  return ALL_EVENTS.filter(
+    (ev) => !ev.routeCharacterId && isEventEligible(state, ev)
+  ).sort((a, b) => (b.priority ?? 1) - (a.priority ?? 1))
+}
+
 export function getAvailableRouteEvent(
   state: GameState,
   classmateId: string
@@ -1195,6 +1202,14 @@ export function attemptConfession(
   if (!def || !cs || !cs.met) {
     return { ok: false, success: false, rate: 0, message: '尚未结识该同学。' }
   }
+  if (def.isPlaceholder) {
+    return {
+      ok: false,
+      success: false,
+      rate: 0,
+      message: `${def.name}的专属剧情尚未完成，暂时无法表白。`
+    }
+  }
   if (!def.canRomance) {
     return { ok: false, success: false, rate: 0, message: `${def.name}是纯正的铁哥们/兄弟线，无法恋爱表白。` }
   }
@@ -1598,7 +1613,10 @@ export function applyEventEffects(state: GameState, effects: EventEffects): void
     const def = CLASSMATE_MAP[effects.setRelationMode.classmateId]
     if (mate) {
       mate.met = true
-      if (effects.setRelationMode.mode === 'romance' && def && !def.canRomance) {
+      if (
+        effects.setRelationMode.mode === 'romance' &&
+        (!def || !def.canRomance || def.isPlaceholder)
+      ) {
         mate.relationMode = 'bestie'
       } else {
         mate.relationMode = effects.setRelationMode.mode
@@ -1609,8 +1627,11 @@ export function applyEventEffects(state: GameState, effects: EventEffects): void
       }
     }
   }
-  if (effects.promptConfessionId && CLASSMATE_MAP[effects.promptConfessionId]?.canRomance) {
-    state.pendingConfessionId = effects.promptConfessionId
+  if (effects.promptConfessionId) {
+    const target = CLASSMATE_MAP[effects.promptConfessionId]
+    if (target?.canRomance && !target.isPlaceholder) {
+      state.pendingConfessionId = effects.promptConfessionId
+    }
   }
   if (effects.unlockStrategyId && !state.unlockedStrategies.includes(effects.unlockStrategyId)) {
     state.unlockedStrategies.push(effects.unlockStrategyId)
@@ -1666,6 +1687,12 @@ export function resolveEventChoice(
   const text = `【剧情·${event.title}】${formatText(choice.resultText, state)}`
   state.turnLog.unshift(text)
   pushBrief(state, text)
+  // 主线章节结算后，若本回合还有可触发的自动事件（例如与普通事件同回合），
+  // 立即排入待播放队列，避免被主线章节挤掉。
+  if (STORY_EVENTS.some((ev) => ev.id === event.id)) {
+    const nextAuto = getEligibleAutoEvents(state)[0]
+    if (nextAuto) state.pendingEventId = nextAuto.id
+  }
 }
 
 export function toggleStrategyCard(
@@ -2015,9 +2042,7 @@ export function advanceTurn(state: GameState): void {
   }
 
   // 主线剧情事件触发（个人线事件由同学互动/地图红点手动开启，普通事件自动弹出）
-  const eligibleAutoEvents = ALL_EVENTS.filter(
-    (ev) => !ev.routeCharacterId && isEventEligible(state, ev)
-  ).sort((a, b) => (b.priority ?? 1) - (a.priority ?? 1))
+  const eligibleAutoEvents = getEligibleAutoEvents(state)
 
   if (eligibleAutoEvents.length > 0) {
     state.pendingEventId = eligibleAutoEvents[0].id

@@ -1,4 +1,5 @@
 import type { GameState } from '../types/game'
+import { CLASSMATE_MAP } from './characters'
 
 /**
  * 恋爱线规则（对齐 StudentAge 亲密度 0..520 体系）：
@@ -42,7 +43,8 @@ export function getRomancePartnerId(
   state: Pick<GameState, 'classmates'>
 ): string | null {
   for (const [id, cs] of Object.entries(state.classmates)) {
-    if (cs.relationMode === 'romance') return id
+    const def = CLASSMATE_MAP[id]
+    if (cs.relationMode === 'romance' && def?.canRomance && !def.isPlaceholder) return id
   }
   return null
 }

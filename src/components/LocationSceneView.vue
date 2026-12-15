@@ -109,6 +109,21 @@ const locationActions = computed(() => {
   })
 })
 
+/* 场景热点：把行动图标浮在场景里，作为右侧行动板的快捷入口（参考原作白鸭行动图标） */
+const HOTSPOT_SLOTS = [
+  { left: '10%', top: '46%' },
+  { left: '21%', top: '58%' },
+  { left: '62%', top: '43%' },
+  { left: '72%', top: '58%' }
+]
+const hotspotActions = computed(() =>
+  locationActions.value.slice(0, HOTSPOT_SLOTS.length).map((act, idx) => ({
+    act,
+    pos: HOTSPOT_SLOTS[idx],
+    delay: `${idx * 0.45}s`
+  }))
+)
+
 const giftItems = computed(() => SHOP_ITEMS.filter((i) => i.category === 'gift'))
 
 const deviceShortName = computed(() => {
@@ -187,7 +202,7 @@ function giftNpc(itemId: string, classmateId: string): void {
 function canConfess(id: string): boolean {
   const cm = CLASSMATES.find((c) => c.id === id)
   const cs = store.state.classmates[id]
-  if (!cm || !cm.canRomance || !cs) return false
+  if (!cm || !cm.canRomance || cm.isPlaceholder || !cs) return false
   if (store.currentStage === 'elementary') return false
   if (getRomancePartnerId(store.state)) return false
   return cs.affinity >= 150 || (cs.vindicateStoryBonus ?? 0) > 0
@@ -210,7 +225,7 @@ function canConfess(id: string): boolean {
               v-if="!store.examCompletedThisTurn"
               type="button"
               class="btn btn-primary btn-xs"
-              @click="store.state.pendingExamTurn = store.state.turn"
+              @click="store.enterExam()"
             >
               进入考场
             </button>
@@ -244,6 +259,25 @@ function canConfess(id: string): boolean {
             </button>
           </div>
         </div>
+      </div>
+
+      <!-- 场景热点：浮在场景里的行动图标 -->
+      <div class="scene-hotspots" aria-label="场景热点">
+        <button
+          v-for="h in hotspotActions"
+          :key="h.act.id"
+          type="button"
+          class="scene-hotspot"
+          :class="{ active: h.act.id === 'study_focus' && showSubjectPicker }"
+          :style="{ left: h.pos.left, top: h.pos.top, animationDelay: h.delay }"
+          :title="h.act.desc"
+          @click="handleActionClick(h.act)"
+        >
+          <span class="hotspot-icon">
+            <UiIcon :name="actionIcon(h.act.id, h.act.category)" :size="24" />
+          </span>
+          <span class="hotspot-label">{{ h.act.name }}</span>
+        </button>
       </div>
 
       <!-- 人物舞台：主角居中，同学与家人并排 -->
@@ -592,6 +626,10 @@ function canConfess(id: string): boolean {
 }
 
 @media (max-width: 1020px) {
+  .scene-hotspots {
+    display: none;
+  }
+
   .scene-middle {
     grid-template-columns: 1fr;
   }
@@ -648,6 +686,99 @@ function canConfess(id: string): boolean {
 .btn-xs {
   padding: 3px 10px;
   font-size: 11.5px;
+}
+
+/* ================= 场景热点（浮在场景里的行动图标） ================= */
+.scene-hotspots {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  pointer-events: none;
+}
+
+.scene-hotspot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  pointer-events: auto;
+  animation: hotspotFloat 4.8s ease-in-out infinite;
+}
+
+.hotspot-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1.5px solid var(--wood);
+  background: linear-gradient(180deg, rgba(255, 253, 246, 0.97), rgba(246, 234, 208, 0.95));
+  box-shadow:
+    0 3px 0 rgba(120, 86, 50, 0.2),
+    0 10px 22px rgba(40, 28, 16, 0.28),
+    inset 0 0 0 3px rgba(255, 255, 255, 0.45);
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    border-color 0.18s ease;
+}
+
+.scene-hotspot:hover .hotspot-icon,
+.scene-hotspot:focus-visible .hotspot-icon {
+  transform: translateY(-3px) scale(1.06);
+  border-color: var(--tan-deep);
+  box-shadow:
+    0 5px 0 rgba(120, 86, 50, 0.18),
+    0 14px 26px rgba(40, 28, 16, 0.32),
+    inset 0 0 0 3px rgba(255, 255, 255, 0.55);
+  outline: none;
+}
+
+.scene-hotspot.active .hotspot-icon {
+  border-color: #b87333;
+  background: linear-gradient(180deg, #fff9e8, #f7e5bd);
+  box-shadow:
+    0 3px 0 rgba(120, 86, 50, 0.2),
+    0 0 0 4px rgba(184, 115, 51, 0.16),
+    0 10px 22px rgba(40, 28, 16, 0.28);
+}
+
+.hotspot-label {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(185, 139, 87, 0.58);
+  background: rgba(255, 252, 243, 0.95);
+  color: #5a3f22;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(40, 28, 16, 0.18);
+}
+
+@keyframes hotspotFloat {
+  0%,
+  100% {
+    transform: translate(-50%, -50%);
+  }
+  50% {
+    transform: translate(-50%, calc(-50% - 4px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene-hotspot {
+    animation: none;
+  }
 }
 
 /* ================= 人物舞台 ================= */

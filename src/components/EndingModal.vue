@@ -180,7 +180,7 @@ const volunteerOptions = computed(() => store.getVolunteerChoices())
                     <span class="badge badge-accent">{{ mu.tierLabel }}</span>
                   </div>
                   <div class="mate-meta">
-                    剧情 {{ mu.routeStage }}/5 · {{ mu.roleTag }} · 好感
+                    {{ mu.roleTag }} · 好感
                     {{ Math.round(mu.affinity) }}
                   </div>
                 </div>
