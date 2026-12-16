@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>学生时代 2030 · 剧情 / 文本编辑器</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div id="app" v-cloak>
+    <div v-if="toast" class="toast" :class="toast.type">{{ toast.message }}</div>
+
+    <div class="shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">书</div>
+          <div>
+            <h1>学生时代 2030</h1>
+            <p>剧情 · 文本编辑器</p>
+          </div>
+        </div>
+
+        <div class="side-tabs">
+          <button :class="{ active: tab === 'events' }" @click="switchTab('events')">剧情事件</button>
+          <button :class="{ active: tab === 'summaries' }" @click="switchTab('summaries')">个人线文本</button>
+        </div>
+
+        <template v-if="meta && tab === 'events'">
+          <div class="side-search">
+            <input v-model="search" type="search" placeholder="搜索标题 / id / 台词 / 选项 / flag…">
+          </div>
+          <div class="filters">
+            <select v-model="filterCategory" title="按分类筛选">
+              <option value="all">全部分类</option>
+              <option v-for="c in meta.categories" :key="c.id" :value="c.id">{{ c.label }}</option>
+            </select>
+            <select v-model="filterStage" title="按学段筛选">
+              <option value="all">全部学段</option>
+              <option v-for="s in meta.stages" :key="s.id" :value="s.id">{{ s.label }}</option>
+            </select>
+            <select v-model="filterCharacter" title="按涉及角色筛选">
+              <option value="all">全部角色</option>
+              <option v-for="c in meta.classmates" :key="c.id" :value="c.id">{{ shortName(c) }}</option>
+            </select>
+            <select v-model="filterLocation" title="按地点筛选">
+              <option value="all">全部地点</option>
+              <option v-for="l in meta.locations" :key="l.id" :value="l.id">{{ l.label }}</option>
+            </select>
+          </div>
+          <div class="list-meta">
+            <span>显示 {{ filteredEvents.length }} / {{ events.length }} 个事件</span>
+            <button v-if="hasFilters" class="link-btn" @click="resetFilters">清空筛选</button>
+          </div>
+          <ul class="event-list">
+            <li
+              v-for="ev in filteredEvents"
+              :key="ev.id"
+              :class="{ active: ev.id === selectedId, dirty: ev.id === selectedId && currentDirty }"
+              @click="selectEvent(ev.id)"
+            >
+              <div class="event-title-row">
+                <span class="cat-dot" :style="{ background: categoryColor(ev.category) }"></span>
+                <span class="event-title">{{ ev.title }}</span>
+                <span v-if="ev.id === selectedId && currentDirty" class="dirty-dot" title="有未保存修改">●</span>
+              </div>
+              <div class="event-meta">
+                <span class="event-id">{{ ev.id }}</span>
+                <span>{{ stageLabel(ev.stage) }}</span>
+                <span>{{ ev.lineCount }} 句</span>
+                <span>{{ ev.choiceCount }} 选项</span>
+                <span v-if="ev.routeChapter">第 {{ ev.routeChapter }} 幕</span>
+              </div>
+            </li>
+            <li v-if="filteredEvents.length === 0" class="list-empty">没有符合条件的事件</li>
+          </ul>
+        </template>
+
+        <template v-else-if="meta">
+          <div class="list-meta">
+            <span>个人线卷首与后日谈（{{ summaryKeys.length }} 个角色）</span>
+          </div>
+          <ul class="event-list">
+            <li
+              v-for="id in summaryKeys"
+              :key="id"
+              :class="{ active: id === selectedSummaryId, dirty: id === selectedSummaryId && summariesDirty }"
+              @click="selectSummary(id)"
+            >
+              <div class="event-title-row">
+                <span class="cat-dot" style="background:#7c3aed"></span>
+                <span class="event-title">{{ summariesDraft[id]?.routeTitle || id }}</span>
+                <span v-if="id === selectedSummaryId && summariesDirty" class="dirty-dot">●</span>
+              </div>
+              <div class="event-meta">
+                <span class="event-id">{{ id }}</span>
+                <span>{{ classmateName(id) }}</span>
+              </div>
+            </li>
+          </ul>
+        </template>
+
+        <div class="side-foot">
+          <div>数据真源：<code>content/</code></div>
+          <div>保存前自动备份到 <code>content/.backups/</code></div>
+        </div>
+      </aside>
+
+      <main class="main">
+        <div v-if="loading" class="center-state">
+          <div class="spinner"></div>
+          <p>正在载入剧情内容…</p>
+        </div>
+
+        <div v-else-if="bootError" class="center-state error-state">
+          <h2>无法载入编辑器数据</h2>
+          <p>{{ bootError }}</p>
+          <p class="muted">请确认已通过 <code>npm run editor</code> 启动本地服务，且 content/ 目录存在。</p>
+          <button class="btn primary" @click="reloadPage">重新加载</button>
+        </div>
+
+        <template v-else>
+          <header class="topbar">
+            <div class="top-stats">
+              <div class="stat-chip">
+                <strong>{{ counts.total || 0 }}</strong><span>个剧情事件</span>
+              </div>
+              <div class="stat-chip" v-for="c in meta.categories" :key="c.id">
+                <span class="cat-dot" :style="{ background: categoryColor(c.id) }"></span>
+                <span>{{ c.label }}</span>
+                <strong>{{ counts.byCategory?.[c.id] || 0 }}</strong>
+              </div>
+            </div>
+            <div class="top-actions">
+              <button class="btn" @click="openNewDialog">＋ 新建事件</button>
+              <button class="btn" @click="runValidateAll">✓ 校验全部</button>
+              <button class="btn" @click="refreshBootstrap()">↻ 刷新</button>
+            </div>
+          </header>
+
+          <div v-if="diagnosticsText" class="diag-banner">⚠ {{ diagnosticsText }}</div>
+
+          <!-- ===================== 事件编辑 ===================== -->
+          <template v-if="tab === 'events'">
+            <div v-if="!currentEvent" class="center-state">
+              <div class="empty-card">
+                <h2>开始编辑剧情</h2>
+                <p>从左侧选择一个事件，或者新建一个事件草稿。</p>
+                <p class="muted">台词、选项、触发条件与结算数值都在表单里填写；保存后写入 <code>content/events/*.json</code>，游戏运行时直接读取，无需手动改 TypeScript。</p>
+                <button class="btn primary" @click="openNewDialog">＋ 新建事件</button>
+              </div>
+            </div>
+
+            <div v-else class="editor">
+              <div class="editor-head">
+                <div class="editor-title">
+                  <div class="eyebrow">
+                    <span class="badge" :style="{ background: categoryColor(currentCategory) }">{{ categoryLabel(currentCategory) }}</span>
+                    <span v-if="isNew" class="badge badge-new">新建草稿</span>
+                    <span class="muted">{{ currentEvent.id }}</span>
+                  </div>
+                  <h2>{{ currentEvent.title || '（未填写标题）' }}</h2>
+                </div>
+                <div class="editor-actions">
+                  <span class="save-state" :class="{ dirty: currentDirty }">
+                    {{ currentDirty ? '● 有未保存修改' : '✓ 已保存' }}
+                  </span>
+                  <button class="btn" @click="validateCurrentNow" :disabled="validating">{{ validating ? '校验中…' : '校验' }}</button>
+                  <button class="btn" @click="openPreview">▶ 预览</button>
+                  <button class="btn" @click="duplicateCurrent">另存为副本</button>
+                  <button v-if="isNew" class="btn" @click="discardCurrent">丢弃草稿</button>
+                  <button v-else class="btn danger" @click="deleteCurrent">删除</button>
+                  <button class="btn primary" @click="saveCurrent" :disabled="saving">{{ saving ? '保存中…' : '保存 Ctrl+S' }}</button>
+                </div>
+              </div>
+
+              <div v-if="validationStale && validation" class="stale-note">内容已修改，校验结果可能已过期，正在重新校验…</div>
+
+              <div v-if="validation && validation.issues.length" class="validation-panel" :class="{ hasErrors: validation.errors > 0 }">
+                <div class="validation-head">
+                  <strong v-if="validation.errors > 0">✗ {{ validation.errors }} 个错误（保存会被阻止）</strong>
+                  <strong v-else>✓ 没有阻断保存的错误</strong>
+                  <span v-if="validation.warnings > 0"> · {{ validation.warnings }} 个提示</span>
+                  <button class="link-btn" @click="validation = null">收起</button>
+                </div>
+                <ul class="issues">
+                  <li v-for="(issue, idx) in validation.issues" :key="idx" :class="issue.level">
+                    <span class="issue-level">{{ issue.level === 'error' ? '错误' : '提示' }}</span>
+                    <code v-if="issue.path">{{ issue.path }}</code>
+                    <span>{{ issue.message }}</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="view-tabs">
+                <button :class="{ active: viewMode === 'form' }" @click="switchView('form')">表单编辑</button>
+                <button :class="{ active: viewMode === 'json' }" @click="switchView('json')">JSON 源码</button>
+                <span class="hint">可选字段留空不会写入 JSON；Ctrl+S 保存；Esc 关闭弹窗</span>
+              </div>
+
+              <!-- 表单 -->
+              <div v-if="viewMode === 'form'" class="form-area" @input="touch" @change="touch">
+                <section class="card">
+                  <div class="card-head">
+                    <h3>① 基本信息</h3>
+                    <span class="muted">事件归属与触发元信息</span>
+                  </div>
+                  <div class="form-grid cols-3">
+                    <label>事件 ID
+                      <input v-model.trim="currentEvent.id" :disabled="!isNew" placeholder="例如 evt_elem_hello">
+                    </label>
+                    <label>标题
+                      <input v-model="currentEvent.title" placeholder="事件标题">
+                    </label>
+                    <label>分类
+                      <select v-model="currentCategory">
+                        <option v-for="c in meta.categories" :key="c.id" :value="c.id">{{ c.label }}</option>
+                      </select>
+                    </label>
+                    <label>学段
+                      <select v-model="currentEvent.stage">
+                        <option value="">请选择…</option>
+                        <option v-for="s in meta.stages" :key="s.id" :value="s.id">{{ s.label }}</option>
+                      </select>
+                    </label>
+                    <label>默认场景标签 sceneTag
+                      <input v-model="currentEvent.sceneTag" placeholder="例：老街 · 小卖部门口">
+                    </label>
+                    <label>地点 location（可选）
+                      <select v-model="currentEvent.location">
+                        <option value="">无（沿用场景标签）</option>
+                        <option v-for="l in meta.locations" :key="l.id" :value="l.id">{{ l.label }}（{{ l.id }}）</option>
+                      </select>
+                    </label>
+                    <label>优先级 priority
+                      <input type="number" v-model.number="currentEvent.priority" placeholder="越大越优先">
+                    </label>
+                    <label class="check-line check-box">
+                      <input type="checkbox" v-model="currentEvent.once"> 只触发一次（once）
+                    </label>
+                    <label>事件级说话人 speakerId
+                      <select v-model="currentEvent.speakerId">
+                        <option value="">请选择…</option>
+                        <option v-for="sp in meta.speakers" :key="sp.id" :value="sp.id">{{ sp.name }}（{{ sp.id }}）</option>
+                      </select>
+                    </label>
+                    <label>个人线角色 routeCharacterId（可选）
+                      <select v-model="currentEvent.routeCharacterId">
+                        <option value="">无（非个人线）</option>
+                        <option v-for="c in meta.classmates" :key="c.id" :value="c.id">{{ shortName(c) }}（{{ c.id }}）</option>
+                      </select>
+                    </label>
+                    <label>个人线章节 routeChapter（1–5）
+                      <select v-model.number="currentEvent.routeChapter">
+                        <option value="">无</option>
+                        <option v-for="n in 5" :key="n" :value="n">第 {{ n }} 幕</option>
+                      </select>
+                    </label>
+                    <label class="span-3">解锁提示说明（长文本）
+                      <input v-model="currentEvent.unlockHint" placeholder="留空则不显示解锁提示">
+                    </label>
+                  </div>
+                </section>
+
+                <section class="card">
+                  <div class="card-head">
+                    <h3>② 触发条件 condition</h3>
+                    <span class="muted">全部字段可选，留空 = 不限制</span>
+                  </div>
+                  <condition-editor :condition="currentEvent.condition" :meta="meta" :suggestions="suggestions"></condition-editor>
+                </section>
+
+                <section class="card">
+                  <div class="card-head">
+                    <h3>③ 台词 <span class="count">{{ currentEvent.lines.length }} 句</span></h3>
+                    <div class="card-actions">
+                      <button class="btn small" @click="addLine()">＋ 添加台词</button>
+                      <button class="btn small" @click="addSceneBreak()">＋ 添加分场旁白</button>
+                    </div>
+                  </div>
+                  <div class="line-list">
+                    <div v-for="(line, index) in currentEvent.lines" :key="index" class="line-card">
+                      <div class="line-card-head">
+                        <span class="line-index">#{{ index + 1 }}</span>
+                        <div class="line-tools">
+                          <button class="icon-btn" title="上移" :disabled="index === 0" @click="moveLine(index, -1)">↑</button>
+                          <button class="icon-btn" title="下移" :disabled="index === currentEvent.lines.length - 1" @click="moveLine(index, 1)">↓</button>
+                          <button class="icon-btn" title="复制本句" @click="duplicateLine(index)">⧉</button>
+                          <button class="icon-btn danger" title="删除本句" @click="removeLine(index)">✕</button>
+                        </div>
+                      </div>
+                      <div class="form-grid cols-3">
+                        <label>说话人
+                          <select v-model="line.speakerId" @change="onSpeakerChange(line)">
+                            <option value="">请选择…</option>
+                            <option v-for="sp in meta.speakers" :key="sp.id" :value="sp.id">{{ sp.name }}（{{ sp.id }}）</option>
+                          </select>
+                        </label>
+                        <label>显示名 speakerName
+                          <input v-model="line.speakerName" placeholder="对话框上的名字">
+                        </label>
+                        <label>情绪 mood
+                          <select v-model="line.mood">
+                            <option value="">（不标注）</option>
+                            <option v-for="m in meta.moods" :key="m.id" :value="m.id">{{ m.label }}</option>
+                          </select>
+                        </label>
+                        <label class="span-3">分场标签 scene（可选，留空沿用上一场）
+                          <input v-model="line.scene" placeholder="例：一（2）班 · 课间">
+                        </label>
+                      </div>
+                      <label class="line-text-label">台词文本 text
+                        <textarea v-model="line.text" rows="2" placeholder="对话框里显示的台词"></textarea>
+                      </label>
+                      <div class="line-meta">
+                        <span :class="{ over: lineTextLength(line) > 92 }">{{ lineTextLength(line) }} / 92 字</span>
+                        <span v-if="lineTextLength(line) > 92" class="warn-text">超过对话框上限，请拆句</span>
+                        <span v-if="line.speakerId === 'narrator'" class="muted">旁白句</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div v-if="currentEvent.lines.length === 0" class="empty-inline">还没有台词，点击右上角“添加台词”。</div>
+                </section>
+
+                <section class="card">
+                  <div class="card-head">
+                    <h3>④ 选项与结算 <span class="count">{{ currentEvent.choices.length }} 个</span></h3>
+                    <div class="card-actions">
+                      <button class="btn small" @click="addChoice()">＋ 添加选项</button>
+                    </div>
+                  </div>
+                  <div class="choice-list">
+                    <div v-for="(choice, ci) in currentEvent.choices" :key="ci" class="choice-card">
+                      <div class="choice-head">
+                        <span class="choice-index">选项 {{ ci + 1 }}</span>
+                        <span class="effect-preview" :title="effectPreview(choice.effects)">{{ effectPreview(choice.effects) }}</span>
+                        <div class="line-tools">
+                          <button class="icon-btn" title="上移" :disabled="ci === 0" @click="moveChoice(ci, -1)">↑</button>
+                          <button class="icon-btn" title="下移" :disabled="ci === currentEvent.choices.length - 1" @click="moveChoice(ci, 1)">↓</button>
+                          <button class="icon-btn danger" title="删除选项" @click="removeChoice(ci)">✕</button>
+                        </div>
+                      </div>
+                      <div class="form-grid cols-3">
+                        <label>选项 id
+                          <input v-model.trim="choice.id" placeholder="例如 c1">
+                        </label>
+                        <label class="span-2">按钮文案 label
+                          <input v-model="choice.label" placeholder="玩家看到的选项">
+                        </label>
+                        <label class="span-3">提示 hint（可选）
+                          <input v-model="choice.hint" placeholder="例如：好感 +6 · 心情 +4">
+                        </label>
+                        <label class="span-3">结果文案 resultText
+                          <textarea v-model="choice.resultText" rows="2" placeholder="选完之后的短结算"></textarea>
+                        </label>
+                      </div>
+                      <div class="choice-cond-toggle">
+                        <label class="check-line">
+                          <input type="checkbox" :checked="choiceHasCondition(choice)" @change="toggleChoiceCondition(choice, $event.target.checked)">
+                          该选项带出现条件 condition
+                        </label>
+                      </div>
+                      <condition-editor v-if="choice.condition" class="nested-cond" :condition="choice.condition" :meta="meta" :suggestions="suggestions"></condition-editor>
+                      <div class="effects-wrap">
+                        <div class="effects-title">结算效果 effects <span class="muted">（只填需要生效的项，其余留空）</span></div>
+                        <effects-editor :effects="choice.effects" :meta="meta" :suggestions="suggestions"></effects-editor>
+                      </div>
+                    </div>
+                  </div>
+                  <div v-if="currentEvent.choices.length === 0" class="empty-inline">还没有选项。事件可以没有选项，但一般至少 1 个。</div>
+                </section>
+              </div>
+
+              <!-- JSON 源码 -->
+              <div v-else class="json-area">
+                <div class="json-actions">
+                  <button class="btn primary" @click="applyJson()">应用 JSON 到表单</button>
+                  <button class="btn" @click="resetJsonDraft">从当前表单重置</button>
+                  <button class="btn" @click="copyJson">复制 JSON</button>
+                  <span v-if="jsonError" class="json-error">{{ jsonError }}</span>
+                </div>
+                <textarea v-model="jsonDraft" class="json-textarea" spellcheck="false"></textarea>
+              </div>
+            </div>
+          </template>
+
+          <!-- ===================== 个人线文本 ===================== -->
+          <template v-else>
+            <div v-if="!selectedSummary" class="center-state">
+              <div class="empty-card">
+                <h2>没有个人线文本</h2>
+                <p>content/route-summaries.json 中还没有内容。</p>
+              </div>
+            </div>
+            <div v-else class="editor">
+              <div class="editor-head">
+                <div class="editor-title">
+                  <div class="eyebrow">
+                    <span class="badge" style="background:#7c3aed">个人线卷首 / 后日谈</span>
+                    <span class="muted">{{ selectedSummaryId }}</span>
+                  </div>
+                  <h2>{{ selectedSummary.routeTitle || '（未填写路线标题）' }}</h2>
+                </div>
+                <div class="editor-actions">
+                  <span class="save-state" :class="{ dirty: summariesDirty }">
+                    {{ summariesDirty ? '● 有未保存修改' : '✓ 已保存' }}
+                  </span>
+                  <button class="btn primary" @click="saveSummaries" :disabled="summariesSaving || !summariesDirty">{{ summariesSaving ? '保存中…' : '保存文本 Ctrl+S' }}</button>
+                </div>
+              </div>
+
+              <div v-if="summariesIssues.length" class="validation-panel hasErrors">
+                <div class="validation-head"><strong>✗ 保存失败，请修正以下问题</strong></div>
+                <ul class="issues">
+                  <li v-for="(issue, idx) in summariesIssues" :key="idx" :class="issue.level">
+                    <span class="issue-level">{{ issue.level === 'error' ? '错误' : '提示' }}</span>
+                    <code v-if="issue.path">{{ issue.path }}</code>
+                    <span>{{ issue.message }}</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="form-area" @input="touchSummaries" @change="touchSummaries">
+                <section class="card">
+                  <div class="card-head">
+                    <h3>路线标题与五幕章节名</h3>
+                    <span class="muted">显示在校园手账 · 羁绊页</span>
+                  </div>
+                  <div class="form-grid cols-1">
+                    <label>路线标题 routeTitle
+                      <input v-model="selectedSummary.routeTitle">
+                    </label>
+                    <label v-for="(title, idx) in selectedSummary.chapterTitles" :key="idx">
+                      第 {{ idx + 1 }} 幕章节标题
+                      <input v-model="selectedSummary.chapterTitles[idx]">
+                    </label>
+                  </div>
+                </section>
+
+                <section class="card">
+                  <div class="card-head">
+                    <h3>四档 2030 后日谈</h3>
+                    <span class="muted">根据结局关系模式与好感距离选用对应文本</span>
+                  </div>
+                  <div class="form-grid cols-1">
+                    <label>恋人结局 romanceEpilogue
+                      <textarea v-model="selectedSummary.romanceEpilogue" rows="3"></textarea>
+                    </label>
+                    <label>挚友结局 bestieEpilogue
+                      <textarea v-model="selectedSummary.bestieEpilogue" rows="3"></textarea>
+                    </label>
+                    <label>普通·亲近结局 warmNormalEpilogue
+                      <textarea v-model="selectedSummary.warmNormalEpilogue" rows="3"></textarea>
+                    </label>
+                    <label>普通·疏远结局 distantNormalEpilogue
+                      <textarea v-model="selectedSummary.distantNormalEpilogue" rows="3"></textarea>
+                    </label>
+                  </div>
+                </section>
+              </div>
+            </div>
+          </template>
+        </template>
+      </main>
+    </div>
+
+    <!-- ===================== 预览弹窗 ===================== -->
+    <div v-if="previewOpen" class="modal-overlay preview-overlay" @click.self="closePreview">
+      <div class="preview-modal">
+        <div class="preview-head">
+          <div><strong>剧情预览</strong> <span class="muted">{{ currentEvent && currentEvent.title }}</span></div>
+          <div class="preview-actions">
+            <button class="btn small" @click="restartPreview">重新开始</button>
+            <button class="btn small" @click="closePreview">关闭 Esc</button>
+          </div>
+        </div>
+        <div v-if="previewEvent.lines.length === 0" class="preview-empty">没有台词可预览，请先添加台词。</div>
+        <div v-else class="vn-stage" :style="{ backgroundImage: 'url(' + previewBg + ')' }" @click="previewAdvance">
+          <div class="vn-scene-tag">{{ previewScene }}</div>
+          <div v-if="previewSpriteUrl && !previewSpriteError" class="vn-sprite-wrap">
+            <img :src="previewSpriteUrl" class="vn-sprite" alt="" @error="previewSpriteError = true">
+          </div>
+          <div v-if="previewChoice" class="vn-choice-result" @click.stop>
+            <div class="vn-choice-result-label">选择结果</div>
+            <div class="vn-choice-result-text">{{ previewChoice.resultText || '（未填写 resultText）' }}</div>
+            <div class="vn-effects">{{ effectPreview(previewChoice.effects) }}</div>
+            <div class="vn-choice-actions">
+              <button class="vn-btn" @click="previewFinish">结束预览</button>
+            </div>
+          </div>
+          <div v-else-if="previewAtChoices" class="vn-choices" @click.stop>
+            <template v-if="previewEvent.choices.length > 0">
+              <div class="vn-choices-title">选择你的回应</div>
+              <button v-for="(c, i) in previewEvent.choices" :key="i" class="vn-btn" @click="previewPickChoice(c)">
+                <span>{{ c.label || '（未填写选项）' }}</span>
+                <span v-if="c.hint" class="vn-choice-hint">{{ c.hint }}</span>
+              </button>
+            </template>
+            <div v-else class="vn-end">— 完 —</div>
+          </div>
+          <div v-else class="vn-dialogue">
+            <div class="vn-speaker">{{ previewLine.speakerName || '旁白' }}</div>
+            <div class="vn-text">{{ previewText(previewLine.text) }}</div>
+            <div class="vn-progress">{{ previewLineIndex + 1 }} / {{ previewEvent.lines.length }} · 点击继续</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== 新建事件弹窗 ===================== -->
+    <div v-if="showNewDialog" class="modal-overlay" @click.self="showNewDialog = false">
+      <div class="modal-card">
+        <h3>新建剧情事件</h3>
+        <div class="form-grid cols-2">
+          <label>事件 ID
+            <input v-model.trim="newEvent.id" placeholder="story_e2_ch01_xxx">
+          </label>
+          <label>标题
+            <input v-model="newEvent.title" placeholder="事件标题">
+          </label>
+          <label>分类
+            <select v-model="newEvent.category" @change="onNewCategoryChange">
+              <option v-for="c in meta.categories" :key="c.id" :value="c.id">{{ c.label }}</option>
+            </select>
+          </label>
+          <label>学段
+            <select v-model="newEvent.stage">
+              <option v-for="s in meta.stages" :key="s.id" :value="s.id">{{ s.label }}</option>
+            </select>
+          </label>
+        </div>
+        <p class="muted small">ID 只能使用小写字母、数字、下划线，以字母开头。创建后可在编辑器里继续填写；保存时写入 <code>content/events/&lt;id&gt;.json</code> 并登记到 <code>content/index.json</code>。</p>
+        <div v-if="newEventError" class="form-error">{{ newEventError }}</div>
+        <div class="modal-actions">
+          <button class="btn" @click="showNewDialog = false">取消</button>
+          <button class="btn primary" @click="createNewEvent">创建草稿</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== 全量校验弹窗 ===================== -->
+    <div v-if="validateAllOpen" class="modal-overlay" @click.self="validateAllOpen = false">
+      <div class="modal-card wide">
+        <h3>全量内容校验</h3>
+        <div v-if="validateAllLoading" class="muted">正在校验全部事件与个人线文本…</div>
+        <template v-else-if="validateAllResult">
+          <div class="validate-summary" :class="{ bad: validateAllResult.errors > 0 }">
+            <strong>{{ validateAllResult.ok ? '✓ 全部通过' : '✗ ' + validateAllResult.errors + ' 个错误' }}</strong>
+            <span> · {{ validateAllResult.totalEvents }} 个事件 · {{ validateAllResult.warnings }} 个提示</span>
+          </div>
+          <div v-if="validateAllResult.summaryIssues.length" class="va-section">
+            <h4>个人线文本</h4>
+            <ul class="issues">
+              <li v-for="(issue, idx) in validateAllResult.summaryIssues" :key="idx" :class="issue.level">
+                <span class="issue-level">{{ issue.level === 'error' ? '错误' : '提示' }}</span>
+                <code v-if="issue.path">{{ issue.path }}</code>
+                <span>{{ issue.message }}</span>
+              </li>
+            </ul>
+          </div>
+          <div v-if="validateAllResult.items.length" class="va-section">
+            <h4>有提示 / 错误的事件</h4>
+            <div v-for="item in validateAllResult.items" :key="item.eventId" class="va-item">
+              <button class="link-btn va-event" @click="openEventFromValidateAll(item.eventId)">
+                {{ item.title }}
+                <span class="muted">{{ item.eventId }}</span>
+                <span v-if="item.errors" class="err-count">{{ item.errors }} 错误</span>
+                <span v-if="item.warnings" class="warn-count">{{ item.warnings }} 提示</span>
+              </button>
+              <ul class="issues">
+                <li v-for="(issue, idx) in item.issues" :key="idx" :class="issue.level">
+                  <span class="issue-level">{{ issue.level === 'error' ? '错误' : '提示' }}</span>
+                  <code v-if="issue.path">{{ issue.path }}</code>
+                  <span>{{ issue.message }}</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div v-else class="muted">没有发现问题。</div>
+          <div v-if="validateAllResult.diagnostics && validateAllResult.diagnostics.orphans.length" class="muted small">
+            未在 index.json 登记的文件：{{ validateAllResult.diagnostics.orphans.join('、') }}
+          </div>
+        </template>
+        <div class="modal-actions">
+          <button class="btn" @click="validateAllOpen = false">关闭</button>
+        </div>
+      </div>
+    </div>
+
+    <datalist id="flag-suggestions">
+      <option v-for="f in suggestions.flags" :key="f" :value="f"></option>
+    </datalist>
+    <datalist id="strategy-suggestions">
+      <option v-for="id in suggestions.strategyIds" :key="id" :value="id"></option>
+    </datalist>
+    <datalist id="keepsake-suggestions">
+      <option v-for="id in suggestions.keepsakeIds" :key="id" :value="id"></option>
+    </datalist>
+    <datalist id="character-suggestions">
+      <option v-for="c in meta ? meta.classmates : []" :key="c.id" :value="c.id"></option>
+    </datalist>
+  </div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

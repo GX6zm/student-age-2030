@@ -1,0 +1,66 @@
+{
+  "id": "evt_high_ai_essay",
+  "title": "AI 润色作文被老师一眼看穿",
+  "stage": "high",
+  "sceneTag": "高二语文教研办公室",
+  "once": true,
+  "priority": 8,
+  "condition": {
+    "stage": "high",
+    "minTurn": 46,
+    "maxTurn": 56
+  },
+  "speakerId": "lin_zhixia",
+  "lines": [
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "语文老师把一叠周记拍在桌上，叹了口气：“全班有七个人都在写‘在时代的浪潮中锚定精神坐标’，一看就是同一个模型生成的空话。”"
+    },
+    {
+      "speakerId": "lin_zhixia",
+      "speakerName": "林知夏",
+      "mood": "normal",
+      "text": "幸好咱们写的都是真事！不过话说回来，你最近有用 AI 帮忙改结构吗？"
+    }
+  ],
+  "choices": [
+    {
+      "id": "essay_authentic",
+      "label": "坚持自己动笔，只让 AI 挑病句不代写观点",
+      "hint": "语文 +6，自律 +4，清除部分虚假掌握度",
+      "resultText": "老师在你的作文本上用红笔划出一行波浪线：“只有真实的观察才有打动阅卷人的力量。”",
+      "effects": {
+        "mastery": {
+          "chinese": 6
+        },
+        "stats": {
+          "discipline": 4,
+          "tech": 2
+        },
+        "inflated": -4,
+        "affinity": {
+          "lin_zhixia": 7
+        }
+      }
+    },
+    {
+      "id": "essay_critique",
+      "label": "和同学一起给 AI 作文做“假大空词汇大扫除”",
+      "hint": "信息素养 +4，语文 +4，情商 +3",
+      "resultText": "你们把 AI 常见的排比套话总结成避坑清单贴在黑板报，全班笑翻。",
+      "effects": {
+        "mastery": {
+          "chinese": 4
+        },
+        "stats": {
+          "tech": 4,
+          "eq": 9
+        },
+        "vitals": {
+          "mood": 6
+        }
+      }
+    }
+  ]
+}

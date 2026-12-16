@@ -1,0 +1,120 @@
+{
+  "id": "story_e1_ch06_piano",
+  "title": "第六章　阁楼上的旧电子琴",
+  "stage": "elementary",
+  "sceneTag": "老街 · 琴行门口",
+  "once": true,
+  "priority": 80,
+  "condition": {
+    "stage": "elementary",
+    "minTurn": 8,
+    "maxTurn": 10
+  },
+  "unlockHint": "小学四年级 · 蝉声刚起时的旧琴行",
+  "speakerId": "narrator",
+  "lines": [
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "scene": "老街 · 琴行门口",
+      "text": "蝉声刚起的时候，爸爸让我往老商业街的琴行送两箱矿泉水。琴行夹在裁缝铺和五金店中间，招牌掉了漆，玻璃门上贴着「钢琴·电子琴·调音」。"
+    },
+    {
+      "speakerId": "dad",
+      "speakerName": "周建国",
+      "text": "水放柜台旁边，别乱摸人家的琴。摸坏了，咱们小卖部赔不起。"
+    },
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "scene": "琴行 · 一楼柜台",
+      "text": "柜台后面的老板娘正在算账，头也没抬，指了指阁楼的方向。"
+    },
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "「放楼梯底下就行。上面在调音，别上去。」"
+    },
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "scene": "阁楼 · 楼梯口",
+      "text": "阁楼有窄窄的木楼梯，踩上去会响。我抱着最后一箱水往上走，听见一段很轻的琴声——不是调音，是有人在弹一首曲子，弹到一半停了，又从头来。"
+    },
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "楼梯口堆着旧琴谱。一个侧着麻花辫的女生坐在旧电子琴前，右手腕上套着一根黑发圈，指尖停在琴键上。"
+    },
+    {
+      "speakerId": "heroine_5",
+      "speakerName": "温宁",
+      "mood": "shock",
+      "text": "（猛地合上琴盖）谁？"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "text": "送水的。（把箱子放下）你弹得挺好的。"
+    },
+    {
+      "speakerId": "heroine_5",
+      "speakerName": "温宁",
+      "mood": "normal",
+      "text": "（声音压得很低）别大声说话。楼下王阿姨听见我偷练新曲子，又要催我背谱。"
+    },
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "她从琴凳底下摸出一根绿豆冰棍递给我，自己也剥了一根。她说这架琴是琴行的旧样机，她妈同意她弹，可只有没人的时候她才敢弹。"
+    },
+    {
+      "speakerId": "heroine_5",
+      "speakerName": "温宁",
+      "mood": "normal",
+      "text": "这首叫《夏夜》。我练了两个月，最后一段总弹错。"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "text": "那你弹给我听。我下次还来送水。"
+    },
+    {
+      "speakerId": "heroine_5",
+      "speakerName": "温宁",
+      "mood": "happy",
+      "text": "（笑了一下）两根冰棍，换一首没弹完的曲子。你别说出去。"
+    }
+  ],
+  "choices": [
+    {
+      "id": "ch06_keep_secret",
+      "label": "答应保密，还跟她约好每天送完水在楼梯口听一遍",
+      "hint": "温宁好感 +7，心情 +5",
+      "resultText": "那之后的每个傍晚，我把水搬上阁楼，她弹一段，停下来问我「这里快了吗」。我听不出快慢，只会说「再弹一遍」。她就真的再弹一遍。",
+      "effects": {
+        "affinity": {
+          "heroine_5": 7
+        },
+        "vitals": {
+          "mood": 5
+        }
+      }
+    },
+    {
+      "id": "ch06_tell_her_mom",
+      "label": "劝她跟妈妈说清楚，喜欢弹琴就正大光明地练",
+      "hint": "温宁好感 +3，情商 +2，抗压 +2",
+      "resultText": "她想了很久，把琴盖轻轻打开。后来她妈在楼下喊她吃饭，她没合盖，就那么弹到楼下喊第三遍。",
+      "effects": {
+        "affinity": {
+          "heroine_5": 3
+        },
+        "stats": {
+          "eq": 2,
+          "grit": 2
+        }
+      }
+    }
+  ]
+}

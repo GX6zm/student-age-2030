@@ -1,0 +1,105 @@
+{
+  "id": "route_su_2",
+  "title": "苏晚晴 · 辩论后台",
+  "stage": "high",
+  "sceneTag": "辩论赛候场区",
+  "once": true,
+  "priority": 30,
+  "routeCharacterId": "su_wanqing",
+  "routeChapter": 2,
+  "unlockHint": "高中第 45 回合起 · 好感 ≥ 70",
+  "condition": {
+    "stage": "high",
+    "minTurn": 45,
+    "minAffinity": {
+      "su_wanqing": 65
+    }
+  },
+  "speakerId": "su_wanqing",
+  "lines": [
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "市级英语与跨学科辩论半决赛开赛前二十分钟，原本担任攻辩的同学突发高烧送医。后台候场室瞬间凝固成一片冷空气。"
+    },
+    {
+      "speakerId": "su_wanqing",
+      "speakerName": "苏晚晴",
+      "mood": "tired",
+      "text": "……只剩十五分钟重新拆立论框架。原本准备的数据接口全在三辩手里的提词板上，我一个人覆盖不了自由辩全部攻防。"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "mood": "determined",
+      "text": "提纲给我看三分钟！我最近政史和英文综述背得熟，替补上去帮你把数据案例全兜住，你专心打核心立论！"
+    },
+    {
+      "speakerId": "su_wanqing",
+      "speakerName": "苏晚晴",
+      "mood": "shock",
+      "text": "可是这辩题是“生成式 AI 时代的公共教育公平性”，对方还是去年的冠亚军名校……你真的不紧张吗？"
+    },
+    {
+      "speakerId": "su_wanqing",
+      "speakerName": "苏晚晴",
+      "mood": "determined",
+      "text": "……算了，看你眼神我就稳了。来吧，我们现在只靠彼此把这轮反驳逻辑咬死！"
+    }
+  ],
+  "choices": [
+    {
+      "id": "su_2_debate",
+      "label": "“别怕！我负责抛真实乡村课堂调研反例，你负责一锤定音总结陈词。”",
+      "hint": "好感 +14 · 英语/政治 +4 · 思维 +4",
+      "resultText": "十五分钟临阵配合竟打出了全场最漂亮的一记反杀。走下台时苏晚晴难得失态地握紧了你的笔：“刚刚那句临场反问太绝了！”",
+      "effects": {
+        "affinity": {
+          "su_wanqing": 14
+        },
+        "mastery": {
+          "english": 4,
+          "politics": 4
+        },
+        "stats": {
+          "logic": 12,
+          "eq": 9
+        },
+        "vitals": {
+          "mood": 10
+        },
+        "setRouteStage": {
+          "classmateId": "su_wanqing",
+          "stage": 2
+        }
+      }
+    },
+    {
+      "id": "su_2_calm",
+      "label": "“深呼吸，哪怕今天输半步也不算失败，先把你想表达的立场讲出来。”",
+      "hint": "好感 +12 · 政治/历史 +3 · 压力 -8",
+      "resultText": "卸下必须完美的包袱后，苏晚晴在场上发挥得从容笃定，赛后特意向你分享了一直不敢告诉别人的真实想法。",
+      "effects": {
+        "affinity": {
+          "su_wanqing": 25
+        },
+        "mastery": {
+          "politics": 3,
+          "history": 3
+        },
+        "stats": {
+          "grit": 3,
+          "eq": 12
+        },
+        "vitals": {
+          "stress": -8,
+          "mood": 10
+        },
+        "setRouteStage": {
+          "classmateId": "su_wanqing",
+          "stage": 2
+        }
+      }
+    }
+  ]
+}

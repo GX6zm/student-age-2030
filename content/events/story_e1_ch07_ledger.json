@@ -1,0 +1,112 @@
+{
+  "id": "story_e1_ch07_ledger",
+  "title": "第七章　少了一箱货的账本",
+  "stage": "elementary",
+  "sceneTag": "小卖部 · 后门",
+  "once": true,
+  "priority": 90,
+  "condition": {
+    "exactTurn": 10
+  },
+  "speakerId": "narrator",
+  "lines": [
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "scene": "小卖部 · 后门",
+      "text": "五年级下学期的四月，爸爸进的一批饮料到了。纸箱从三轮车上搬下来，最底下那箱一掀开，纸壳软得像泡过水，瓶身上一层白雾。"
+    },
+    {
+      "speakerId": "dad",
+      "speakerName": "周建国",
+      "text": "（蹲下去摸箱底）受潮了。这箱不能卖。"
+    },
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "送货的人在门口抽烟，说路上淋了雨，不关他的事。"
+    },
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "scene": "小卖部 · 收银台",
+      "text": "爸爸把手里的账本合上，又翻开，指着一行数字，声音低下去，最后在柜台上拍了一巴掌。"
+    },
+    {
+      "speakerId": "dad",
+      "speakerName": "周建国",
+      "text": "少一箱货，就少一份钱。这钱不是天上掉下来的，是一包辣条一包辣条挣的。"
+    },
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "妈妈把零钱袋放在他手边，没说话，转身去把卷帘门往下拉了半截。"
+    },
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "scene": "教室 · 英语课",
+      "text": "第二天英语课，阅读题突然多出整页生词。我一行一行查，查到一半，听见前排两个女生压着声音说话。"
+    },
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "「……林知夏要转学去市里了，她爸在市里找了工作。」"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "text": "（笔尖停在「move」这个词上，很久没动）"
+    },
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "scene": "河堤 · 傍晚",
+      "text": "放学我绕到河堤。爸爸坐在石墩上，手里一瓶绿豆水，脚边放着那本账本，封皮磨白了。"
+    },
+    {
+      "speakerId": "dad",
+      "speakerName": "周建国",
+      "text": "（把水递过来）账本上少一箱货，比少一百块钱还难受。钱能再挣，账错了，就再也不敢信自己。"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "text": "（接过水）爸，林知夏要转学的事，你知道吗？"
+    },
+    {
+      "speakerId": "dad",
+      "speakerName": "周建国",
+      "text": "（沉默了一会儿）知道。她妈昨天来买盐，说了。"
+    }
+  ],
+  "choices": [
+    {
+      "id": "ch07_help_ledger",
+      "label": "帮爸爸把受潮的货一瓶瓶擦干，再一箱一箱盘账",
+      "hint": "亲子关系 +5，抗压 +2，智力 +1",
+      "resultText": "我们爷俩蹲在后门擦到天黑，把账本上每一笔都对了一遍。最后爸爸在「损耗」那栏写下两瓶，笔尖压得很重。",
+      "effects": {
+        "parentBond": 5,
+        "stats": {
+          "grit": 2,
+          "logic": 1
+        }
+      }
+    },
+    {
+      "id": "ch07_ask_zhixia",
+      "label": "第二天一早就去问林知夏，是不是真的要走",
+      "hint": "林知夏好感 +6，情商 +2",
+      "resultText": "她正在擦黑板，粉笔灰落在袖口上。听完只说了两个字：「还没定。」然后把黑板擦在槽沿上磕了三下，比平时重。",
+      "effects": {
+        "affinity": {
+          "lin_zhixia": 6
+        },
+        "stats": {
+          "eq": 2
+        }
+      }
+    }
+  ]
+}

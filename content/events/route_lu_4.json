@@ -1,0 +1,109 @@
+{
+  "id": "route_lu_4",
+  "title": "陆沉舟 · 坐标原点",
+  "stage": "high",
+  "sceneTag": "阅览室窗边",
+  "once": true,
+  "priority": 30,
+  "routeCharacterId": "lu_chenzhou",
+  "routeChapter": 4,
+  "unlockHint": "高中第 56 回合起 · 好感 ≥ 220",
+  "condition": {
+    "stage": "high",
+    "minTurn": 56,
+    "minAffinity": {
+      "lu_chenzhou": 220
+    }
+  },
+  "speakerId": "lu_chenzhou",
+  "lines": [
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "高二下学期自习室闭馆音乐响起，大家纷纷收拾书包离开。陆沉舟却突然按住你正准备放进包里的物理模拟卷，指着背面最右下角的一块空白。"
+    },
+    {
+      "speakerId": "lu_chenzhou",
+      "speakerName": "陆沉舟",
+      "mood": "normal",
+      "text": "我习惯给高三做风险预测：强基保底、裸分冲刺、专业梯度，每个变量都能算出最优选。"
+    },
+    {
+      "speakerId": "lu_chenzhou",
+      "speakerName": "陆沉舟",
+      "mood": "determined",
+      "text": "不过无论最后咱们报哪两座城市，我还是想拉你做一辈子的双核研发搭档——咱们以后一起搞个开源项目，或者并肩冲同一片学术圈。"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "mood": "happy",
+      "text": "少来了，你就是怕以后熬夜调参没人替你写技术文档吧？"
+    },
+    {
+      "speakerId": "lu_chenzhou",
+      "speakerName": "陆沉舟",
+      "mood": "happy",
+      "text": "被你看穿了。走吧兄弟，先约定好高三怎么把第一轮模考彻底打穿！"
+    }
+  ],
+  "choices": [
+    {
+      "id": "lu_4_bestie",
+      "label": "“咱们是史上最强双核学术搭档，去各自最闪光的地方顶峰相见！”",
+      "hint": "挚友线确认 · 好感 +10 · 数学/物理 +3",
+      "resultText": "陆沉舟释然地笑了，把黑笔在指间转了半圈：“也是，双核并行确实是最优架构。谁都不许掉队。”",
+      "effects": {
+        "affinity": {
+          "lu_chenzhou": 10
+        },
+        "mastery": {
+          "math": 3,
+          "physics": 3
+        },
+        "stats": {
+          "logic": 12,
+          "grit": 3
+        },
+        "vitals": {
+          "mood": 10
+        },
+        "setRelationMode": {
+          "classmateId": "lu_chenzhou",
+          "mode": "bestie"
+        },
+        "setRouteStage": {
+          "classmateId": "lu_chenzhou",
+          "stage": 4
+        }
+      }
+    },
+    {
+      "id": "lu_4_pragmatic",
+      "label": "“先拿下高三一模前十，让分数替我们决定最好的城市坐标！”",
+      "hint": "挚友并行 · 数/物 +4 · 自律 +3 · 好感 +6",
+      "resultText": "陆沉舟点点头：“务实。那明天开始高强度互批压轴题，谁错了就请喝美式。”",
+      "effects": {
+        "affinity": {
+          "lu_chenzhou": 6
+        },
+        "mastery": {
+          "math": 4,
+          "physics": 4
+        },
+        "stats": {
+          "discipline": 3,
+          "logic": 9
+        },
+        "setRelationMode": {
+          "classmateId": "lu_chenzhou",
+          "mode": "bestie"
+        },
+        "setRouteStage": {
+          "classmateId": "lu_chenzhou",
+          "stage": 4
+        }
+      }
+    }
+  ]
+}

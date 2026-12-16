@@ -1,0 +1,39 @@
+{
+  "id": "evt_high_burnout_care",
+  "title": "班主任与家长的深夜谈心",
+  "stage": "high",
+  "sceneTag": "家里客厅灯光下",
+  "once": true,
+  "priority": 8,
+  "condition": {
+    "stage": "high",
+    "minStress": 78
+  },
+  "speakerId": "narrator",
+  "lines": [
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "连续的高压让你黑眼圈明显，父母端来一碗热汤，轻声说：“分数固然重要，但你健康快乐地走完高中才是最重要的。”"
+    }
+  ],
+  "choices": [
+    {
+      "id": "burnout_rest",
+      "label": "听劝减压，喝完热汤休息半晚调整节奏",
+      "hint": "压力 -24，体魄 +8，心情 +12",
+      "resultText": "绷到极限的弦松下来一点，思维反而重新清晰起来。",
+      "effects": {
+        "vitals": {
+          "stress": -24,
+          "health": 8,
+          "mood": 12,
+          "energy": 14
+        },
+        "stats": {
+          "grit": 3
+        }
+      }
+    }
+  ]
+}

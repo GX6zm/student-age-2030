@@ -1,0 +1,60 @@
+{
+  "id": "evt_mid_ai_temptation",
+  "title": "AI 搜题器的甜头与陷阱",
+  "stage": "middle",
+  "sceneTag": "周末书桌 · 手机屏幕微光",
+  "once": true,
+  "priority": 10,
+  "condition": {
+    "exactTurn": 19
+  },
+  "speakerId": "narrator",
+  "lines": [
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "初二起班里流行用大模型和拍照搜题 App 对付堆积如山的周末卷子。只要对着题目一拍，三秒钟就能生成工整解析。"
+    },
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "陆沉舟在消息里提醒你：“别直接抄步骤，这些工具经常一本正经地算错系数。”"
+    }
+  ],
+  "choices": [
+    {
+      "id": "ai_use_smart",
+      "label": "只用来核对思路和反问“为什么这里不能这么做”",
+      "hint": "信息素养 +5，自律 +4，解锁策略卡【AI 深度拆题】",
+      "resultText": "你摸索出用 AI 当免费助教的正确打开方式，思维速度明显提升。",
+      "effects": {
+        "stats": {
+          "tech": 5,
+          "discipline": 4,
+          "logic": 6
+        },
+        "mastery": {
+          "math": 3,
+          "physics": 3
+        },
+        "unlockStrategyId": "ai_deep_dive",
+        "setFlag": "unlocked_ai_cards"
+      }
+    },
+    {
+      "id": "ai_copy_fast",
+      "label": "作业实在太多了，先拍下来抄完赶紧去打游戏",
+      "hint": "压力 -12，心情 +10，解锁【拍照搜题快捷键】但累积 10 点水分！",
+      "resultText": "十分钟搞定两张卷子确实爽，但合上作业本时总觉得心里空落落的……",
+      "effects": {
+        "vitals": {
+          "stress": -12,
+          "mood": 10
+        },
+        "inflated": 10,
+        "unlockStrategyId": "photo_search",
+        "setFlag": "unlocked_ai_cards"
+      }
+    }
+  ]
+}

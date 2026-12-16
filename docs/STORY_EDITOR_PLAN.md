@@ -1,6 +1,6 @@
 # 剧情编辑器 · 规划（先写方案，不动代码）
 
-> 状态：**规划稿**，不含实现。目标读者是接下来要动手的人（或 Gemini）。
+> 状态：**已实现（2026-12-16）**。实现说明与相对本规划的调整见第 9 节；正文保留为原始规划。
 > 代码基线：v0.3.3（`5008103`）。
 
 ---
@@ -236,3 +236,21 @@ tools/story-editor/
 3. 点"预览"能在 3 秒内看到这段剧情在 VN 弹窗里的实际样子。
 4. 现有 59 条事件（19 主线 + 40 个人线）全部导出后，`npm run typecheck` 与 `npm run test` 仍为 0 错。
 5. 编辑器目录不出现在 `dist/` 里，`npm run build` 体积不变。
+
+---
+
+## 9. 实现状态与调整（2026-12-16）
+
+已按方案 C 落地到 `tools/story-editor/`，并全部接入 `content/` 单一真源：
+
+- **数据迁移**：`content/events/*.json` 共 **68 个事件**（19 日常 + 9 主线 + 40 个人线）；`content/index.json` 记录分类排序；新增 `content/route-summaries.json` 保存 8 位角色的卷首与后日谈文本。`src/data/events.ts` / `storyMain.ts` / `characterRoutes.ts` 改为从 `content/` 读取（`src/data/contentEvents.ts` 通过 `import.meta.glob` 加载并分类）。
+- **服务端**：`server.mjs` 仅使用 Node 内置模块，绑定 `127.0.0.1:4600`（`STORY_EDITOR_PORT` 可覆盖），提供读取、保存、删除、校验、全量校验与个人线文本保存接口；保存前校验失败不写盘，写入前备份旧版本到 `content/.backups/`（每项保留最近 10 份），写入后回读比对确认内容一致。
+- **校验**：没有引入 zod，`validate.mjs` 用原生 JS 实现与 `EventDef` / `ConditionSpec` / `EventEffects` 对齐的规则（ID 唯一与格式、说话人白名单、个人线章节 1–5 且两字段成对、location/stage/属性/学科/角色枚举、effects 白名单与嵌套字段、条件字段与 flag 一致性警告、主线单句 ≤92 字为错误等），供服务端、CLI 与 `node:test` 共用。
+- **前端**：`ui/` 为零构建 Vue 3 页面，直接复用 `node_modules/vue/dist/vue.esm-browser.prod.js`；不新增任何 npm 依赖。除 M0–M3 的计划功能外，还实现了：
+  - JSON 源码模式与应用到表单；
+  - 左侧按分类/学段/角色/地点筛选，搜索覆盖台词/选项/flag；
+  - 个人线卷首与后日谈文本编辑页签；
+  - 内置 VN 风格预览（复用项目背景图与立绘资源，但不依赖 5173 的 dev server 或 iframe）；
+  - 自动校验（输入后 0.9s 防抖）、未保存提醒、`Ctrl+S`、另存为副本与丢弃草稿。
+- **命令**：`npm run editor`（启动）、`npm run editor:validate`（全量校验 CLI）、`npm run editor:test`（校验器测试）。
+- **验收**：手工/脚本验证了错误 `speakerId`、未知 `effects.foo`、`routeChapter=6` 均被 400 拦截且不破坏旧文件；新建、更新（生成备份）、删除、索引更新正常；无头 Chrome 验证了列表、主线章节载入、预览推进、JSON 视图、全量校验、个人线文本与新建保存流程。

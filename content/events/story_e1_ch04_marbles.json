@@ -1,0 +1,138 @@
+{
+  "id": "story_e1_ch04_marbles",
+  "title": "第四章　玻璃罐里的彩色弹珠",
+  "stage": "elementary",
+  "sceneTag": "老街 · 小卖部屋檐下",
+  "once": true,
+  "priority": 95,
+  "condition": {
+    "stage": "elementary",
+    "minTurn": 7,
+    "maxTurn": 8
+  },
+  "unlockHint": "小学四年级 · 老街的一场大雨",
+  "speakerId": "narrator",
+  "lines": [
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "scene": "老街 · 小卖部屋檐下",
+      "text": "四年级开学后的第三场雨，把午休困在老街。雨从瓦檐连成线，货箱堆到了走廊，最上头那箱可乐的纸壳已经泡软。"
+    },
+    {
+      "speakerId": "chen_ran",
+      "speakerName": "陈燃",
+      "mood": "happy",
+      "text": "（把书包顶在头上冲进来，橙色发带全湿了）下暴雨怎么了？雨停了操场积水刚好拿来练滑步！"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "text": "（递毛巾）你要滑到小卖部门口来？"
+    },
+    {
+      "speakerId": "chen_ran",
+      "speakerName": "陈燃",
+      "text": "不。我们来打阵地战。（把书包倒过来，一把玻璃弹珠哗啦铺在纸箱上）"
+    },
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "弹珠在昏暗里泛着彩色的光，一颗颗被雨水洗过。他掏出两块硬纸板，用美工刀削出盾牌的边。"
+    },
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "scene": "小卖部走廊 · 货箱阵地",
+      "text": "规则三局两胜：谁把弹珠打过中线算赢。我蹲在纸箱后头当守方，他把盾牌斜着一支，专挡我打过去的珠子。"
+    },
+    {
+      "speakerId": "chen_ran",
+      "speakerName": "陈燃",
+      "mood": "happy",
+      "text": "守住！等你爸回来看到少了一箱可乐，你就完了！"
+    },
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "他的珠子又准又狠，一颗弹在我手背上，凉。第三局结束时我输得只剩三颗。"
+    },
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "scene": "屋檐下 · 雨停",
+      "text": "雨小下去，屋檐不再连成线。陈燃把罐子倒过来，最亮的那颗滚到我脚边——玻璃里嵌着一小片金色的箔。"
+    },
+    {
+      "speakerId": "chen_ran",
+      "speakerName": "陈燃",
+      "text": "这个给你。输了的人拿最亮的，下回才好翻本。"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "text": "（捏着那颗弹珠）你不怕我再输？"
+    },
+    {
+      "speakerId": "chen_ran",
+      "speakerName": "陈燃",
+      "mood": "happy",
+      "text": "怕什么。输赢是弹珠的事，朋友是朋友的事。"
+    },
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "scene": "小卖部 · 柜台后",
+      "text": "傍晚爸爸盘货，拎起那箱泡软的纸箱看了很久，然后蹲下来数瓶盖。"
+    },
+    {
+      "speakerId": "dad",
+      "speakerName": "周建国",
+      "text": "（把老花镜往上推到额头）这一箱少了两瓶。"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "text": "……打阵地战打掉的两瓶。爸，陈燃说弹珠可以抵。"
+    },
+    {
+      "speakerId": "dad",
+      "speakerName": "周建国",
+      "text": "弹珠抵不了账，但能抵一顿骂。下次叫他别在货箱上打。（把两瓶可乐摆回货架）"
+    }
+  ],
+  "choices": [
+    {
+      "id": "ch04_return_brightest",
+      "label": "把那颗最亮的弹珠收好，第二天还给他，说「朋友是朋友的事」",
+      "hint": "陈燃好感 +8，情商 +2",
+      "resultText": "陈燃愣了愣，把弹珠又塞回来一半：「一人一半。下回我带盾牌，你带可乐。」从那以后他的弹珠罐一直放在我家柜台底下。",
+      "effects": {
+        "affinity": {
+          "chen_ran": 8
+        },
+        "stats": {
+          "eq": 2
+        },
+        "vitals": {
+          "mood": 3
+        }
+      }
+    },
+    {
+      "id": "ch04_buy_soda",
+      "label": "收下弹珠，第二天请他喝两瓶汽水当赔礼",
+      "hint": "零花钱 −2，陈燃好感 +5，心情 +4",
+      "resultText": "他把汽水吸得咕噜响，说这是「赔罪汽水」，喝一瓶算一瓶。喝完把空瓶往我柜台上一放：「记账上，以后还你。」",
+      "effects": {
+        "money": -2,
+        "affinity": {
+          "chen_ran": 5
+        },
+        "vitals": {
+          "mood": 4
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "id": "evt_elem_watch_bump",
+  "title": "电话手表碰一碰",
+  "stage": "elementary",
+  "sceneTag": "校门口梧桐树下",
+  "once": true,
+  "priority": 10,
+  "condition": {
+    "exactTurn": 2
+  },
+  "speakerId": "lin_zhixia",
+  "lines": [
+    {
+      "speakerId": "lin_zhixia",
+      "speakerName": "林知夏",
+      "mood": "happy",
+      "text": "快看快看！我新换的粉橘色表带！赶紧把你手表凑过来碰一碰，我要抢你的好友榜第一名！"
+    },
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "“滴”的一声脆响，两个电话手表完成了好友绑定。从这天起，放学后的步数比拼和听写打卡都有了第一个搭档。"
+    }
+  ],
+  "choices": [
+    {
+      "id": "bump_compete",
+      "label": "“以后谁步数和听写拿第一，谁当老大！”",
+      "hint": "语文/体育起步，发小好感 +10",
+      "resultText": "林知夏笑着伸出小拇指跟你拉钩，你们约定一路比到小学毕业。",
+      "effects": {
+        "affinity": {
+          "lin_zhixia": 10
+        },
+        "stats": {
+          "grit": 3,
+          "eq": 6
+        },
+        "mastery": {
+          "chinese": 3
+        },
+        "vitals": {
+          "mood": 8
+        }
+      }
+    },
+    {
+      "id": "bump_share",
+      "label": "“顺便建个群，以后忘带作业能语音问一下。”",
+      "hint": "信息素养 +3，自律 +3",
+      "resultText": "你们很快摸索出用语音条互相提醒作业的默契，少挨了好几次老师批评。",
+      "effects": {
+        "affinity": {
+          "lin_zhixia": 8
+        },
+        "stats": {
+          "discipline": 3,
+          "tech": 3
+        },
+        "mastery": {
+          "math": 2,
+          "english": 2
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "id": "route_su_1",
+  "title": "苏晚晴 · 笔记模板",
+  "stage": "high",
+  "sceneTag": "第二自习室",
+  "once": true,
+  "priority": 30,
+  "routeCharacterId": "su_wanqing",
+  "routeChapter": 1,
+  "unlockHint": "高中第 38 回合起 · 好感 ≥ 25",
+  "condition": {
+    "stage": "high",
+    "minTurn": 38,
+    "minAffinity": {
+      "su_wanqing": 25
+    }
+  },
+  "speakerId": "su_wanqing",
+  "lines": [
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "新学期转来的苏晚晴总把长发披在肩侧，回答英语和政史问题条理清晰得像答辩汇报，平时却很少主动加入班里的大呼小叫。"
+    },
+    {
+      "speakerId": "su_wanqing",
+      "speakerName": "苏晚晴",
+      "mood": "normal",
+      "text": "打扰一下，我看你已经连续把同一组长难句错题手抄了三遍……其实问题出在关系从句修饰对象误判，不光靠重复抄写。"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "mood": "normal",
+      "text": "确实，每次自己觉得看懂了中文译文，合上答案再做完形填空照样丢分。"
+    },
+    {
+      "speakerId": "su_wanqing",
+      "speakerName": "苏晚晴",
+      "mood": "determined",
+      "text": "这是我搭的“三步错误归因卡片”。先标注命题陷阱，再要求自己写一句话反例——至于 AI 提示词，只用它生成同结构对照例句，绝不直接要标准答案。"
+    },
+    {
+      "speakerId": "su_wanqing",
+      "speakerName": "苏晚晴",
+      "mood": "happy",
+      "text": "如果你不嫌麻烦，我们可以互相交换错题卡片。对刚转学来的我来说，有这样认真对题的同学其实挺难得的。"
+    }
+  ],
+  "choices": [
+    {
+      "id": "su_1_template",
+      "label": "“求之不得！今晚我就按你这套归因模板把英语错题重洗一遍。”",
+      "hint": "好感 +12 · 英语 +4 · 信息素养 +4",
+      "resultText": "苏晚晴眼里闪过一丝不易察觉的欣喜，工整地在模板第一页附上了三套精选英文新闻摘录。",
+      "effects": {
+        "affinity": {
+          "su_wanqing": 25
+        },
+        "mastery": {
+          "english": 4
+        },
+        "stats": {
+          "tech": 4,
+          "logic": 9
+        },
+        "setRouteStage": {
+          "classmateId": "su_wanqing",
+          "stage": 1
+        }
+      }
+    },
+    {
+      "id": "su_1_welcome",
+      "label": "“谢谢模板！顺便带你熟悉下学校周边最好吃又安静的自习书吧。”",
+      "hint": "好感 +12 · 英语 +2 · 情商 +4 · 心情 +8",
+      "resultText": "苏晚晴礼貌却真诚地微笑起来：“好啊，那周末请你指路，我带我最喜欢的那套思考笔记本。”",
+      "effects": {
+        "affinity": {
+          "su_wanqing": 25
+        },
+        "mastery": {
+          "english": 2
+        },
+        "stats": {
+          "eq": 12,
+          "tech": 2
+        },
+        "vitals": {
+          "mood": 8
+        },
+        "setRouteStage": {
+          "classmateId": "su_wanqing",
+          "stage": 1
+        }
+      }
+    }
+  ]
+}

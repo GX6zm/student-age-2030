@@ -1,0 +1,43 @@
+{
+  "id": "evt_high_gaokao_eve",
+  "title": "高考前夜的最后一条消息",
+  "stage": "high",
+  "sceneTag": "六月夏夜的书桌旁",
+  "once": true,
+  "priority": 10,
+  "condition": {
+    "exactTurn": 77
+  },
+  "speakerId": "lin_zhixia",
+  "lines": [
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "准考证、2B 铅笔、透明文件袋都已经摆在桌角。手机屏幕亮起，同学群和发小发来最后一声晚安。"
+    },
+    {
+      "speakerId": "lin_zhixia",
+      "speakerName": "林知夏",
+      "mood": "happy",
+      "text": "十二年啦！从电话手表碰到现在，明天进考场前深呼吸三下，平时会的一定全对，不会的也能蒙对！"
+    }
+  ],
+  "choices": [
+    {
+      "id": "eve_sleep_early",
+      "label": "回一句“明天见”，把手机调成静音十点准时睡觉",
+      "hint": "精力回满倾向，压力 -15，状态拉满迎接高考",
+      "resultText": "一夜无梦，醒来时阳光刚好落在书桌准考证上。",
+      "effects": {
+        "vitals": {
+          "energy": 25,
+          "stress": -15,
+          "mood": 12
+        },
+        "affinity": {
+          "lin_zhixia": 6
+        }
+      }
+    }
+  ]
+}

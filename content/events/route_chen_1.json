@@ -1,0 +1,104 @@
+{
+  "id": "route_chen_1",
+  "title": "陈燃 · 最后400米",
+  "stage": "middle",
+  "sceneTag": "塑胶跑道",
+  "once": true,
+  "priority": 30,
+  "routeCharacterId": "chen_ran",
+  "routeChapter": 1,
+  "unlockHint": "初中第 15 回合起 · 好感 ≥ 25",
+  "condition": {
+    "stage": "middle",
+    "minTurn": 15,
+    "minAffinity": {
+      "chen_ran": 25
+    }
+  },
+  "speakerId": "chen_ran",
+  "lines": [
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "初一第一次体能摸底 1000 米/800 米测试刚跑过第二圈，你小腿开始发沉、喉咙里一股铁锈味，速度眼看着掉了下来。"
+    },
+    {
+      "speakerId": "chen_ran",
+      "speakerName": "陈燃",
+      "mood": "determined",
+      "text": "喂喂！{bro}，别低头看脚尖，会岔气的！把步频拉起来，盯着我肩膀后面跟稳！"
+    },
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "刚轻松交卷完的陈燃居然折返回跑道外侧，一路倒退着挥舞校服袖子给你掐秒喊节奏：“三步一呼、两步一吸，最后半圈我喊冲你再冲！”"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "mood": "tired",
+      "text": "呼……你这家伙平时打球不累吗，跑完自己那组还能跟着喊这么响……"
+    },
+    {
+      "speakerId": "chen_ran",
+      "speakerName": "陈燃",
+      "mood": "happy",
+      "text": "嘿嘿，全靠平时在社团跑出来的肺活量！走，最后一百米咬牙压线，我给你算过了肯定比上次快十秒！"
+    }
+  ],
+  "choices": [
+    {
+      "id": "chen_1_sprint",
+      "label": "“拼了！最后一百米我跟你一块加速冲线！”",
+      "hint": "好感 +12 · 体育 +5 · 毅力 +3",
+      "resultText": "冲过终点线的瞬间你顺势靠在双杠上大笑，陈燃甩过来一瓶常温矿泉水，顺手把你写进了跑步搭子名单。",
+      "effects": {
+        "affinity": {
+          "chen_ran": 25
+        },
+        "mastery": {
+          "pe": 5
+        },
+        "stats": {
+          "grit": 3,
+          "eq": 6
+        },
+        "vitals": {
+          "mood": 8
+        },
+        "grantKeepsake": "ks_wristband_ran",
+        "setRouteStage": {
+          "classmateId": "chen_ran",
+          "stage": 1
+        }
+      }
+    },
+    {
+      "id": "chen_1_pacing",
+      "label": "“谢了哥们！明天也教教我怎么分配长跑体能。”",
+      "hint": "好感 +10 · 体育 +3 · 心情 +8 · 压力 -5",
+      "resultText": "陈燃拍拍胸脯一口答应下来，还热心地拉你放学后去打半小时投篮放松。",
+      "effects": {
+        "affinity": {
+          "chen_ran": 10
+        },
+        "mastery": {
+          "pe": 3
+        },
+        "stats": {
+          "eq": 9,
+          "grit": 2
+        },
+        "vitals": {
+          "mood": 8,
+          "stress": -5
+        },
+        "grantKeepsake": "ks_wristband_ran",
+        "setRouteStage": {
+          "classmateId": "chen_ran",
+          "stage": 1
+        }
+      }
+    }
+  ]
+}

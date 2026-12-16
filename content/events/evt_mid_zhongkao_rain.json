@@ -1,0 +1,60 @@
+{
+  "id": "evt_mid_zhongkao_rain",
+  "title": "初三百日誓师与雨天耐力跑",
+  "stage": "middle",
+  "sceneTag": "初三操场红白跑道",
+  "once": true,
+  "priority": 9,
+  "condition": {
+    "exactTurn": 32
+  },
+  "speakerId": "chen_ran",
+  "lines": [
+    {
+      "speakerId": "chen_ran",
+      "speakerName": "陈燃",
+      "mood": "determined",
+      "text": "最后冲刺啦！体育中考 60 分也是实打实的中考分数，可不能在最后一圈掉链子。跟紧我的步频！"
+    }
+  ],
+  "choices": [
+    {
+      "id": "pe_push",
+      "label": "咬牙咬住最后一圈冲刺线",
+      "hint": "体育 +10，体魄 +8，抗压 +5",
+      "resultText": "冲过终点扶着膝盖大口喘气时，你第一次真切感受到自己能扛住高压。",
+      "effects": {
+        "mastery": {
+          "pe": 10
+        },
+        "vitals": {
+          "health": 8,
+          "energy": -10
+        },
+        "stats": {
+          "grit": 5
+        },
+        "affinity": {
+          "chen_ran": 8
+        }
+      }
+    },
+    {
+      "id": "pe_steady",
+      "label": "保持呼吸节奏稳健完赛，把精力留给晚上刷题",
+      "hint": "体育 +6，全主科 +2，体魄 +4",
+      "resultText": "配速稳稳压在满分线附近，晚上回到书桌依然保持清醒。",
+      "effects": {
+        "mastery": {
+          "pe": 6,
+          "chinese": 2,
+          "math": 2,
+          "english": 2
+        },
+        "vitals": {
+          "health": 4
+        }
+      }
+    }
+  ]
+}

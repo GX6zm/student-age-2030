@@ -1,0 +1,49 @@
+{
+  "id": "evt_high_100_days",
+  "title": "高三百日誓师大会",
+  "stage": "high",
+  "sceneTag": "礼堂 · 红色横幅之下",
+  "once": true,
+  "priority": 10,
+  "condition": {
+    "exactTurn": 73
+  },
+  "speakerId": "lu_chenzhou",
+  "lines": [
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "大屏幕上的倒计时正式翻进两位数。从 2018 年背上书包走进小学大门，到即将迎来 2030 年的夏天，十余年的光阴只剩最后六回合冲刺。"
+    },
+    {
+      "speakerId": "lu_chenzhou",
+      "speakerName": "陆沉舟",
+      "mood": "determined",
+      "text": "别怕最后这段路，有我们在旁边一起跑呢。理想大学见！"
+    }
+  ],
+  "choices": [
+    {
+      "id": "sprint_all_out",
+      "label": "“拼尽全力，不留遗憾！”",
+      "hint": "全科 +3，抗压 +5，心情 +10",
+      "resultText": "掌声震耳欲聋，你的笔袋里塞满了十二年的蓄力。",
+      "effects": {
+        "allActiveMastery": 3,
+        "stats": {
+          "grit": 5,
+          "discipline": 3
+        },
+        "vitals": {
+          "mood": 10
+        },
+        "affinity": {
+          "lin_zhixia": 4,
+          "lu_chenzhou": 4,
+          "chen_ran": 4,
+          "su_wanqing": 4
+        }
+      }
+    }
+  ]
+}

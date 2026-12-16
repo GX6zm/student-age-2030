@@ -1,0 +1,105 @@
+{
+  "id": "route_chen_2",
+  "title": "陈燃 · 社团海报",
+  "stage": "middle",
+  "sceneTag": "实验楼拐角",
+  "once": true,
+  "priority": 30,
+  "routeCharacterId": "chen_ran",
+  "routeChapter": 2,
+  "unlockHint": "初中第 26 回合起 · 好感 ≥ 70",
+  "condition": {
+    "stage": "middle",
+    "minTurn": 26,
+    "minAffinity": {
+      "chen_ran": 70
+    }
+  },
+  "speakerId": "chen_ran",
+  "lines": [
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "午休时的实验楼拐角摆开了一卷大号牛皮纸，陈燃蹲在地上满手水彩颜料，眉头难得皱成一团。"
+    },
+    {
+      "speakerId": "chen_ran",
+      "speakerName": "陈燃",
+      "mood": "tired",
+      "text": "惨了……我申请办一个融合运动摄影和动漫翻唱的兴趣小站，教导处驳回两次了，说“不够体现学科价值，影响初二考风”。"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "mood": "normal",
+      "text": "要不别只写玩乐？改成“校园物理力学摄影与声学创作实践社”，顺便把每月期中成绩达标作为入社条件！"
+    },
+    {
+      "speakerId": "chen_ran",
+      "speakerName": "陈燃",
+      "mood": "shock",
+      "text": "哇——不愧是 {player}！把热爱包装成项目制学习，德育主任肯定挑不出刺！快来帮我改这两行海报标语！"
+    },
+    {
+      "speakerId": "chen_ran",
+      "speakerName": "陈燃",
+      "mood": "happy",
+      "text": "以后社团第一号核心联合创始人就写你的名字，谁说初中只能低头死背题？"
+    }
+  ],
+  "choices": [
+    {
+      "id": "chen_2_plan",
+      "label": "“海报交给我排版，你去和老师谈‘学业与社团双达标’方案。”",
+      "hint": "好感 +12 · 信息素养 +3 · 情商 +4 · 心情 +8",
+      "resultText": "两天后布告栏多了一张极具创意的社团海报，德育处老师看完策划书竟然还赞了一句“很有想法”。",
+      "effects": {
+        "affinity": {
+          "chen_ran": 25
+        },
+        "mastery": {
+          "biology": 2,
+          "geography": 2
+        },
+        "stats": {
+          "tech": 3,
+          "eq": 12
+        },
+        "vitals": {
+          "mood": 8,
+          "stress": -6
+        },
+        "setRouteStage": {
+          "classmateId": "chen_ran",
+          "stage": 2
+        }
+      }
+    },
+    {
+      "id": "chen_2_podcast",
+      "label": "“顺便开一档五分钟课间校园声景电台，大家压力大时都能听。”",
+      "hint": "好感 +10 · 语文 +3 · 压力 -10",
+      "resultText": "第一期电台播完后校园墙瞬间刷屏点赞，陈燃激动得差点把午饭鸡腿全夹给你。",
+      "effects": {
+        "affinity": {
+          "chen_ran": 10
+        },
+        "mastery": {
+          "chinese": 3
+        },
+        "stats": {
+          "eq": 9,
+          "tech": 2
+        },
+        "vitals": {
+          "mood": 10,
+          "stress": -10
+        },
+        "setRouteStage": {
+          "classmateId": "chen_ran",
+          "stage": 2
+        }
+      }
+    }
+  ]
+}

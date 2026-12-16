@@ -1,0 +1,66 @@
+{
+  "id": "evt_elem_online_2020",
+  "title": "2020 居家网课切屏诱惑",
+  "stage": "elementary",
+  "sceneTag": "家里书桌 · 腾讯会议直播中",
+  "once": true,
+  "priority": 10,
+  "condition": {
+    "exactTurn": 5
+  },
+  "speakerId": "narrator",
+  "lines": [
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "春天迟迟没有开学。平板屏幕上方老师正在讲应用题，右上角却弹出林知夏发来的小游戏组队邀请。"
+    },
+    {
+      "speakerId": "lin_zhixia",
+      "speakerName": "林知夏（消息）",
+      "mood": "normal",
+      "text": "{player}！老师共享屏幕时根本看不见你界面，这节先挂着，偷偷来一局五分钟？"
+    }
+  ],
+  "choices": [
+    {
+      "id": "online_focus",
+      "label": "拒绝切屏，拿笔记本把老师板书全记下来",
+      "hint": "自律 +6，数学/英语提升，压力 +5",
+      "resultText": "你克制住了切屏的冲动。返校摸底测试时，网课期间落下的差距一下子拉开了。",
+      "effects": {
+        "stats": {
+          "discipline": 6,
+          "tech": 2
+        },
+        "mastery": {
+          "math": 5,
+          "english": 4
+        },
+        "vitals": {
+          "stress": 5
+        },
+        "setFlag": "online_class_disciplined"
+      }
+    },
+    {
+      "id": "online_peek",
+      "label": "偷偷切屏玩十分钟，听见点名再切回来",
+      "hint": "心情 +14，压力 -8，但自律 -2",
+      "resultText": "险些被点名连麦，心跳快得像打鼓，不过居家闷着的心情倒是爽快了不少。",
+      "effects": {
+        "vitals": {
+          "mood": 14,
+          "stress": -8
+        },
+        "stats": {
+          "discipline": -2,
+          "eq": 6
+        },
+        "affinity": {
+          "lin_zhixia": 5
+        }
+      }
+    }
+  ]
+}

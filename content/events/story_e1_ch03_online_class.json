@@ -1,0 +1,143 @@
+{
+  "id": "story_e1_ch03_online_class",
+  "title": "第三章　屏幕那头的算术声",
+  "stage": "elementary",
+  "sceneTag": "家 · 客厅电视柜前",
+  "once": true,
+  "priority": 90,
+  "condition": {
+    "exactTurn": 4
+  },
+  "speakerId": "narrator",
+  "lines": [
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "scene": "家 · 客厅电视柜前",
+      "text": "那年春天，开学被按了暂停。茶几搬到墙边，平板架在米袋上，屏幕里是班主任赵敏的连麦框，背景音里能听见别人家的鸡叫。"
+    },
+    {
+      "speakerId": "teacher",
+      "speakerName": "赵敏",
+      "mood": "normal",
+      "text": "（画面抖了一下）同学们，能听见的扣 1。周叙，你先来，把口算第三题念一遍。"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "text": "第三题……一百二十三加四十九，等于……（低头抠桌角）"
+    },
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "妈妈从厨房探出头，用口型比了三个数，又指了指柜台上的计算器。"
+    },
+    {
+      "speakerId": "mom",
+      "speakerName": "梁慧芳",
+      "text": "（压着嗓子）一百七十二！一百七十二！"
+    },
+    {
+      "speakerId": "teacher",
+      "speakerName": "赵敏",
+      "mood": "normal",
+      "text": "（停顿两秒）周叙，你旁边是不是有人在说话？"
+    },
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "scene": "楼道 · 隔壁门口",
+      "text": "下午的课刚结束，隔壁就响起枪声。铁皮门关不严，声音从门缝底下钻过来，一下一下敲在我耳根上。"
+    },
+    {
+      "speakerId": "chen_ran",
+      "speakerName": "陈燃",
+      "text": "（隔着门喊）周叙！这关的 boss 打不死，你过来帮我按一下！"
+    },
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "我站在门口，一只耳朵是平板里还没退出的作业上传页，另一只耳朵是枪声。"
+    },
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "scene": "家门口 · 楼道拐角",
+      "text": "第二天傍晚，楼下多了个戴口罩的人——是林知夏。她把一个牛皮纸本子塞进门缝，自己往后退了两步，站在一米开外。"
+    },
+    {
+      "speakerId": "lin_zhixia",
+      "speakerName": "林知夏",
+      "mood": "normal",
+      "text": "这是我们班手抄的错题本。你那份我也抄了，你先自己看一遍，别看答案。"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "text": "你抄了两份？"
+    },
+    {
+      "speakerId": "lin_zhixia",
+      "speakerName": "林知夏",
+      "mood": "normal",
+      "text": "嗯。我妈说尽量少接触，我就放这儿。你后天再还我。"
+    },
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "scene": "复课后的教室",
+      "text": "四月复课，座位拉开了一掌宽。赵敏在黑板写了一道应用题，粉笔敲了敲黑板槽，点了我。"
+    },
+    {
+      "speakerId": "teacher",
+      "speakerName": "赵敏",
+      "mood": "normal",
+      "text": "周叙，说说你错在哪儿。"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "text": "（站起来）我把「至少」看成了「最多」。（停了一下）抄在错题本第二页。"
+    },
+    {
+      "speakerId": "teacher",
+      "speakerName": "赵敏",
+      "mood": "normal",
+      "text": "坐直。（在绿色点名册上划了一下）坐下吧。"
+    }
+  ],
+  "choices": [
+    {
+      "id": "ch03_play_next_door",
+      "label": "每天交完作业就去隔壁打游戏，错题本先放着",
+      "hint": "心情 +5，陈燃好感 +5，自律 −2",
+      "resultText": "那一周我把「boss」的打法背得比口算还熟。复课摸底，我的数学掉到七十八分，林知夏把错题本要了回去，页角折得很整齐。",
+      "effects": {
+        "vitals": {
+          "mood": 5
+        },
+        "affinity": {
+          "chen_ran": 5
+        },
+        "stats": {
+          "discipline": -2
+        }
+      }
+    },
+    {
+      "id": "ch03_study_notebook",
+      "label": "关上门，把错题本一页一页抄进自己的本子",
+      "hint": "智力 +3，抗压 +2，林知夏好感 +5",
+      "resultText": "我把错题本摊在台灯下抄到十点，抄到第三页才发现她把我错的那道题换了个数字，又出给我一遍。",
+      "effects": {
+        "stats": {
+          "logic": 3,
+          "grit": 2
+        },
+        "affinity": {
+          "lin_zhixia": 5
+        }
+      }
+    }
+  ]
+}

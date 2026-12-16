@@ -1,0 +1,102 @@
+{
+  "id": "route_su_3",
+  "title": "苏晚晴 · 雨夜咖啡",
+  "stage": "high",
+  "sceneTag": "书吧窗边",
+  "once": true,
+  "priority": 30,
+  "routeCharacterId": "su_wanqing",
+  "routeChapter": 3,
+  "unlockHint": "高中第 53 回合起 · 好感 ≥ 140",
+  "condition": {
+    "stage": "high",
+    "minTurn": 53,
+    "minAffinity": {
+      "su_wanqing": 120
+    }
+  },
+  "speakerId": "su_wanqing",
+  "lines": [
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "高二期中过后的一场夜雨把你们留在了书吧二楼。平时连坐姿都永远端正的苏晚晴，难得双手捧着温牛奶沉默了很久。"
+    },
+    {
+      "speakerId": "su_wanqing",
+      "speakerName": "苏晚晴",
+      "mood": "tired",
+      "text": "刚才在电话里又和家里争执了一次……我爸已经帮我托人看好了海外金融预科和最“体面稳妥”的职业表格。"
+    },
+    {
+      "speakerId": "su_wanqing",
+      "speakerName": "苏晚晴",
+      "mood": "normal",
+      "text": "可我想留下来参加 2030 国内高考，去报公共治理和人工智能交叉专业——我不甘心永远按别人画好的无菌网格走。"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "mood": "normal",
+      "text": "正因为你平时什么都能规划到零失误，才最清楚自己真心想要什么。外人看那条路安全，但对你来说没灵魂的网格才是冒险。"
+    },
+    {
+      "speakerId": "su_wanqing",
+      "speakerName": "苏晚晴",
+      "mood": "happy",
+      "text": "……{player}，你是第一个不是劝我“懂事顺从”，而是真的听懂我在怕什么的人。"
+    }
+  ],
+  "choices": [
+    {
+      "id": "su_3_support",
+      "label": "“把你想做的研究路线列一份给家里看，用真实成果替理想说话。”",
+      "hint": "好感 +14 · 思维 +4 · 自律 +3 · 心情 +10",
+      "resultText": "苏晚晴眼底重新亮起熟悉而温柔的光彩，在空白笔记本上郑重写下了新的专业志愿方案。",
+      "effects": {
+        "affinity": {
+          "su_wanqing": 14
+        },
+        "mastery": {
+          "politics": 3,
+          "english": 2
+        },
+        "stats": {
+          "logic": 12,
+          "discipline": 3
+        },
+        "vitals": {
+          "mood": 10,
+          "stress": -6
+        },
+        "setRouteStage": {
+          "classmateId": "su_wanqing",
+          "stage": 3
+        }
+      }
+    },
+    {
+      "id": "su_3_companion",
+      "label": "“你不需要时刻保持完美，偶尔犹豫和迷茫也可以分我一半。”",
+      "hint": "好感 +14 · 压力 -12 · 情商 +4",
+      "resultText": "窗外雨声细密，苏晚晴轻声说了句“谢谢”，紧绷许久的肩膀终于慢慢放松下来。",
+      "effects": {
+        "affinity": {
+          "su_wanqing": 14
+        },
+        "stats": {
+          "eq": 12,
+          "grit": 3
+        },
+        "vitals": {
+          "stress": -12,
+          "mood": 12
+        },
+        "setRouteStage": {
+          "classmateId": "su_wanqing",
+          "stage": 3
+        }
+      }
+    }
+  ]
+}

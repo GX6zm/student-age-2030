@@ -1,0 +1,67 @@
+{
+  "id": "route_h5_3",
+  "title": "【预留】女角色·第 3 幕",
+  "stage": "high",
+  "sceneTag": "待补充场景",
+  "location": "street",
+  "once": true,
+  "priority": 25,
+  "routeCharacterId": "heroine_5",
+  "routeChapter": 3,
+  "unlockHint": "第 56 回合起 · 好感 ≥ 120（剧情/立绘待补充）",
+  "condition": {
+    "minTurn": 56,
+    "minAffinity": {
+      "heroine_5": 120
+    }
+  },
+  "speakerId": "heroine_5",
+  "lines": [
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "【预留人物剧情位】这里是该角色第 3 幕个人剧情的标准接口位置。"
+    },
+    {
+      "speakerId": "heroine_5",
+      "speakerName": "待定女角色",
+      "mood": "happy",
+      "text": "未来的某一天，属于我们的故事与专属 CG 就会填满这里！"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "mood": "normal",
+      "text": "先记下这一页的相遇，期待后续补完更多日常与心事。"
+    },
+    {
+      "speakerId": "heroine_5",
+      "speakerName": "待定女角色",
+      "mood": "normal",
+      "text": "（第 3 幕触发与关系推进已全部就绪，选择下方即可推进。）"
+    }
+  ],
+  "choices": [
+    {
+      "id": "h5_3_next",
+      "label": "推进第 3 幕预留剧情（待补写）",
+      "hint": "好感 +10 · 情商 +8",
+      "resultText": "（已记录第 3 幕互动占位，后续可随时替换为正式剧本与 CG。）",
+      "effects": {
+        "affinity": {
+          "heroine_5": 10
+        },
+        "stats": {
+          "eq": 8
+        },
+        "vitals": {
+          "mood": 8
+        },
+        "setRouteStage": {
+          "classmateId": "heroine_5",
+          "stage": 3
+        }
+      }
+    }
+  ]
+}

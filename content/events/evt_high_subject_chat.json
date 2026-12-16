@@ -1,0 +1,66 @@
+{
+  "id": "evt_high_subject_chat",
+  "title": "高一选科前的夜谈",
+  "stage": "high",
+  "sceneTag": "晚自习后的便利店门口",
+  "once": true,
+  "priority": 9,
+  "condition": {
+    "exactTurn": 42
+  },
+  "speakerId": "lu_chenzhou",
+  "lines": [
+    {
+      "speakerId": "lu_chenzhou",
+      "speakerName": "陆沉舟",
+      "mood": "normal",
+      "text": "下回合期末考完就要定 3+1+2 选科了。新政策下人工智能、芯片和医学基本都要求“物化必选”，可纯理组的赋分也是地狱级难度。"
+    },
+    {
+      "speakerId": "su_wanqing",
+      "speakerName": "苏晚晴",
+      "mood": "determined",
+      "text": "别光看别人选什么，要看你是靠专业广度冲上限，还是靠优势学科在赋分制里抢身位。"
+    }
+  ],
+  "choices": [
+    {
+      "id": "chat_science",
+      "label": "认真向陆沉舟请教物理化学高分思维",
+      "hint": "物理 +4，化学 +4，思维 +3",
+      "resultText": "他把高一重难点清单划给了你，为选科和期末考打了一针强心剂。",
+      "effects": {
+        "mastery": {
+          "physics": 4,
+          "chemistry": 4
+        },
+        "stats": {
+          "logic": 9
+        },
+        "affinity": {
+          "lu_chenzhou": 7
+        }
+      }
+    },
+    {
+      "id": "chat_humanities",
+      "label": "和苏晚晴分析政史地赋分与文科综合能力",
+      "hint": "历史 +4，政治 +4，地理 +3",
+      "resultText": "你们梳理了材料大题的逻辑结构，发现文科同样需要极强的严谨推导。",
+      "effects": {
+        "mastery": {
+          "history": 4,
+          "politics": 4,
+          "geography": 3
+        },
+        "stats": {
+          "eq": 6,
+          "logic": 6
+        },
+        "affinity": {
+          "su_wanqing": 7
+        }
+      }
+    }
+  ]
+}

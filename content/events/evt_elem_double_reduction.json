@@ -1,0 +1,72 @@
+{
+  "id": "evt_elem_double_reduction",
+  "title": "“双减”后的课后服务时光",
+  "stage": "elementary",
+  "sceneTag": "学校创客教室",
+  "once": true,
+  "priority": 8,
+  "condition": {
+    "exactTurn": 8
+  },
+  "speakerId": "narrator",
+  "lines": [
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "四年级起学校有了多彩的课后服务社团，放学不用急着赶往校外补习班，你终于拥有了整块自由挑兴趣班的时间。"
+    }
+  ],
+  "choices": [
+    {
+      "id": "after_coding",
+      "label": "报名少儿图形化编程与航模社团",
+      "hint": "信息素养 +7，思维 +4，科学综合 +6",
+      "resultText": "你亲手写出了第一个能躲避障碍的小球程序，对逻辑与科技产生了浓厚兴趣。",
+      "effects": {
+        "stats": {
+          "tech": 7,
+          "logic": 12
+        },
+        "mastery": {
+          "general": 6,
+          "math": 3
+        },
+        "setFlag": "elem_maker"
+      }
+    },
+    {
+      "id": "after_reading",
+      "label": "泡在校园图书角读科幻与历史故事",
+      "hint": "语文 +7，情商 +4，心情 +6",
+      "resultText": "整个下午都沉浸在《三体》青少年版和《上下五千年》里，写作语感悄然成型。",
+      "effects": {
+        "mastery": {
+          "chinese": 7
+        },
+        "stats": {
+          "eq": 12,
+          "discipline": 2
+        },
+        "vitals": {
+          "mood": 6
+        }
+      }
+    },
+    {
+      "id": "after_sports",
+      "label": "跟校队去田径场练短跑和跳绳",
+      "hint": "体魄 +10，抗压 +4，零花钱消耗 ¥0",
+      "resultText": "操场晒黑了半圈，却换来一身吃嘛嘛香的好体格。",
+      "effects": {
+        "vitals": {
+          "health": 10,
+          "mood": 6,
+          "stress": -6
+        },
+        "stats": {
+          "grit": 4
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "id": "evt_mid_chenran_ball",
+  "title": "暴雨天躲雨与篮球场约战",
+  "stage": "middle",
+  "sceneTag": "中学风雨操场长廊",
+  "once": true,
+  "priority": 9,
+  "condition": {
+    "exactTurn": 16
+  },
+  "speakerId": "chen_ran",
+  "lines": [
+    {
+      "speakerId": "chen_ran",
+      "speakerName": "陈燃",
+      "mood": "happy",
+      "text": "{bro}，躲雨呢？我是隔壁班陈燃！刚听说你们班有人数学小测完直接趴桌上怀疑人生——别郁闷了，等雨停咱去操场打半场？"
+    },
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "初中的学科一下子从四门暴涨到七门，不少同学一时适应不过来。陈燃却永远有使不完的精力。"
+    }
+  ],
+  "choices": [
+    {
+      "id": "ran_play",
+      "label": "接过他递来的水，加入雨后球局彻底出汗",
+      "hint": "体魄 +8，压力 -12，陈燃好感 +12",
+      "resultText": "一场球打完浑身透亮，背不下来的道法与历史好像也没那么可怕了。",
+      "effects": {
+        "affinity": {
+          "chen_ran": 12
+        },
+        "vitals": {
+          "health": 8,
+          "stress": -12,
+          "mood": 10
+        },
+        "stats": {
+          "grit": 2
+        }
+      }
+    },
+    {
+      "id": "ran_talk",
+      "label": "坐在看台上边喝水边聊各科怎么抓重点",
+      "hint": "情商 +3，史地生政各 +2，陈燃好感 +8",
+      "resultText": "陈燃给你分享了他的“睡前十分钟快背法”，意外地实用。",
+      "effects": {
+        "affinity": {
+          "chen_ran": 8
+        },
+        "stats": {
+          "eq": 9
+        },
+        "mastery": {
+          "history": 2,
+          "geography": 2,
+          "biology": 2,
+          "politics": 2
+        }
+      }
+    }
+  ]
+}

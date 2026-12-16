@@ -1,0 +1,106 @@
+{
+  "id": "route_chen_4",
+  "title": "陈燃 · 橘子汽水",
+  "stage": "high",
+  "sceneTag": "西操场看台",
+  "once": true,
+  "priority": 30,
+  "routeCharacterId": "chen_ran",
+  "routeChapter": 4,
+  "unlockHint": "高中第 58 回合起 · 好感 ≥ 220",
+  "condition": {
+    "stage": "high",
+    "minTurn": 58,
+    "minAffinity": {
+      "chen_ran": 220
+    }
+  },
+  "speakerId": "chen_ran",
+  "lines": [
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "十月的晚霞把整片篮球场镀成耀眼的橘红。打完半场球后陈燃没有像往常那样到处开玩笑，而是喘着气跑来台阶上把一瓶冒着冷气的冰汽水贴在你手背上。"
+    },
+    {
+      "speakerId": "chen_ran",
+      "speakerName": "陈燃",
+      "mood": "normal",
+      "text": "喂，{player}，平时整天嘻嘻哈哈习惯了，好像一认真起来连我自己都有点别扭……"
+    },
+    {
+      "speakerId": "chen_ran",
+      "speakerName": "陈燃",
+      "mood": "determined",
+      "text": "马上就要冲高三了。从初一跑道到高一暴雨夜，每次打球或折腾社团，有你在旁边搭手才是最痛快的！"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "mood": "happy",
+      "text": "少煽情了陈燃，有你在操场永远不会缺气势，咱们高三也接着一起扛！"
+    },
+    {
+      "speakerId": "chen_ran",
+      "speakerName": "陈燃",
+      "mood": "happy",
+      "text": "哈哈痛快！来碰个瓶，说好这辈子都做最铁的好兄弟！"
+    }
+  ],
+  "choices": [
+    {
+      "id": "chen_4_bestie",
+      "label": "“当然是一辈子铁搭档！球场和人生中场传球我都随时接得住。”",
+      "hint": "挚友线确认 · 好感 +10 · 情商 +4 · 压力 -12",
+      "resultText": "陈燃大大方方勾住你肩膀朗声大笑：“必须的！有你这个过命交情的战友在，什么大浪我都不虚！”",
+      "effects": {
+        "affinity": {
+          "chen_ran": 10
+        },
+        "stats": {
+          "eq": 12,
+          "grit": 4
+        },
+        "vitals": {
+          "mood": 12,
+          "stress": -12
+        },
+        "setRelationMode": {
+          "classmateId": "chen_ran",
+          "mode": "bestie"
+        },
+        "setRouteStage": {
+          "classmateId": "chen_ran",
+          "stage": 4
+        }
+      }
+    },
+    {
+      "id": "chen_4_trip",
+      "label": "“先并肩冲过六月！毕业第一站咱们约好一起去海边吹风。”",
+      "hint": "挚友并行 · 压力 -12 · 心情 +15 · 好感 +6",
+      "resultText": "陈燃比出击拳手势：“说定了，谁考前泄气就谁包那趟绿皮卧铺零食！”",
+      "effects": {
+        "affinity": {
+          "chen_ran": 6
+        },
+        "vitals": {
+          "mood": 15,
+          "stress": -12
+        },
+        "stats": {
+          "grit": 3,
+          "discipline": 2
+        },
+        "setRelationMode": {
+          "classmateId": "chen_ran",
+          "mode": "bestie"
+        },
+        "setRouteStage": {
+          "classmateId": "chen_ran",
+          "stage": 4
+        }
+      }
+    }
+  ]
+}

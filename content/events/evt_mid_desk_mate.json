@@ -1,0 +1,63 @@
+{
+  "id": "evt_mid_desk_mate",
+  "title": "初一新同桌：传说中的奥数大佬",
+  "stage": "middle",
+  "sceneTag": "初一教室 · 第三排靠窗",
+  "once": true,
+  "priority": 10,
+  "condition": {
+    "exactTurn": 13
+  },
+  "speakerId": "lu_chenzhou",
+  "lines": [
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "开学第一周，班主任按摸底成绩排座位。坐你旁边的男生一放下书包就开始拆一套初联几何题。"
+    },
+    {
+      "speakerId": "lu_chenzhou",
+      "speakerName": "陆沉舟",
+      "mood": "normal",
+      "text": "陆沉舟，以后坐旁边。笔记漏记了直接拿我的看，不过别想找我抄作业——我字写得太快，你自己也抄不懂。"
+    }
+  ],
+  "choices": [
+    {
+      "id": "desk_challenge",
+      "label": "“巧了，我也最烦抄作业。下次月考咱俩比比数学？”",
+      "hint": "思维 +3，数学 +4，陆沉舟好感 +8",
+      "resultText": "陆沉舟推了推眼镜，嘴角微扬：“行啊，我奉陪。”",
+      "effects": {
+        "affinity": {
+          "lu_chenzhou": 8
+        },
+        "stats": {
+          "logic": 9,
+          "grit": 2
+        },
+        "mastery": {
+          "math": 4
+        }
+      }
+    },
+    {
+      "id": "desk_humble",
+      "label": "“那以后物理和几何压轴多指教！我语文笔记也可以借你。”",
+      "hint": "情商 +3，陆沉舟好感 +10",
+      "resultText": "陆沉舟明显愣了一下，点点头：“其实我语文现代文阅读确实老扣分，成交。”",
+      "effects": {
+        "affinity": {
+          "lu_chenzhou": 10
+        },
+        "stats": {
+          "eq": 9
+        },
+        "mastery": {
+          "chinese": 2,
+          "math": 2
+        }
+      }
+    }
+  ]
+}

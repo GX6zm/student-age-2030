@@ -1,0 +1,66 @@
+{
+  "id": "evt_high_slump",
+  "title": "联考滑铁卢与心态重建",
+  "stage": "high",
+  "sceneTag": "教学楼天台微风处",
+  "once": true,
+  "priority": 9,
+  "condition": {
+    "stage": "high",
+    "minTurn": 52,
+    "maxTurn": 66
+  },
+  "speakerId": "su_wanqing",
+  "lines": [
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "高二到高三交替期，卷子难度陡增，身边的同学都在偷偷加练。一次小测失手后，你看着屏幕上的排名有些发呆。"
+    },
+    {
+      "speakerId": "su_wanqing",
+      "speakerName": "苏晚晴",
+      "mood": "determined",
+      "text": "真正决定高考排名的不是一次没考砸，而是考砸之后你能不能立刻把错题归因拆出来，而不是陷入内耗。"
+    }
+  ],
+  "choices": [
+    {
+      "id": "slump_analyze",
+      "label": "深呼吸，当晚就把近三次考卷失分类型统计成表格",
+      "hint": "抗压 +6，自律 +4，挤出水分，全选科 +2",
+      "resultText": "当你把恐惧拆解成“计算失误 12 分、概念模糊 9 分”时，焦虑瞬间变成可执行的清单。",
+      "effects": {
+        "stats": {
+          "grit": 6,
+          "discipline": 4
+        },
+        "inflated": -5,
+        "allActiveMastery": 2,
+        "vitals": {
+          "stress": -10
+        },
+        "affinity": {
+          "su_wanqing": 8
+        }
+      }
+    },
+    {
+      "id": "slump_relax",
+      "label": "先去操场跑两圈、喝杯热奶茶睡个好觉再战",
+      "hint": "压力 -20，心情 +14，体魄 +5",
+      "resultText": "情绪稳住之后，第二天早读的精神头又回来了。",
+      "effects": {
+        "vitals": {
+          "stress": -20,
+          "mood": 14,
+          "health": 5,
+          "energy": 10
+        },
+        "stats": {
+          "grit": 3
+        }
+      }
+    }
+  ]
+}

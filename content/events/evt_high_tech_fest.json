@@ -1,0 +1,67 @@
+{
+  "id": "evt_high_tech_fest",
+  "title": "高中科技节与社团高光时刻",
+  "stage": "high",
+  "sceneTag": "体育馆创客展位",
+  "once": true,
+  "priority": 8,
+  "condition": {
+    "stage": "high",
+    "minTurn": 50,
+    "maxTurn": 62
+  },
+  "speakerId": "chen_ran",
+  "lines": [
+    {
+      "speakerId": "chen_ran",
+      "speakerName": "陈燃",
+      "mood": "happy",
+      "text": "今年学校科技节居然把“校园 AI 助手创意赛”放进主舞台了！陆沉舟负责算法，晚晴改展示英文稿，就差你来压阵！"
+    }
+  ],
+  "choices": [
+    {
+      "id": "fest_join",
+      "label": "熬两晚打磨演示项目，登台路演拿一等奖",
+      "hint": "竞赛积分 +10，信息素养 +6，思维 +4，全员好感 +6",
+      "resultText": "台下掌声炸开的时候，高中生活不再只有试卷的油墨味，还有并肩创造的炽热。",
+      "effects": {
+        "competitionPoints": 10,
+        "stats": {
+          "tech": 6,
+          "logic": 12,
+          "eq": 9
+        },
+        "affinity": {
+          "chen_ran": 6,
+          "lu_chenzhou": 6,
+          "su_wanqing": 6,
+          "lin_zhixia": 5
+        },
+        "vitals": {
+          "mood": 14,
+          "energy": -10
+        }
+      }
+    },
+    {
+      "id": "fest_support",
+      "label": "当好后勤和现场摄影师，留出精力主攻期末考",
+      "hint": "情商 +4，全科 +2，心情 +8",
+      "resultText": "你拍下了大家最灿烂的合照，同时在紧接着的周考中稳住了阵脚。",
+      "effects": {
+        "allActiveMastery": 2,
+        "stats": {
+          "eq": 12
+        },
+        "vitals": {
+          "mood": 8
+        },
+        "affinity": {
+          "chen_ran": 5,
+          "lin_zhixia": 5
+        }
+      }
+    }
+  ]
+}

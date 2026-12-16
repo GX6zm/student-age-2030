@@ -1,0 +1,126 @@
+{
+  "id": "story_e1_ch09_yearbook",
+  "title": "第九章　同学录与没递出的合影",
+  "stage": "elementary",
+  "sceneTag": "毕业典礼 · 阶梯教室",
+  "once": true,
+  "priority": 95,
+  "condition": {
+    "exactTurn": 12
+  },
+  "speakerId": "narrator",
+  "lines": [
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "scene": "毕业典礼 · 阶梯教室",
+      "text": "六年级下的六月，阶梯教室里挂着「毕业典礼」的红布横幅。风扇转得很慢，前排的家长一直看表。"
+    },
+    {
+      "speakerId": "teacher",
+      "speakerName": "赵敏",
+      "mood": "normal",
+      "text": "（最后一次站在讲台上，绿色点名册合在手里）同学们，最后说一句：坐直。"
+    },
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "全班笑了一下，又安静下来。她把点名册放回讲台，退到一边，没有再说话。"
+    },
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "scene": "教室 · 传写的同学录",
+      "text": "散场回教室，一本贴满卡通贴纸的同学录在桌间传。有人写「前程似锦」，有人画小人，陈燃写了半页他的弹珠战绩。"
+    },
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "本子传到我手里时，只剩最后一页空白。林知夏站在旁边等我。"
+    },
+    {
+      "speakerId": "lin_zhixia",
+      "speakerName": "林知夏",
+      "mood": "normal",
+      "text": "你写什么？"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "text": "（捏着笔）写「周叙，老街四十七号，周记小卖部」。（写完，把笔递给她）"
+    },
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "她接过笔，没写。先把本子翻回去，把我前面写的从头看了一遍。"
+    },
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "scene": "校门口 · 梧桐树下",
+      "text": "校门口的梧桐树下，陈燃举着一台借来的数码相机喊我们四个。我、林知夏、陈燃、许桃挤在树影里，光斑落在肩上。"
+    },
+    {
+      "speakerId": "chen_ran",
+      "speakerName": "陈燃",
+      "mood": "happy",
+      "text": "都看这边！别眨眼，我这相机胶卷只剩一张了！"
+    },
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "快门响了一下。照片要一周才洗出来，可林知夏的爸妈说，下个星期就搬去市里。"
+    },
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "scene": "校门口 · 岔路",
+      "text": "她把同学录塞进书包，说了声「走了」，就往公交站走。梧桐叶的影子一格一格退过去。"
+    },
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "我手里攥着刚洗出来的那张合影——照片上她的头发被风吹起来一半，星星发夹歪着。"
+    }
+  ],
+  "choices": [
+    {
+      "id": "ch09_chase_her",
+      "label": "追上去，把合影塞给她",
+      "hint": "需要：林知夏好感 ≥ 60（心动）",
+      "condition": {
+        "minAffinity": {
+          "lin_zhixia": 60
+        }
+      },
+      "resultText": "我跑过三棵梧桐，把照片塞进她书包侧袋。她低头看了很久，笑了一下说「贴歪了」，然后从口袋里摸出那颗星星贴纸，贴在我校服第二颗扣子上。",
+      "effects": {
+        "affinity": {
+          "lin_zhixia": 10
+        },
+        "vitals": {
+          "mood": 8
+        },
+        "stats": {
+          "eq": 2
+        },
+        "setFlag": "vol1_photo_given"
+      }
+    },
+    {
+      "id": "ch09_keep_photo",
+      "label": "把照片夹进同学录最后一页，放回书包",
+      "hint": "心情 +2，抗压 +2",
+      "resultText": "我把照片夹进自己那本同学录的最后一页。公交来了，她上车，隔着车窗抬手比了个「下周见」的口型。车门合上，玻璃上全是晃眼的光。",
+      "effects": {
+        "vitals": {
+          "mood": 2
+        },
+        "stats": {
+          "grit": 2
+        },
+        "setFlag": "vol1_photo_kept"
+      }
+    }
+  ]
+}

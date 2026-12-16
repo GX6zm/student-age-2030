@@ -1,0 +1,167 @@
+{
+  "id": "story_e1_ch02_watch",
+  "title": "第二章　碰一碰的红表带",
+  "stage": "elementary",
+  "sceneTag": "老街 · 小卖部柜台",
+  "once": true,
+  "priority": 90,
+  "condition": {
+    "exactTurn": 3
+  },
+  "speakerId": "narrator",
+  "lines": [
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "scene": "老街 · 小卖部柜台",
+      "text": "二年级的秋天，班里开始流行一种儿童手表：能打电话，还能两块表贴在一起「碰一碰」加好友。下课铃一响，后排就叮叮响成一片。"
+    },
+    {
+      "speakerId": "mom",
+      "speakerName": "梁慧芳",
+      "text": "数什么呢？零钱罐都翻出来了，硬币滚一地。"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "text": "妈，最便宜的儿童手表要一百二十八。我攒了四十三块六毛。"
+    },
+    {
+      "speakerId": "mom",
+      "speakerName": "梁慧芳",
+      "text": "差得远。你要它干什么？打电话回家？"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "text": "能碰一碰。碰一下，就是好朋友了。"
+    },
+    {
+      "speakerId": "mom",
+      "speakerName": "梁慧芳",
+      "text": "（把零钱袋在柜台上磕了两下）五毛也是钱，一百个五毛就是一袋面粉。掉地上你不捡？"
+    },
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "scene": "教室 · 课间十分钟",
+      "text": "第二天课间，后排又响成一片。陈燃撸起袖子，把红表带的手表伸到我面前，屏幕上一只小企鹅一跳一跳。"
+    },
+    {
+      "speakerId": "chen_ran",
+      "speakerName": "陈燃",
+      "mood": "happy",
+      "text": "周叙，来！碰一下，加个好友！"
+    },
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "我伸手，被他按回来。"
+    },
+    {
+      "speakerId": "chen_ran",
+      "speakerName": "陈燃",
+      "mood": "normal",
+      "text": "先声明啊，我这是限量款。一年级的表不能碰，碰了不响。"
+    },
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "我把手缩回桌肚，摸了摸手腕上一道被表带压出来的印子——那是陈燃昨天借我戴十分钟时压的。"
+    },
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "scene": "操场边 · 单杠底下",
+      "text": "放学前的自习课，林知夏在操场边的石阶上写作业，铅笔削得尖尖的，橡皮用刀切成小块。"
+    },
+    {
+      "speakerId": "lin_zhixia",
+      "speakerName": "林知夏",
+      "mood": "normal",
+      "text": "你们一块表碰一碰就成好友了，那没有表的人，算不算同学？"
+    },
+    {
+      "speakerId": "chen_ran",
+      "speakerName": "陈燃",
+      "mood": "normal",
+      "text": "算啊。就是加不上而已。"
+    },
+    {
+      "speakerId": "lin_zhixia",
+      "speakerName": "林知夏",
+      "mood": "normal",
+      "text": "哦。"
+    },
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "她把本子合上，往单杠另一头挪了一个位置。那天下午她没再跟我说话。"
+    },
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "scene": "小卖部 · 柜台后",
+      "text": "晚上我趴在柜台上算账：一百二十八，减去四十三块六，还差八十四块四。就算从今天起不买辣条，也要攒到五年级。"
+    },
+    {
+      "speakerId": "mom",
+      "speakerName": "梁慧芳",
+      "text": "（头也不抬地叠着烟盒）账算完了？"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "text": "算完了。不买了。"
+    },
+    {
+      "speakerId": "mom",
+      "speakerName": "梁慧芳",
+      "text": "嗯。（从零钱袋里挑出三张一块的，压在作业本下面）铅笔钱。"
+    },
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "我把三块钱塞进铁盒。那张写着「四十三块六」的纸翻过来，背面重新写：八十四块四。"
+    }
+  ],
+  "choices": [
+    {
+      "id": "ch02_buy_watch",
+      "label": "跟妈妈商量：她先垫上，我每天放学帮着搬货抵账",
+      "hint": "零花钱 −20，陈燃好感 +6，信息素养 +2",
+      "resultText": "三天后妈妈从进货的三轮车上扔下来一个盒子，蓝表带。第二天课间我把它伸到陈燃面前，两块表背碰在一起，「叮」一声，像针掉进铁盒。",
+      "effects": {
+        "money": -20,
+        "affinity": {
+          "chen_ran": 6
+        },
+        "stats": {
+          "tech": 2
+        },
+        "vitals": {
+          "mood": 4
+        },
+        "setFlag": "vol1_has_watch"
+      }
+    },
+    {
+      "id": "ch02_no_watch",
+      "label": "不买表了，把胳膊伸过去贴在陈燃的表背上，让他多碰两下",
+      "hint": "陈燃好感 +4，林知夏好感 +4，情商 +2",
+      "resultText": "陈燃被我逗笑，按着我的手腕碰了七八下，屏幕一直弹「未检测到设备」。林知夏在单杠那头抬头看了一眼，也笑了，把本子往我这边挪了半尺。",
+      "effects": {
+        "affinity": {
+          "chen_ran": 4,
+          "lin_zhixia": 4
+        },
+        "stats": {
+          "eq": 2
+        },
+        "vitals": {
+          "mood": 4
+        }
+      }
+    }
+  ]
+}

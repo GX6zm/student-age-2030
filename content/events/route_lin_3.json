@@ -1,0 +1,102 @@
+{
+  "id": "route_lin_3",
+  "title": "林知夏 · 天台夜话",
+  "stage": "middle",
+  "sceneTag": "教学楼天台",
+  "once": true,
+  "priority": 30,
+  "routeCharacterId": "lin_zhixia",
+  "routeChapter": 3,
+  "unlockHint": "初中第 28 回合起 · 好感 ≥ 150（密友）",
+  "condition": {
+    "stage": "middle",
+    "minTurn": 28,
+    "minAffinity": {
+      "lin_zhixia": 150
+    }
+  },
+  "speakerId": "lin_zhixia",
+  "lines": [
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "初三一模成绩贴出来那天，傍晚六点的天空染成了紫红色。林知夏独自坐在天台楼梯间最上层的台阶上，手里捏着被风吹得沙沙响的试卷一角。"
+    },
+    {
+      "speakerId": "lin_zhixia",
+      "speakerName": "林知夏",
+      "mood": "tired",
+      "text": "数学压轴第三问差了一步没算完……刚才看重点高中预测线，突然好怕今年九月我们俩考不到同一所学校。"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "mood": "determined",
+      "text": "别光盯着那一道压轴题算账。你语文英语本来就稳在前列，剩下一百天我陪你把中档几何题型一块一块啃穿。"
+    },
+    {
+      "speakerId": "lin_zhixia",
+      "speakerName": "林知夏",
+      "mood": "normal",
+      "text": "你总是比我先稳住阵脚……来，把耳机分你一只。我昨晚偷录了电台里一首挺鼓舞人的歌，就当作咱们的百日冲刺 BGM 吧。"
+    },
+    {
+      "speakerId": "lin_zhixia",
+      "speakerName": "林知夏",
+      "mood": "happy",
+      "text": "不管中考最后去哪一所高中，我们都要记得小学铁盒里的约定——绝不能在关键时刻掉队！"
+    }
+  ],
+  "choices": [
+    {
+      "id": "lin_3_pact",
+      "label": "“约好了，接下来每周五晚自习后互抽十道数学基础错题。”",
+      "hint": "好感 +12 · 数学 +4 · 毅力 +4",
+      "resultText": "耳机里流淌着温柔的吉他旋律，林知夏用力点头，把眼角的疲惫擦干净重新打开了亮着微光的单词本。",
+      "effects": {
+        "affinity": {
+          "lin_zhixia": 12
+        },
+        "mastery": {
+          "math": 4,
+          "english": 2
+        },
+        "stats": {
+          "grit": 4,
+          "discipline": 3
+        },
+        "vitals": {
+          "stress": -6,
+          "mood": 8
+        },
+        "setRouteStage": {
+          "classmateId": "lin_zhixia",
+          "stage": 3
+        }
+      }
+    },
+    {
+      "id": "lin_3_comfort",
+      "label": "“就算万一没在同一校，公交四站地我周末也照样来找你。”",
+      "hint": "好感 +14 · 压力 -10 · 情商 +4",
+      "resultText": "林知夏噗嗤一笑，小声嘀咕了一句“这可是你说的”，天台的风忽然也没那么冷了。",
+      "effects": {
+        "affinity": {
+          "lin_zhixia": 14
+        },
+        "stats": {
+          "eq": 12,
+          "grit": 2
+        },
+        "vitals": {
+          "stress": -10,
+          "mood": 12
+        },
+        "setRouteStage": {
+          "classmateId": "lin_zhixia",
+          "stage": 3
+        }
+      }
+    }
+  ]
+}

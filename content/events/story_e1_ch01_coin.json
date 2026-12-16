@@ -1,0 +1,199 @@
+{
+  "id": "story_e1_ch01_coin",
+  "title": "第一章　掉在地上的五毛硬币",
+  "stage": "elementary",
+  "sceneTag": "老街 · 小卖部门口",
+  "once": true,
+  "priority": 99,
+  "condition": {
+    "exactTurn": 1
+  },
+  "speakerId": "narrator",
+  "lines": [
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "scene": "老街 · 小卖部门口",
+      "text": "八月末的太阳还毒，「周记小卖部」的绿色卷帘门刚拉到一半，楼梯口堆着七八个印红字的纸箱。早上七点四十。"
+    },
+    {
+      "speakerId": "mom",
+      "speakerName": "梁慧芳",
+      "text": "周叙！别光顾着抠纸箱上的胶带，新书包背好，里头水壶盖子拧紧了没有？"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "text": "拧紧了。（我手里捏着一枚刚从沙发缝里摸出来的五毛硬币，黄澄澄的，边沿一圈小锯齿）"
+    },
+    {
+      "speakerId": "mom",
+      "speakerName": "梁慧芳",
+      "text": "记住了，过马路跟着人行横道走，上课不许乱说话，铅笔丢了回来找你爸算账。"
+    },
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "妈妈转身去收银台的工夫，爸爸从货架最顶层的空铁皮茶叶罐里摸出一张叠成小方块的五块钱，飞快塞进我书包侧袋。"
+    },
+    {
+      "speakerId": "dad",
+      "speakerName": "周建国",
+      "text": "男子汉出门在外兜里得有粮。可别让你妈查出来——她查账连老鼠洞都要拿手电筒照三遍。"
+    },
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "scene": "河堤 · 路口石墩",
+      "text": "七点五十。我背着几乎占满半个后背的书包，踩着一块块青石板数到一百二十步，在路口那根红白石墩旁停下。"
+    },
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "石墩边站着个穿浅粉格子裙的女孩，中长红棕色头发，左鬓角别着一枚金色小星星发夹，太阳一照就闪一下。"
+    },
+    {
+      "speakerId": "lin_zhixia",
+      "speakerName": "林知夏",
+      "mood": "normal",
+      "text": "你贴歪了。像一只瘸腿的螃蟹。"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "text": "我故意贴歪的，这样它飞得快。"
+    },
+    {
+      "speakerId": "lin_zhixia",
+      "speakerName": "林知夏",
+      "mood": "happy",
+      "text": "我叫林知夏，就住你家小卖部后面那栋楼三单元。我妈说咱们分在一个班。"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "text": "我叫周叙。前面拐弯就是学校，我走过两次。"
+    },
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "scene": "一（2）班教室",
+      "text": "八点整。一柄木头教鞭轻轻敲在黑板槽沿上，原本嗡嗡响的教室瞬间安静下来。"
+    },
+    {
+      "speakerId": "teacher",
+      "speakerName": "赵敏",
+      "mood": "normal",
+      "text": "我是你们的班主任，姓赵，赵敏。现在找空座位坐好，书包放进桌肚，双手平放在桌面上。"
+    },
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "我手忙脚乱拉开第三排靠窗的椅子坐下，书包往里一推——哗啦一声，侧袋拉链没拉严，那枚五毛硬币滚出来，一路滚到讲台前的过道中央。"
+    },
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "全班几十双眼睛齐刷刷盯住那枚硬币。我耳朵根瞬间烧起来，手脚僵在椅子上。"
+    },
+    {
+      "speakerId": "teacher",
+      "speakerName": "赵敏",
+      "mood": "normal",
+      "text": "刚才掉东西的同学，起来捡回去。顺便报一下名字。"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "text": "报告老师！我叫周叙，我家就在老街口开小卖部，这五毛钱是我从沙发缝里捡的！"
+    },
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "教室安静了两秒，后排不知道谁噗嗤笑了一声。"
+    },
+    {
+      "speakerId": "teacher",
+      "speakerName": "赵敏",
+      "mood": "normal",
+      "text": "坐直。名字叫到谁，谁站起来说「到」，不用把全家户口本背一遍。回去坐好。"
+    },
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "scene": "一（2）班 · 课间",
+      "text": "下课铃终于响了。我长长吐出一口气，把那枚汗津津的五毛硬币摊在桌面上，用袖口擦了擦。"
+    },
+    {
+      "speakerId": "lin_zhixia",
+      "speakerName": "林知夏",
+      "mood": "happy",
+      "text": "你刚才说话声音好大。你带钱来学校干嘛？学校里没有小卖部。"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "text": "我妈说不能丢。你看，一毛的上面没有这个稻穗。"
+    },
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "林知夏凑近看了看，从铅笔盒里抽出一张印着十几颗金色五角星的贴纸，撕下一颗，贴在我那个掉漆的塑料铅笔盒右上角，又一笔一画写下「周叙」两个字。"
+    },
+    {
+      "speakerId": "lin_zhixia",
+      "speakerName": "林知夏",
+      "mood": "happy",
+      "text": "我妈说贴了星星就不会丢东西。你那张奥特曼太歪了，下回我帮你重新贴。"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "mood": "happy",
+      "text": "等放学，我请你吃冰棍，绿豆味的。"
+    },
+    {
+      "speakerId": "lin_zhixia",
+      "speakerName": "林知夏",
+      "mood": "normal",
+      "text": "我妈不让我吃路边摊。不过你家小卖部冰柜里的可以，我妈认识你妈。"
+    }
+  ],
+  "choices": [
+    {
+      "id": "ch01_treat_icebar",
+      "label": "放学真请她吃两根绿豆冰棍，把爸爸塞的五块钱花掉",
+      "hint": "零花钱 −5，林知夏好感 +8，心情 +6",
+      "resultText": "傍晚冰柜前，林知夏举着绿豆冰棍小口小口地咬。她说这叫「各付各的」，然后把自己那根的棍子塞进我兜里当书签。",
+      "effects": {
+        "money": -5,
+        "affinity": {
+          "lin_zhixia": 8
+        },
+        "vitals": {
+          "mood": 6
+        },
+        "stats": {
+          "eq": 2
+        }
+      }
+    },
+    {
+      "id": "ch01_keep_money",
+      "label": "攥着五块钱不动，等自己攒够了零花再说",
+      "hint": "存下备用金，林知夏好感 +3，自律 +2",
+      "resultText": "我把那张五块钱塞回书包最里层，回家路上一直在心里算：五毛一枚，攒到十枚也够请一回的。",
+      "effects": {
+        "affinity": {
+          "lin_zhixia": 3
+        },
+        "stats": {
+          "grit": 2
+        },
+        "vitals": {
+          "mood": 2
+        }
+      }
+    }
+  ]
+}

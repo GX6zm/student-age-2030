@@ -1,0 +1,140 @@
+{
+  "id": "route_su_4",
+  "title": "苏晚晴 · 灯塔之约",
+  "stage": "high",
+  "sceneTag": "区图书馆",
+  "once": true,
+  "priority": 30,
+  "routeCharacterId": "su_wanqing",
+  "routeChapter": 4,
+  "unlockHint": "高中第 62 回合起 · 好感 ≥ 220",
+  "condition": {
+    "stage": "high",
+    "minTurn": 62,
+    "minAffinity": {
+      "su_wanqing": 190
+    }
+  },
+  "speakerId": "su_wanqing",
+  "lines": [
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "高三百日誓师前的周末，城市图书馆四楼暖灯亮到九点半。收拾完最后一叠中英文对照材料，苏晚晴将一枚刻着灯塔剪影的银色金属书签夹进了你的牛津词典里。"
+    },
+    {
+      "speakerId": "su_wanqing",
+      "speakerName": "苏晚晴",
+      "mood": "normal",
+      "text": "我已经正式和父母达成共识了，凭高三实打实的成绩走自己选定的方向。这半年多，真的多亏你每次都能在细节里兜住我。"
+    },
+    {
+      "speakerId": "su_wanqing",
+      "speakerName": "苏晚晴",
+      "mood": "determined",
+      "text": "我习惯做任何长期规划前先确认边界——所以今天我也想坦诚问你一次，{player}。"
+    },
+    {
+      "speakerId": "su_wanqing",
+      "speakerName": "苏晚晴",
+      "mood": "happy",
+      "text": "走过高三这座独木桥后，2030 年的秋天，你愿意和我以恋人身份并肩探索下一段未知，还是做彼此一生最信任的理性挚友？"
+    }
+  ],
+  "choices": [
+    {
+      "id": "su_4_romance",
+      "label": "“我想成为你计划里最温暖的变量——现在就向你正式表白。”",
+      "hint": "开启正式表白仪式（表白加成 +28%）· 好感 +14 · 心情 +15",
+      "condition": {
+        "notFlag": "has_romance_partner"
+      },
+      "resultText": "向来从容的苏晚晴瞬间泛起淡淡红晕，接过你准备好的话头，含笑看着你：“好，我听着呢。”",
+      "effects": {
+        "affinity": {
+          "su_wanqing": 14
+        },
+        "vindicateStoryBonus": {
+          "su_wanqing": 0.28
+        },
+        "stats": {
+          "eq": 12,
+          "logic": 12
+        },
+        "vitals": {
+          "mood": 15,
+          "stress": -8
+        },
+        "promptConfessionId": "su_wanqing",
+        "grantKeepsake": "ks_lighthouse_mark",
+        "setRouteStage": {
+          "classmateId": "su_wanqing",
+          "stage": 4
+        },
+        "groupMessage": {
+          "sender": "苏晚晴",
+          "channel": "dm",
+          "content": "那枚灯塔书签交给你保管了，我也在等你的正式答卷。"
+        }
+      }
+    },
+    {
+      "id": "su_4_bestie",
+      "label": "“我们要做不被他人定义的同行灯塔，在各自热爱的领域顶峰重逢。”",
+      "hint": "挚友线确认 · 好感 +10 · 信息素养 +4 · 思维 +3",
+      "resultText": "苏晚晴目光澄澈地含笑点头：“很契合我们的风格。互相校准航向，绝不迷航。”",
+      "effects": {
+        "affinity": {
+          "su_wanqing": 10
+        },
+        "mastery": {
+          "english": 3
+        },
+        "stats": {
+          "tech": 4,
+          "logic": 9
+        },
+        "vitals": {
+          "mood": 10
+        },
+        "setRelationMode": {
+          "classmateId": "su_wanqing",
+          "mode": "bestie"
+        },
+        "grantKeepsake": "ks_lighthouse_mark",
+        "setRouteStage": {
+          "classmateId": "su_wanqing",
+          "stage": 4
+        }
+      }
+    },
+    {
+      "id": "su_4_goal",
+      "label": "“把所有约定先落到眼前这一套冲刺卷上，考出我们最好的位次！”",
+      "hint": "挚友并行 · 英语/政治 +3 · 自律 +3 · 好感 +6",
+      "resultText": "苏晚晴爽快地收起书签：“好，用最高效的自律兑现未来。”",
+      "effects": {
+        "affinity": {
+          "su_wanqing": 6
+        },
+        "mastery": {
+          "english": 3,
+          "politics": 3
+        },
+        "stats": {
+          "discipline": 3,
+          "logic": 9
+        },
+        "setRelationMode": {
+          "classmateId": "su_wanqing",
+          "mode": "bestie"
+        },
+        "grantKeepsake": "ks_lighthouse_mark",
+        "setRouteStage": {
+          "classmateId": "su_wanqing",
+          "stage": 4
+        }
+      }
+    }
+  ]
+}

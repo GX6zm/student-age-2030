@@ -1,0 +1,55 @@
+{
+  "id": "evt_mid_phone_confiscate",
+  "title": "自习课手机震动风波",
+  "stage": "middle",
+  "sceneTag": "初二教学楼走廊",
+  "once": true,
+  "priority": 7,
+  "condition": {
+    "stage": "middle",
+    "minTurn": 21,
+    "maxTurn": 26
+  },
+  "speakerId": "narrator",
+  "lines": [
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "晚自习正安静刷物理浮力题，你抽屉里的手机忘了关静音，在班主任巡堂的瞬间“嗡嗡”响了两声。"
+    }
+  ],
+  "choices": [
+    {
+      "id": "phone_honest",
+      "label": "主动上交保管直到周末，写份诚恳说明",
+      "hint": "自律 +5，抗压 +3，压力 +6",
+      "resultText": "班主任看你态度干脆，只收管了两天就发还了，还表扬你最近作业字迹工整。",
+      "effects": {
+        "stats": {
+          "discipline": 5,
+          "grit": 3
+        },
+        "vitals": {
+          "stress": 6
+        },
+        "mastery": {
+          "physics": 3
+        }
+      }
+    },
+    {
+      "id": "phone_explain",
+      "label": "“老师这是我妈在家庭群问我晚饭吃没吃，以后一定关机！”",
+      "hint": "情商 +4，免于惩罚",
+      "resultText": "全班憋着笑，班主任哭笑不得地让你把手机塞进书包最底层。",
+      "effects": {
+        "stats": {
+          "eq": 12
+        },
+        "vitals": {
+          "mood": 4
+        }
+      }
+    }
+  ]
+}

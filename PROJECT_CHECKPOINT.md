@@ -84,7 +84,7 @@
 
 ### P2 · 工程与发布
 9. **测试补强**：现覆盖 10 文件 54 条（含存档迁移/导入/占位告白 10 条）；仍需补 store 动作、条件求值、结局、商店、谈判与组件级测试；评估加 lint 与 CI PR 检查。
-10. **剧情编辑器**：`docs/STORY_EDITOR_PLAN.md` 仍为方案稿（推荐本地 Node 服务 + 浏览器 UI + `content/*.json` 单一真源，M0–M3 约 4.5 人日），尚未开工。
+10. ~~**剧情编辑器**~~（**2026-12-16 已交付**）：`tools/story-editor/` 本地 Node 服务 + 零构建 Vue 3 浏览器 UI + `content/*.json` 单一真源；支持事件浏览筛选、基本信息/条件/台词/选项与 effects 可视化编辑、JSON 源码模式、个人线卷首与后日谈文本编辑、保存前服务端校验与字段级定位、自动备份（`content/.backups/`）、内置 VN 风格预览与全量校验。原有 68 个事件（19 日常 + 9 主线 + 40 个人线）已迁移到 `content/events/*.json`，`src/data/events.ts` / `storyMain.ts` / `characterRoutes.ts` 改为从 `content/` 读取；命令：`npm run editor`、`npm run editor:validate`、`npm run editor:test`。详见 `docs/STORY_EDITOR_PLAN.md` 第 9 节。
 11. **发布前检查**：升版本号并同步 `package.json` / `package-lock.json` / `CHANGELOG` / `README` / `PROJECT_CHECKPOINT` / `UI_GAP`；跑四命令；检查 `dist-single` 离线包；提交推送并确认 Pages 部署成功。
 
 ---
@@ -94,7 +94,8 @@
 - 核心引擎：`src/engine/`（`turnEngine.ts` / `academicEngine.ts` / `studentAgeEngine.ts` / `negotiationEngine.ts` / `examBoardEngine.ts` / `endingEngine.ts`）
 - 剧情与配置：`src/data/`（`storyMain.ts` / `characters.ts` / `characterRoutes.ts` / `events.ts` / `romance.ts` / `locations.ts` / `studentAgeRules.ts` / `actions.ts`）
 - 界面组件：`src/components/`（`CityMapView.vue` / `LocationSceneView.vue` / `GrowthNotebookModal.vue` / `TopHeader.vue` 等）
-- 文档：`CHANGELOG.md`（更新日志）/ `PROJECT_CHECKPOINT.md`（本文件，进度与路线图）/ `UI_STYLE_GUIDE.md`（UI 风格规范）/ `docs/UI_GAP_VS_ORIGINAL.md`（v0.3.3 基线差距对照，顶部含 2026-12-15 UI 进展说明）/ `docs/全文写作提示词.txt`（24 章大纲）/ `docs/STORY_EDITOR_PLAN.md`（剧情编辑器方案，未实现）
+- 文档：`CHANGELOG.md`（更新日志）/ `PROJECT_CHECKPOINT.md`（本文件，进度与路线图）/ `UI_STYLE_GUIDE.md`（UI 风格规范）/ `docs/UI_GAP_VS_ORIGINAL.md`（v0.3.3 基线差距对照，顶部含 2026-12-15 UI 进展说明）/ `docs/全文写作提示词.txt`（24 章大纲）/ `docs/STORY_EDITOR_PLAN.md`（剧情编辑器规划与实现说明）
+- 剧情内容（单一真源）：`content/events/*.json`（一个事件一个文件）/ `content/index.json`（分类排序）/ `content/route-summaries.json`（个人线卷首/后日谈）；图形化编辑器：`tools/story-editor/`（`npm run editor` 启动，默认 http://127.0.0.1:4600）
 - 常用命令：
   ```bash
   npm install
@@ -103,4 +104,6 @@
   npm run test          # Vitest 单元测试（含 78 回合平衡模拟）
   npm run build         # 生产构建（GitHub Pages 自动部署源）
   npm run build:single  # 单文件离线 HTML（dist-single/index.html）
+  npm run editor        # 启动图形化剧情 / 文本编辑器
+  npm run editor:validate  # 命令行校验全部剧情内容
   ```

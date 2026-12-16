@@ -1,0 +1,40 @@
+{
+  "id": "evt_mid_high_wall_night",
+  "title": "中考前最后一节晚自习",
+  "stage": "middle",
+  "sceneTag": "初三九班灯火通明的教室",
+  "once": true,
+  "priority": 10,
+  "condition": {
+    "exactTurn": 35
+  },
+  "speakerId": "lin_zhixia",
+  "lines": [
+    {
+      "speakerId": "lin_zhixia",
+      "speakerName": "林知夏",
+      "mood": "normal",
+      "text": "刚下完雨的操场有股青草味。不管下个月中考分数线怎么划，咱小学初中的九年义务教育都要完美收官啦！"
+    }
+  ],
+  "choices": [
+    {
+      "id": "zk_confidence",
+      "label": "“放心，我稳得住，咱们高中部见！”",
+      "hint": "压力 -12，心情 +10，全科小幅提升",
+      "resultText": "卸下过度焦虑，你的临场手感调整到了最佳区间。",
+      "effects": {
+        "vitals": {
+          "stress": -12,
+          "mood": 10,
+          "energy": 8
+        },
+        "allActiveMastery": 2,
+        "affinity": {
+          "lin_zhixia": 6,
+          "lu_chenzhou": 4
+        }
+      }
+    }
+  ]
+}

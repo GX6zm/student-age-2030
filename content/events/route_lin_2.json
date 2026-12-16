@@ -1,0 +1,104 @@
+{
+  "id": "route_lin_2",
+  "title": "林知夏 · 跨班暗号",
+  "stage": "middle",
+  "sceneTag": "二楼走廊",
+  "once": true,
+  "priority": 30,
+  "routeCharacterId": "lin_zhixia",
+  "routeChapter": 2,
+  "unlockHint": "初中第 15 回合起 · 好感 ≥ 80（好友）",
+  "condition": {
+    "stage": "middle",
+    "minTurn": 15,
+    "minAffinity": {
+      "lin_zhixia": 80
+    }
+  },
+  "speakerId": "lin_zhixia",
+  "lines": [
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "升上初中后你们分进了相邻却不同楼层的两个班。课间十分钟的走廊总是人声鼎沸，你刚从楼梯口走过，窗缝里就伸出一只攥着折成三角形便签的手。"
+    },
+    {
+      "speakerId": "lin_zhixia",
+      "speakerName": "林知夏",
+      "mood": "tired",
+      "text": "{player} 救命……我们班新来的语文老师要求每周写两千字读后感，但我刚背完三页历史时间轴，脑子已经糊成一锅粥了。"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "mood": "normal",
+      "text": "你先把纸条塞回来——这回我带了上次整理的历史对比表，顺便也听你讲讲你想写的那本散文集。"
+    },
+    {
+      "speakerId": "lin_zhixia",
+      "speakerName": "林知夏",
+      "mood": "happy",
+      "text": "我就知道关键时刻还是自家 {buddy} 靠谱！话说我最近发现一个超好用又容易翻车的办法，用班级群里流行的 AI 总结助手帮你顺一遍提纲？"
+    },
+    {
+      "speakerId": "lin_zhixia",
+      "speakerName": "林知夏",
+      "mood": "normal",
+      "text": "不过昨天看同桌直接复制粘贴交上去，当场被老师挑出五处编造的引文……幸好我先自己写了三百字真实感受再让它查语病。"
+    }
+  ],
+  "choices": [
+    {
+      "id": "lin_2_notes",
+      "label": "“来对练！我给你讲历史脉络，你帮我打磨议论文开头。”",
+      "hint": "好感 +10 · 语文/历史 +3 · 压力 -5",
+      "resultText": "午休二十分钟变成了效率最高的小型沙龙，你们互相在笔记角画下了各自独有的暗号涂鸦。",
+      "effects": {
+        "affinity": {
+          "lin_zhixia": 10
+        },
+        "mastery": {
+          "chinese": 3,
+          "history": 3
+        },
+        "stats": {
+          "logic": 6,
+          "eq": 9
+        },
+        "vitals": {
+          "stress": -5,
+          "mood": 6
+        },
+        "setRouteStage": {
+          "classmateId": "lin_zhixia",
+          "stage": 2
+        }
+      }
+    },
+    {
+      "id": "lin_2_milktea",
+      "label": "“周末放学去巷口老店买杯豆乳茶，顺便把草稿当面读一遍。”",
+      "hint": "好感 +12 · 心情 +10 · 压力 -8",
+      "resultText": "热腾腾的豆乳泡沫消散了初中的慌乱感，林知夏在街灯下念完作文最后一段时笑得格外灿烂。",
+      "effects": {
+        "affinity": {
+          "lin_zhixia": 12
+        },
+        "mastery": {
+          "chinese": 2
+        },
+        "stats": {
+          "eq": 12
+        },
+        "vitals": {
+          "stress": -8,
+          "mood": 10
+        },
+        "setRouteStage": {
+          "classmateId": "lin_zhixia",
+          "stage": 2
+        }
+      }
+    }
+  ]
+}

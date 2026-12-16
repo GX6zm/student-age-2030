@@ -1,0 +1,126 @@
+{
+  "id": "story_e1_ch05_afterschool",
+  "title": "第五章　空了一半的四点半教室",
+  "stage": "elementary",
+  "sceneTag": "四点半的教室",
+  "once": true,
+  "priority": 90,
+  "condition": {
+    "exactTurn": 7
+  },
+  "speakerId": "narrator",
+  "lines": [
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "scene": "四点半的教室",
+      "text": "四年级秋天的四点半，教室空了一半。以前这个点，一半人要赶去校外的补习班；这个秋天补习班关了，椅子整整齐齐地空着。"
+    },
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "赵敏在讲台上批作业，剩下的人趴在桌上写。窗外的天已经发灰，走廊的灯提前亮了。"
+    },
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "scene": "教室后排 · 许桃的桌面",
+      "text": "后排忽然响了一声纸响。我回头，看见一个扎双丸子头的女生把草稿纸折成尖头，正往抽屉里塞，袖口别着三四个社团徽章。"
+    },
+    {
+      "speakerId": "heroine_3",
+      "speakerName": "许桃",
+      "mood": "happy",
+      "text": "（压低了声音）快看快看！我刚折的这架双翼机能直接飞过三楼走廊！"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "text": "（小声）老师说走廊不许跑。"
+    },
+    {
+      "speakerId": "heroine_3",
+      "speakerName": "许桃",
+      "text": "我又不跑。我让它飞。"
+    },
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "scene": "走廊 · 三楼",
+      "text": "放学铃响，许桃抱着十几架用废草稿纸折的飞机站在走廊尽头。留校的孩子围成一圈，谁也不敢第一个扔。"
+    },
+    {
+      "speakerId": "heroine_3",
+      "speakerName": "许桃",
+      "mood": "happy",
+      "text": "（把一架塞到我手里）你扔。你算得准，肯定飞得远。"
+    },
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "飞机纸边还留着没擦干净的铅笔算式。我把胳膊抡圆了往前一送，它擦着栏杆飞出去，拐了个弯，落在走廊另一头。"
+    },
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "孩子们「哇」了一声，挤到栏杆边去看。许桃在原地蹦了两下，丸子头上的黄色小夹子跟着一跳一跳。"
+    },
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "scene": "校门口 · 放学",
+      "text": "校门口的梧桐落了一地叶子。我背着书包往外走，许桃从后面追上来，帆布包上的徽章叮当作响。"
+    },
+    {
+      "speakerId": "heroine_3",
+      "speakerName": "许桃",
+      "mood": "normal",
+      "text": "看见没！这就是我们「留校小队」的第一架试飞机。你入不入队？"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "text": "入队要干嘛？"
+    },
+    {
+      "speakerId": "heroine_3",
+      "speakerName": "许桃",
+      "mood": "happy",
+      "text": "负责算。这架为什么能飞那么远，你得给我算出来。算不出来就再折十架。"
+    }
+  ],
+  "choices": [
+    {
+      "id": "ch05_join_squad",
+      "label": "入队。第二天带了一把直尺和一本草稿本",
+      "hint": "心情 +6，许桃好感 +6，情商 +2",
+      "resultText": "我把飞机的翼展、折角、出手高度都量了一遍，算出它比别人的多飞了四米二。许桃把那张草稿纸压在社团徽章盒里，说这是「留校小队」的第一份图纸。",
+      "effects": {
+        "vitals": {
+          "mood": 6
+        },
+        "affinity": {
+          "heroine_3": 6
+        },
+        "stats": {
+          "eq": 2
+        }
+      }
+    },
+    {
+      "id": "ch05_go_home",
+      "label": "不入队，四点半回家帮妈妈看店",
+      "hint": "亲子关系 +4，抗压 +2",
+      "resultText": "我回家把柜台擦了，把辣条按价钱一根根码好。妈妈从围裙口袋里摸出一颗水果糖放在我手边，什么也没说。",
+      "effects": {
+        "parentBond": 4,
+        "stats": {
+          "grit": 2
+        },
+        "vitals": {
+          "mood": 1
+        }
+      }
+    }
+  ]
+}

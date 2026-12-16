@@ -1,0 +1,102 @@
+{
+  "id": "route_lin_1",
+  "title": "林知夏 · 半张贴纸",
+  "stage": "elementary",
+  "sceneTag": "文具店台阶",
+  "once": true,
+  "priority": 30,
+  "routeCharacterId": "lin_zhixia",
+  "routeChapter": 1,
+  "unlockHint": "小学第 3 回合起 · 好感 ≥ 30（朋友）",
+  "condition": {
+    "stage": "elementary",
+    "minTurn": 3,
+    "minAffinity": {
+      "lin_zhixia": 30
+    }
+  },
+  "speakerId": "lin_zhixia",
+  "lines": [
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "下午四点半，小学门卫室旁的槐树影拉得老长。林知夏背着粉色双肩包蹲在文具店台阶上，怀里抱着一个掉漆的小饼干铁盒。"
+    },
+    {
+      "speakerId": "lin_zhixia",
+      "speakerName": "林知夏",
+      "mood": "happy",
+      "text": "{player}，快过来！我找了三天，终于凑齐这套星空水豚贴纸了——不过老板只剩最后一张金边闪卡。"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "mood": "normal",
+      "text": "那你最喜欢哪一只？我可以先挑普通款，闪卡留给你贴在听写本封面上。"
+    },
+    {
+      "speakerId": "lin_zhixia",
+      "speakerName": "林知夏",
+      "mood": "determined",
+      "text": "才不要呢！我拿美工刀小心地从中间裁开啦——一半贴你新买的错题本，一半放我铁盒最底下一层。"
+    },
+    {
+      "speakerId": "lin_zhixia",
+      "speakerName": "林知夏",
+      "mood": "happy",
+      "text": "以后不管升上几年级，咱们每次月考拿了满分，就在这半张贴纸背面画一颗小星星，看谁先凑满十颗！"
+    }
+  ],
+  "choices": [
+    {
+      "id": "lin_1_swear",
+      "label": "“拉钩盖章！谁半途偷懒就请对方喝一周橘子汽水。”",
+      "hint": "好感 +10 · 语文 +3 · 心情 +8",
+      "resultText": "林知夏笑得眼睛弯成月牙，把那半张金边贴纸郑重地按在了你的笔记本扉页上。",
+      "effects": {
+        "affinity": {
+          "lin_zhixia": 10
+        },
+        "mastery": {
+          "chinese": 3
+        },
+        "stats": {
+          "eq": 9,
+          "grit": 2
+        },
+        "vitals": {
+          "mood": 8
+        },
+        "grantKeepsake": "ks_sticker",
+        "setRouteStage": {
+          "classmateId": "lin_zhixia",
+          "stage": 1
+        }
+      }
+    },
+    {
+      "id": "lin_1_diary",
+      "label": "“顺便教我写一段日记吧，我总觉得自己作文干巴巴的。”",
+      "hint": "好感 +8 · 语文 +4 · 英语 +2",
+      "resultText": "林知夏立刻化身小老师，趴在水泥台阶上用彩笔帮你把流水账改成了有画面感的短文。",
+      "effects": {
+        "affinity": {
+          "lin_zhixia": 8
+        },
+        "mastery": {
+          "chinese": 4,
+          "english": 2
+        },
+        "stats": {
+          "discipline": 2,
+          "eq": 6
+        },
+        "grantKeepsake": "ks_sticker",
+        "setRouteStage": {
+          "classmateId": "lin_zhixia",
+          "stage": 1
+        }
+      }
+    }
+  ]
+}

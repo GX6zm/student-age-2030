@@ -1,0 +1,62 @@
+{
+  "id": "evt_high_orientation",
+  "title": "新高中军训与神秘转校生",
+  "stage": "high",
+  "sceneTag": "高中部报告厅门前",
+  "once": true,
+  "priority": 10,
+  "condition": {
+    "exactTurn": 37
+  },
+  "speakerId": "su_wanqing",
+  "lines": [
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "步入高中，你的学习主力工具多了一台学习平板。军训休息时，一位拿着英文原版杂志的女生走过来借充电宝。"
+    },
+    {
+      "speakerId": "su_wanqing",
+      "speakerName": "苏晚晴",
+      "mood": "normal",
+      "text": "谢啦，我叫苏晚晴，刚转来咱们班。听说这届新高考 3+1+2 赋分竞争挺卷的，趁高一上学期，咱们一起把九科底子摸稳点？"
+    }
+  ],
+  "choices": [
+    {
+      "id": "su_exchange",
+      "label": "递上充电宝，顺便请教她的平板高效记笔记方法",
+      "hint": "信息素养 +5，英语 +4，苏晚晴好感 +10",
+      "resultText": "苏晚晴顺手给你发了一份她整理的思维导图模板，干货密度惊人。",
+      "effects": {
+        "affinity": {
+          "su_wanqing": 10
+        },
+        "stats": {
+          "tech": 5,
+          "discipline": 2
+        },
+        "mastery": {
+          "english": 4
+        }
+      }
+    },
+    {
+      "id": "su_welcome",
+      "label": "热情带她认一认食堂、操场和图书馆好座位",
+      "hint": "情商 +5，心情 +8，苏晚晴好感 +12",
+      "resultText": "高冷的外表下，苏晚晴笑起来其实很有亲和力：“谢啦，以后有好玩的地方记得叫我。”",
+      "effects": {
+        "affinity": {
+          "su_wanqing": 12
+        },
+        "stats": {
+          "eq": 15
+        },
+        "vitals": {
+          "mood": 8
+        }
+      }
+    }
+  ]
+}

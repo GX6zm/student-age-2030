@@ -1,0 +1,90 @@
+{
+  "id": "route_h5_4",
+  "title": "【预留】女角色·第 4 幕",
+  "stage": "high",
+  "sceneTag": "待补充场景",
+  "location": "street",
+  "once": true,
+  "priority": 25,
+  "routeCharacterId": "heroine_5",
+  "routeChapter": 4,
+  "unlockHint": "第 63 回合起 · 好感 ≥ 190（剧情/立绘待补充）",
+  "condition": {
+    "minTurn": 63,
+    "minAffinity": {
+      "heroine_5": 190
+    }
+  },
+  "speakerId": "heroine_5",
+  "lines": [
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "【预留人物剧情位】这里是该角色第 4 幕个人剧情的标准接口位置。"
+    },
+    {
+      "speakerId": "heroine_5",
+      "speakerName": "待定女角色",
+      "mood": "happy",
+      "text": "未来的某一天，属于我们的故事与专属 CG 就会填满这里！"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "mood": "normal",
+      "text": "先记下这一页的相遇，期待后续补完更多日常与心事。"
+    },
+    {
+      "speakerId": "heroine_5",
+      "speakerName": "待定女角色",
+      "mood": "normal",
+      "text": "（第 4 幕触发与关系推进已全部就绪，选择下方即可推进。）"
+    }
+  ],
+  "choices": [
+    {
+      "id": "h5_4_romance",
+      "label": "【预留表白触发】正式向她表达心意（待补写台词）",
+      "hint": "开启正式表白仪式 · 好感 +12",
+      "condition": {
+        "notFlag": "has_romance_partner"
+      },
+      "resultText": "（预留女角色第四幕表白剧情占位，后续可直接填入定制台词。）",
+      "effects": {
+        "affinity": {
+          "heroine_5": 12
+        },
+        "vindicateStoryBonus": {
+          "heroine_5": 0.25
+        },
+        "promptConfessionId": "heroine_5",
+        "setRouteStage": {
+          "classmateId": "heroine_5",
+          "stage": 4
+        }
+      }
+    },
+    {
+      "id": "h5_4_bestie",
+      "label": "【预留挚友线】保持一生挚友约定（待补写台词）",
+      "hint": "确认挚友关系 · 好感 +10 · 情商 +12",
+      "resultText": "（预留女角色第四幕挚友剧情占位，后续可直接填入定制台词。）",
+      "effects": {
+        "affinity": {
+          "heroine_5": 10
+        },
+        "stats": {
+          "eq": 12
+        },
+        "setRelationMode": {
+          "classmateId": "heroine_5",
+          "mode": "bestie"
+        },
+        "setRouteStage": {
+          "classmateId": "heroine_5",
+          "stage": 4
+        }
+      }
+    }
+  ]
+}

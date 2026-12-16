@@ -31,7 +31,9 @@
 - **存档**：自动存档随行动落盘，另有 3 个手动存档位与 JSON 导入/导出；支持旧档迁移、存储失败提示，以及标题页/存档面板的二次确认与「清空本机存档」。
 - **界面（2026-12-15）**：标题页、顶栏、成长手账、AVG 快捷条/日志与轻遮罩、场景热点、场景淡入已按 `docs/UI_GAP_VS_ORIGINAL.md` 完成一轮还原度升级；仍缺多立绘/说话者高亮、表情差分、BGM/环境音、商店木货架、直板手机机身、年代报纸、名人堂、设置/引导/快捷键与细粒度可点家具。
 - **验证**：`npm run typecheck`、`npm run test`（10 个测试文件、54 条用例）、`npm run build`、`npm run build:single` 均通过。
-- **尚未完成（按优先级）**：①多立绘/说话者高亮/表情差分 → ②BGM/环境音与设置/引导/快捷键 → ③商店木货架/直板手机/年代报纸/名人堂/手账表格化/细粒度家具热点 → ④4 位预留女主正式化（人设/立绘/CG/个人线）与林知夏/苏晚晴 6 张 CG → ⑤卷二、卷三主线与事件扩充 → ⑥测试补强与剧情编辑器。完整路线图见 [PROJECT_CHECKPOINT.md](./PROJECT_CHECKPOINT.md) 第 3 节；`docs/UI_GAP_VS_ORIGINAL.md` 为 v0.3.3 基线快照，顶部已附 2026-12-15 进展说明，计数以当前代码为准。
+- **尚未完成（按优先级）**：①多立绘/说话者高亮/表情差分 → ②BGM/环境音与设置/引导/快捷键 → ③商店木货架/直板手机/年代报纸/名人堂/手账表格化/细粒度家具热点 → ④4 位预留女主正式化（人设/立绘/CG/个人线）与林知夏/苏晚晴 6 张 CG → ⑤卷二、卷三主线与事件扩充 → ⑥测试补强与发布前检查（图形化剧情/文本编辑器已交付，见下文）。完整路线图见 [PROJECT_CHECKPOINT.md](./PROJECT_CHECKPOINT.md) 第 3 节；`docs/UI_GAP_VS_ORIGINAL.md` 为 v0.3.3 基线快照，顶部已附 2026-12-15 进展说明，计数以当前代码为准。
+
+- **图形化剧情 / 文本编辑器（2026-12-16）**：`npm run editor` 启动本地编辑器（`http://127.0.0.1:4600`），可可视化编辑主线剧情、日常/节点事件、40 条角色个人线以及个人线卷首/后日谈文本；支持条件与效果表单、台词/选项排序、JSON 源码编辑、保存前校验（拦截错误说话人、非法字段、越界章节等）、自动备份、内置 VN 风格剧情预览与全量校验。剧情数据的单一真源已迁移到 `content/events/*.json`、`content/index.json` 与 `content/route-summaries.json`，运行时由 `src/data/contentEvents.ts` 直接读取。
 
 ## 技术栈
 
@@ -58,6 +60,47 @@ npm run build
 # 5. 构建单文件离线 HTML（输出到 dist-single/index.html）
 npm run build:single
 ```
+
+## 图形化剧情 / 文本编辑器
+
+```bash
+# 启动本地编辑器（Node 内置 http 服务，默认端口 4600，仅监听 127.0.0.1）
+npm run editor
+
+# 命令行校验全部剧情内容（与编辑器保存前的校验规则一致）
+npm run editor:validate
+
+# 编辑器校验器单元测试
+npm run editor:test
+```
+
+启动后打开 <http://127.0.0.1:4600/>：
+
+- **事件浏览**：左侧按分类（主线 / 日常事件 / 角色个人线）、学段、角色、地点筛选，支持搜索标题、id、台词、选项与 flag。
+- **可视化编辑**：基本信息、触发条件 `condition`、台词序列（增删、上移/下移、复制、自动补全说话人、92 字提示）、选项与 `effects` 表单（好感、属性、状态、学科、flag、消息、动态、关系模式等）都可以直接填写；可选字段留空不会写入 JSON。
+- **源码模式**：可切换到 JSON 源码直接编辑并“应用 JSON 到表单”，已有事件不能修改 id（需要新 id 请“另存为副本”）。
+- **校验与保存**：保存前服务端校验，错误会阻断写入并定位到字段路径；`Ctrl+S` 保存；旧版本自动备份到 `content/.backups/`（保留最近 10 份）；删除事件也会先备份。
+- **预览**：点击“预览”以内置 VN 风格对话框逐句播放，支持场景标签、立绘/背景预览与选项结果展示（占位女角色暂无立绘）。
+- **个人线文本**：切换到“个人线文本”页签可编辑 8 位角色的路线标题、五幕章节名与四档 2030 后日谈。
+
+数据布局：
+
+```text
+content/
+  events/<event-id>.json     # 一个事件一个文件（68 个：19 日常 + 9 主线 + 40 个人线）
+  index.json                 # 分类与排序（categories.events / story / routes）
+  route-summaries.json       # 个人线卷首与后日谈文本
+  .backups/                  # 编辑器自动备份（已加入 .gitignore）
+tools/story-editor/
+  server.mjs                 # 本地编辑器服务 + 保存/校验/备份 API
+  validate.mjs               # 校验器（服务端与 CLI 共用）
+  metadata.mjs               # 编辑器表单元数据
+  export-ts.mjs              # 旧数据一次性导出迁移脚本（保留作记录）
+  validate.test.mjs          # 校验器 node:test 测试
+  ui/                        # 零构建的 Vue 3 编辑器前端
+```
+
+运行时代码（`src/data/events.ts`、`src/data/storyMain.ts`、`src/data/characterRoutes.ts`）现在只从 `content/` 读取并导出事件数组；修改剧情请优先使用编辑器或直接修改 JSON，不要再往这些 TS 文件里写事件数据。
 
 ## GitHub Pages 自动部署说明
 
@@ -96,12 +139,13 @@ npm run dev
 ### 3. 常见内容扩展目录指引
 
 - `PROJECT_CHECKPOINT.md`：当前断点说明、历史平衡测试基线、已完成进度与下一步路线图
-- `src/data/storyMain.ts`：卷一（小学）9 章主线事件与 24 章大纲的落点
-- `src/data/characters.ts` / `src/data/characterRoutes.ts`：6 女 + 2 男角色定义、40 幕个人线结构（林知夏/苏晚晴各 5 幕完整，陆沉舟/陈燃兄弟线，4 位预留角色各 5 幕占位）与 2030 后日谈
+- `content/events/story_*.json`：卷一（小学）9 章主线事件（`src/data/storyMain.ts` 只是读取并导出；编辑器“剧情事件”可直接改）
+- `content/events/evt_*.json`：各学段日常随机与节点 AVG 事件（对应 `src/data/events.ts`）
+- `content/events/route_*.json` / `content/route-summaries.json`：40 幕个人线事件（林知夏/苏晚晴各 5 幕完整，陆沉舟/陈燃兄弟线，4 位预留角色各 5 幕占位）与卷首/2030 后日谈（对应 `src/data/characterRoutes.ts`）
+- `src/data/characters.ts`：6 女 + 2 男角色定义
 - `docs/全文写作提示词.txt`：24 章（卷一 9 章 + 卷二 7 章 + 卷三 8 章）写作大纲与角色表
 - `src/data/locations.ts` / `src/data/actions.ts`：6 城区地图锚点与分地点行动列表
 - `src/data/studentAgeRules.ts`：三维阈值、社交容量、学习压力与对数公式常数表
-- `src/data/events.ts`：各学段日常随机与节点 AVG 事件
 - `src/data/booksAndKeepsakes.ts`：书店藏书与珍视物品收藏柜定义
 - `src/data/minigameBank.ts`：随堂提问、大考压轴题与 AI 找茬题库
 - `src/data/parents.ts`：和爸妈交流话题与各阶段家庭对话

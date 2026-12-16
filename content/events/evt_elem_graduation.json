@@ -1,0 +1,64 @@
+{
+  "id": "evt_elem_graduation",
+  "title": "六年级毕业同学录",
+  "stage": "elementary",
+  "sceneTag": "毕业前的下午茶课桌",
+  "once": true,
+  "priority": 9,
+  "condition": {
+    "exactTurn": 11
+  },
+  "speakerId": "lin_zhixia",
+  "lines": [
+    {
+      "speakerId": "lin_zhixia",
+      "speakerName": "林知夏",
+      "mood": "normal",
+      "text": "下个月就要小升初啦！你看，大家都传了一圈毕业册，我特意把第一页留给你！"
+    },
+    {
+      "speakerId": "lin_zhixia",
+      "speakerName": "林知夏",
+      "mood": "determined",
+      "text": "不管以后分到哪所初中、哪个班，咱们都要一直当互相撑腰的{buddy}，不许忘了我！"
+    }
+  ],
+  "choices": [
+    {
+      "id": "grad_study",
+      "label": "“一起冲好一点的初中班，写满最后一套小升初卷！”",
+      "hint": "语数英各 +3，抗压 +3",
+      "resultText": "你们头碰头把最后几道行程问题和阅读理解啃了下来。",
+      "effects": {
+        "mastery": {
+          "chinese": 3,
+          "math": 3,
+          "english": 3
+        },
+        "stats": {
+          "grit": 3
+        },
+        "affinity": {
+          "lin_zhixia": 8
+        }
+      }
+    },
+    {
+      "id": "grad_promise",
+      "label": "认真在纪念册写下祝福并合影留念",
+      "hint": "情商 +4，心情 +10，好感 +10",
+      "resultText": "多年后翻出这张笑得露出一排牙的合照，依然会想起那个蝉鸣刺耳的六月。",
+      "effects": {
+        "affinity": {
+          "lin_zhixia": 10
+        },
+        "stats": {
+          "eq": 12
+        },
+        "vitals": {
+          "mood": 10
+        }
+      }
+    }
+  ]
+}

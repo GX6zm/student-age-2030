@@ -1,0 +1,60 @@
+{
+  "id": "evt_mid_biogeo_sprint",
+  "title": "初二地生小中考倒计时",
+  "stage": "middle",
+  "sceneTag": "初二教室黑板旁",
+  "once": true,
+  "priority": 10,
+  "condition": {
+    "exactTurn": 26
+  },
+  "speakerId": "chen_ran",
+  "lines": [
+    {
+      "speakerId": "chen_ran",
+      "speakerName": "陈燃",
+      "mood": "tired",
+      "text": "下个回合就是地理和生物小中考了！我昨晚梦见世界气候分布图和细胞有丝分裂混在一起追着我跑……"
+    }
+  ],
+  "choices": [
+    {
+      "id": "biogeo_group",
+      "label": "拉上陈燃和陆沉舟一起过一遍高频错题图谱",
+      "hint": "地理 +7，生物 +7，全员关系拉近",
+      "resultText": "三个人在黑板上互相出题抽考，经纬线和遗传规律居然一口气全记牢了。",
+      "effects": {
+        "mastery": {
+          "geography": 7,
+          "biology": 7
+        },
+        "affinity": {
+          "chen_ran": 6,
+          "lu_chenzhou": 5
+        },
+        "vitals": {
+          "stress": 4
+        }
+      }
+    },
+    {
+      "id": "biogeo_solo",
+      "label": "自己做一套冲刺思维导图并早点睡觉保状态",
+      "hint": "地理 +5，生物 +5，精力 +10",
+      "resultText": "思路清楚比熬夜硬背管用得多，你踏实地迎向第一场中考科目。",
+      "effects": {
+        "mastery": {
+          "geography": 5,
+          "biology": 5
+        },
+        "vitals": {
+          "energy": 10,
+          "stress": -5
+        },
+        "stats": {
+          "discipline": 3
+        }
+      }
+    }
+  ]
+}

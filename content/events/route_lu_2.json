@@ -1,0 +1,101 @@
+{
+  "id": "route_lu_2",
+  "title": "陆沉舟 · 停电实验室",
+  "stage": "middle",
+  "sceneTag": "电学实验室",
+  "once": true,
+  "priority": 30,
+  "routeCharacterId": "lu_chenzhou",
+  "routeChapter": 2,
+  "unlockHint": "初中第 24 回合起 · 好感 ≥ 70",
+  "condition": {
+    "stage": "middle",
+    "minTurn": 24,
+    "minAffinity": {
+      "lu_chenzhou": 70
+    }
+  },
+  "speakerId": "lu_chenzhou",
+  "lines": [
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "初二秋夜突然下起暴雨，教学楼供电跳闸。实验楼二楼的走廊陷入一片漆黑，只剩物理桌面那盏手摇应急小手电还亮着微弱暖光。"
+    },
+    {
+      "speakerId": "lu_chenzhou",
+      "speakerName": "陆沉舟",
+      "mood": "shock",
+      "text": "电路没过载，应该是总配电室受潮了。你先别急，我们把这套滑动变阻器的极限功率推导抄完就下楼。"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "mood": "normal",
+      "text": "正好我帮你打着手电照明——话说你平时每天写完学校作业还要加练两小时竞赛，都不会觉得枯燥吗？"
+    },
+    {
+      "speakerId": "lu_chenzhou",
+      "speakerName": "陆沉舟",
+      "mood": "normal",
+      "text": "怎么会不枯燥。遇到卡三天都解不出的构型，我也会怀疑自己是不是只有三分钟天赋。"
+    },
+    {
+      "speakerId": "lu_chenzhou",
+      "speakerName": "陆沉舟",
+      "mood": "happy",
+      "text": "但只要你坐在旁边一起咬着笔杆硬算，好像“卡壳”这件事也没那么让人孤单了。"
+    }
+  ],
+  "choices": [
+    {
+      "id": "lu_2_derive",
+      "label": "“那今晚趁断电前把这组等效电路干掉！我算左支路，你算右支路。”",
+      "hint": "好感 +10 · 物理 +5 · 思维 +3",
+      "resultText": "两个人在暴雨夜的手电光圈下接力完成了一页密密麻麻的公式，来电那一刻甚至响起了默契的击拳声。",
+      "effects": {
+        "affinity": {
+          "lu_chenzhou": 10
+        },
+        "mastery": {
+          "physics": 5,
+          "math": 2
+        },
+        "stats": {
+          "logic": 9,
+          "grit": 3
+        },
+        "setRouteStage": {
+          "classmateId": "lu_chenzhou",
+          "stage": 2
+        }
+      }
+    },
+    {
+      "id": "lu_2_talk",
+      "label": "“就算卡壳三天我也在旁边陪着，以后考前不许一个人硬扛。”",
+      "hint": "好感 +12 · 压力 -8 · 情商 +3",
+      "resultText": "陆沉舟合上实验报告顿了两秒，轻声说了句“嗯，算你一个”，雨声似乎也柔和了不少。",
+      "effects": {
+        "affinity": {
+          "lu_chenzhou": 25
+        },
+        "mastery": {
+          "physics": 3
+        },
+        "stats": {
+          "eq": 9,
+          "logic": 6
+        },
+        "vitals": {
+          "stress": -8,
+          "mood": 8
+        },
+        "setRouteStage": {
+          "classmateId": "lu_chenzhou",
+          "stage": 2
+        }
+      }
+    }
+  ]
+}

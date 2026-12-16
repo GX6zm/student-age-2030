@@ -1,0 +1,102 @@
+{
+  "id": "route_lu_3",
+  "title": "陆沉舟 · 算法夜",
+  "stage": "high",
+  "sceneTag": "竞赛机房外",
+  "once": true,
+  "priority": 30,
+  "routeCharacterId": "lu_chenzhou",
+  "routeChapter": 3,
+  "unlockHint": "高中第 40 回合起 · 好感 ≥ 140",
+  "condition": {
+    "stage": "high",
+    "minTurn": 40,
+    "minAffinity": {
+      "lu_chenzhou": 140
+    }
+  },
+  "speakerId": "lu_chenzhou",
+  "lines": [
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "高一省队模拟赛榜发下来，向来稳坐第一梯队的陆沉舟因为边界数据溢出少拿了四十分。深夜机房走廊只有他一个人盯着冷风里的饮料机出神。"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "mood": "normal",
+      "text": "喏，给你带了杯热拿铁。省队选拔还有下轮，不至于站这儿跟自动贩卖机较劲吧？"
+    },
+    {
+      "speakerId": "lu_chenzhou",
+      "speakerName": "陆沉舟",
+      "mood": "tired",
+      "text": "明明核心状态转移方程十分钟就推出来了，最后却死在一个 `long long` 溢出上……太低级了。"
+    },
+    {
+      "speakerId": "lu_chenzhou",
+      "speakerName": "陆沉舟",
+      "mood": "normal",
+      "text": "连学校借的 AI 代码辅助我都习惯性关了，就想靠自己打穿，结果越着急越漏低级错。"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "mood": "determined",
+      "text": "越是神仙打架才越拼平常心。把这套出错用例写进咱们的高中避坑清单里，下回上场前一起默读一遍！"
+    }
+  ],
+  "choices": [
+    {
+      "id": "lu_3_debug",
+      "label": "“进机房，我当你的‘人工对拍测试员’，今晚陪你重写完这三道题。”",
+      "hint": "好感 +12 · 信息素养 +4 · 物理/数学 +3",
+      "resultText": "陆沉舟接过温热的纸杯喝了一大口，重新坐回屏幕前时眼神已恢复如刀般的清明。",
+      "effects": {
+        "affinity": {
+          "lu_chenzhou": 25
+        },
+        "mastery": {
+          "math": 3,
+          "physics": 3
+        },
+        "stats": {
+          "tech": 4,
+          "logic": 9,
+          "grit": 2
+        },
+        "vitals": {
+          "stress": -5
+        },
+        "setRouteStage": {
+          "classmateId": "lu_chenzhou",
+          "stage": 3
+        }
+      }
+    },
+    {
+      "id": "lu_3_walk",
+      "label": "“今晚封机！跟我去操场走两圈吹吹风，明天效率才能翻倍。”",
+      "hint": "好感 +12 · 心情 +10 · 抗压 +4",
+      "resultText": "在跑道吹风的二十分钟里，陆沉舟第一次一口气讲了好多关于未来航空航天与智能系统的设想。",
+      "effects": {
+        "affinity": {
+          "lu_chenzhou": 25
+        },
+        "stats": {
+          "grit": 4,
+          "eq": 9
+        },
+        "vitals": {
+          "stress": -10,
+          "mood": 10
+        },
+        "setRouteStage": {
+          "classmateId": "lu_chenzhou",
+          "stage": 3
+        }
+      }
+    }
+  ]
+}

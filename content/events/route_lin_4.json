@@ -1,0 +1,138 @@
+{
+  "id": "route_lin_4",
+  "title": "林知夏 · 烟火夜",
+  "stage": "high",
+  "sceneTag": "银杏小道",
+  "once": true,
+  "priority": 30,
+  "routeCharacterId": "lin_zhixia",
+  "routeChapter": 4,
+  "unlockHint": "高中第 46 回合起 · 好感 ≥ 230",
+  "condition": {
+    "stage": "high",
+    "minTurn": 46,
+    "minAffinity": {
+      "lin_zhixia": 230
+    }
+  },
+  "speakerId": "lin_zhixia",
+  "lines": [
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "高二跨年晚会刚散场，操场外围响起附近居民区零星升空的礼花声。人群顺着校门涌出去，你和林知夏默契地拐进平时少有人走的银杏小道。"
+    },
+    {
+      "speakerId": "lin_zhixia",
+      "speakerName": "林知夏",
+      "mood": "happy",
+      "text": "刚才在礼堂后台主持完节目，好多人找我拍照，可我下台第一个就在找你穿的那件外套在哪排座位。"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "mood": "normal",
+      "text": "我一直坐在第三排靠窗，还帮你录了全段开场白——你今晚比高一开学时自信了好多。"
+    },
+    {
+      "speakerId": "lin_zhixia",
+      "speakerName": "林知夏",
+      "mood": "normal",
+      "text": "{player}，我们从碰电话手表开始已经认识十多年了……有时候站在台上看向下面，我总会想一个问题。"
+    },
+    {
+      "speakerId": "lin_zhixia",
+      "speakerName": "林知夏",
+      "mood": "determined",
+      "text": "等 2030 年高考结束、大家都变成真正的大人之后，你希望我还是单纯的“发小”，还是……能一直陪在身边的那个人？"
+    }
+  ],
+  "choices": [
+    {
+      "id": "lin_4_romance",
+      "label": "“不只做发小——我想正式向你表白，去同一所大学城。”",
+      "hint": "开启正式表白仪式（表白加成 +28%）· 好感 +14 · 心情 +15",
+      "condition": {
+        "notFlag": "has_romance_partner"
+      },
+      "resultText": "远处的烟火恰巧在头顶炸开暖金色碎光，林知夏指尖轻轻勾住你的衣袖，等着你正式说出那句话……",
+      "effects": {
+        "affinity": {
+          "lin_zhixia": 14
+        },
+        "vindicateStoryBonus": {
+          "lin_zhixia": 0.28
+        },
+        "stats": {
+          "eq": 15,
+          "grit": 3
+        },
+        "vitals": {
+          "mood": 15,
+          "stress": -8
+        },
+        "promptConfessionId": "lin_zhixia",
+        "setRouteStage": {
+          "classmateId": "lin_zhixia",
+          "stage": 4
+        },
+        "groupMessage": {
+          "sender": "林知夏",
+          "channel": "dm",
+          "content": "今晚银杏道上的心意我收到了，随时等你正式开口～"
+        }
+      }
+    },
+    {
+      "id": "lin_4_bestie",
+      "label": "“你永远是写在我青春扉页第一行的一生挚友，谁也替代不了。”",
+      "hint": "挚友线确认 · 好感 +10 · 情商 +5 · 压力 -10",
+      "resultText": "林知夏长舒一口气，灿烂地伸出手和你轻轻击了个掌：“一言为定，这辈子都要当彼此最稳的后盾！”",
+      "effects": {
+        "affinity": {
+          "lin_zhixia": 10
+        },
+        "stats": {
+          "eq": 15,
+          "discipline": 2
+        },
+        "vitals": {
+          "mood": 12,
+          "stress": -10
+        },
+        "setRelationMode": {
+          "classmateId": "lin_zhixia",
+          "mode": "bestie"
+        },
+        "setRouteStage": {
+          "classmateId": "lin_zhixia",
+          "stage": 4
+        }
+      }
+    },
+    {
+      "id": "lin_4_focus",
+      "label": "“先把高三这场仗打漂亮，未来写进大学录取通知书里兑现。”",
+      "hint": "挚友并行 · 全科 +2 · 自律 +3 · 好感 +6",
+      "resultText": "林知夏认真点点头，眼中闪烁着并肩作战的锐气：“好！那我们就拿高三的成绩单来续约。”",
+      "effects": {
+        "affinity": {
+          "lin_zhixia": 6
+        },
+        "allActiveMastery": 2,
+        "stats": {
+          "discipline": 3,
+          "grit": 3
+        },
+        "setRelationMode": {
+          "classmateId": "lin_zhixia",
+          "mode": "bestie"
+        },
+        "setRouteStage": {
+          "classmateId": "lin_zhixia",
+          "stage": 4
+        }
+      }
+    }
+  ]
+}

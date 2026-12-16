@@ -3,3 +3,4 @@ dist
 dist-single
 .tools
 .DS_Store
+content/.backups/

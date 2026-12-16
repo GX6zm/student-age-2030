@@ -1,0 +1,88 @@
+{
+  "id": "route_lu_5",
+  "title": "陆沉舟 · 终版笔记",
+  "stage": "high",
+  "sceneTag": "考前自习夜",
+  "once": true,
+  "priority": 30,
+  "routeCharacterId": "lu_chenzhou",
+  "routeChapter": 5,
+  "unlockHint": "高三第 70 回合起 · 好感 ≥ 320",
+  "condition": {
+    "stage": "high",
+    "minTurn": 70,
+    "minAffinity": {
+      "lu_chenzhou": 320
+    }
+  },
+  "speakerId": "lu_chenzhou",
+  "lines": [
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "考前停课前的最后一个晚自习，教室里只剩风扇嗡嗡转动的声音。陆沉舟将一本厚厚装订成册的《2030 高考高频思想集》放在你桌面上。"
+    },
+    {
+      "speakerId": "lu_chenzhou",
+      "speakerName": "陆沉舟",
+      "mood": "happy",
+      "text": "里面每一类压轴题都只写了三条关键引理，没有废话，刚好够你考前翻一小时保持手感。"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "mood": "happy",
+      "text": "从初一借你半本红黑笔记开始，到今天居然收到了精装终极版。第一页写着什么？"
+    },
+    {
+      "speakerId": "lu_chenzhou",
+      "speakerName": "陆沉舟",
+      "mood": "determined",
+      "text": "写了句类似代码注释的话——“致我最信赖的并肩者：祝所有努力都在六月精确收敛。”"
+    },
+    {
+      "speakerId": "lu_chenzhou",
+      "speakerName": "陆沉舟",
+      "mood": "happy",
+      "text": "考场别回头，往前冲。我们在考完后的那条大街上再碰头！"
+    }
+  ],
+  "choices": [
+    {
+      "id": "lu_5_finale",
+      "label": "“收下终极秘籍！等出分那天一起请全组吃庆功宴！”",
+      "hint": "个人线圆满完结 · 解锁成就《双星并肩》· 数/物 +4",
+      "resultText": "你把精装本收进考前必带资料袋，心底因那份清冽又坚定的陪伴而变得前所未有的沉稳。",
+      "effects": {
+        "affinity": {
+          "lu_chenzhou": 25
+        },
+        "mastery": {
+          "math": 4,
+          "physics": 4
+        },
+        "stats": {
+          "logic": 15,
+          "grit": 4
+        },
+        "vitals": {
+          "mood": 15,
+          "stress": -12
+        },
+        "setFlag": "route_lu_true_end",
+        "grantKeepsake": "ks_final_notes",
+        "setRouteStage": {
+          "classmateId": "lu_chenzhou",
+          "stage": 5
+        },
+        "socialPost": {
+          "authorId": "lu_chenzhou",
+          "authorName": "陆沉舟",
+          "channel": "moments",
+          "tag": "解题合集",
+          "content": "装订完最后一版考前精简手册。所有推演已经完成，祝我们在六月考场精确收敛。"
+        }
+      }
+    }
+  ]
+}

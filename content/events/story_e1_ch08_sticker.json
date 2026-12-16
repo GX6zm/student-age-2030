@@ -1,0 +1,126 @@
+{
+  "id": "story_e1_ch08_sticker",
+  "title": "第八章　退色的星星贴纸",
+  "stage": "elementary",
+  "sceneTag": "教室 · 靠窗第三排",
+  "once": true,
+  "priority": 80,
+  "condition": {
+    "stage": "elementary",
+    "minTurn": 11,
+    "maxTurn": 12
+  },
+  "unlockHint": "小学六年级 · 毕业考前",
+  "speakerId": "narrator",
+  "lines": [
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "scene": "教室 · 靠窗第三排",
+      "text": "六年级那年秋天，教室后墙的爬山虎红了一半。我从书包里掏出林知夏借我的那本旧漫画，翻到中间——书页被雨水洇过，边角卷成了卷。"
+    },
+    {
+      "speakerId": "lin_zhixia",
+      "speakerName": "林知夏",
+      "mood": "tired",
+      "text": "（翻开看了两页，停住）周叙，这书是我爸从旧书摊淘的。他说过不许折角。"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "text": "我那天在河堤看，风把书页吹翻了，我用手按，越按越卷……"
+    },
+    {
+      "speakerId": "lin_zhixia",
+      "speakerName": "林知夏",
+      "text": "（从桌肚里抽出红皮笔记本，翻开，笔尖悬着）第几次了？"
+    },
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "她的本子上记着密密麻麻的小字：某月某日，周叙借橡皮半天未还；某月某日，说好一起走到路口，他先跑了。"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "text": "（小声）这不是记仇，这是记性好吧。"
+    },
+    {
+      "speakerId": "lin_zhixia",
+      "speakerName": "林知夏",
+      "mood": "normal",
+      "text": "就是记仇。（写下）「违约：周叙弄卷漫画一本」。"
+    },
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "scene": "街角 · 文具店",
+      "text": "周末我去了街角的文具店，把攒了三周的零花钱摊在玻璃柜台上。同款的包书皮只剩最后一张，八块。"
+    },
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "老板娘说这是最后一版了，厂子不印了。她把书皮卷成筒，用牛皮纸信封装好递给我。"
+    },
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "scene": "教室后墙 · 爬山虎下",
+      "text": "我把漫画重新包好书皮，压平，才放回她的桌上。书皮角上贴着一颗星星——和她当年贴在我铅笔盒上的是同一版。"
+    },
+    {
+      "speakerId": "lin_zhixia",
+      "speakerName": "林知夏",
+      "mood": "normal",
+      "text": "（看了很久）你贴歪了。"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "text": "这次是故意的。这样它飞得快。"
+    },
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "她低下头，笔尖在红皮笔记本上顿了顿，在那行「违约」后面添了三个字。"
+    },
+    {
+      "speakerId": "lin_zhixia",
+      "speakerName": "林知夏",
+      "mood": "happy",
+      "text": "（合上本子）已结清。"
+    }
+  ],
+  "choices": [
+    {
+      "id": "ch08_say_sorry",
+      "label": "老老实实道歉，把跑三个街角买书皮的事说清楚",
+      "hint": "零花钱 −8，林知夏好感 +8，情商 +2",
+      "resultText": "她听完只「嗯」了一声，把漫画抱在怀里。第二天我发现铅笔盒里多了一张对折的纸，画着一颗歪歪的星星，底下写着「赔你的」。",
+      "effects": {
+        "money": -8,
+        "affinity": {
+          "lin_zhixia": 8
+        },
+        "stats": {
+          "eq": 2
+        }
+      }
+    },
+    {
+      "id": "ch08_silent_gift",
+      "label": "只说「下次注意」，把包书皮悄悄塞进她抽屉",
+      "hint": "零花钱 −8，林知夏好感 +3，抗压 +1",
+      "resultText": "她第二天照常把本子摊在桌角，那行「违约」后面空着，没写「已结清」。",
+      "effects": {
+        "money": -8,
+        "affinity": {
+          "lin_zhixia": 3
+        },
+        "stats": {
+          "grit": 1
+        }
+      }
+    }
+  ]
+}

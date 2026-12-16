@@ -1,0 +1,100 @@
+{
+  "id": "route_chen_3",
+  "title": "陈燃 · 招新暴雨",
+  "stage": "high",
+  "sceneTag": "体育馆架空层",
+  "once": true,
+  "priority": 30,
+  "routeCharacterId": "chen_ran",
+  "routeChapter": 3,
+  "unlockHint": "高中第 42 回合起 · 好感 ≥ 140",
+  "condition": {
+    "stage": "high",
+    "minTurn": 42,
+    "minAffinity": {
+      "chen_ran": 140
+    }
+  },
+  "speakerId": "chen_ran",
+  "lines": [
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "高一社团百团大战这天下午暴雨倾盆，操场棚架被大风掀翻了一半，几个忙了一周的新生见没人来了开始收拾器材准备弃摊。"
+    },
+    {
+      "speakerId": "chen_ran",
+      "speakerName": "陈燃",
+      "mood": "determined",
+      "text": "先把调音台和手绘展板抢进体育馆架空层！就算今天外面下台风，只要还有路过的同学想听歌看片，咱就不能空摊！"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "mood": "determined",
+      "text": "我帮你把插座防水罩扣好、再发条校园墙通知——架空层刚好能躲雨，说不定人比操场还多！"
+    },
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "浑身湿了半截的你们在雨声哗哗作响的架空层挂起一串暖黄露营灯，结果吸引来一大群躲雨的高一新生跟着打节拍。"
+    },
+    {
+      "speakerId": "chen_ran",
+      "speakerName": "陈燃",
+      "mood": "happy",
+      "text": "我就知道关键时刻只有 {player} 跟得上我的脑回路！别人看暴雨是扫兴，咱们直接拿它当天然混响！"
+    }
+  ],
+  "choices": [
+    {
+      "id": "chen_3_live",
+      "label": "“放首燃曲合唱！让躲雨的新同学把社团报名表填满。”",
+      "hint": "好感 +14 · 心情 +14 · 情商 +4 · 体育 +2",
+      "resultText": "雨夜的合唱短视频在年级群里小火了一把，那天招到了有史以来最多的新血。",
+      "effects": {
+        "affinity": {
+          "chen_ran": 14
+        },
+        "mastery": {
+          "pe": 2
+        },
+        "stats": {
+          "eq": 12,
+          "grit": 3
+        },
+        "vitals": {
+          "mood": 14,
+          "stress": -10
+        },
+        "setRouteStage": {
+          "classmateId": "chen_ran",
+          "stage": 3
+        }
+      }
+    },
+    {
+      "id": "chen_3_gear",
+      "label": "“先擦干设备记一笔应急预算账，别真烧了音响赔钱！”",
+      "hint": "好感 +10 · 自律 +4 · 经费 +120",
+      "resultText": "你帮社团保住了最贵的一套声卡还顺手谈妥了学生会备用赞助，陈燃对你佩服得五体投地。",
+      "effects": {
+        "affinity": {
+          "chen_ran": 10
+        },
+        "stats": {
+          "discipline": 4,
+          "logic": 6
+        },
+        "money": 120,
+        "vitals": {
+          "mood": 8
+        },
+        "setRouteStage": {
+          "classmateId": "chen_ran",
+          "stage": 3
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "id": "route_su_5",
+  "title": "苏晚晴 · 致2030",
+  "stage": "high",
+  "sceneTag": "广玉兰花坛",
+  "once": true,
+  "priority": 30,
+  "routeCharacterId": "su_wanqing",
+  "routeChapter": 5,
+  "unlockHint": "高三第 72 回合起 · 好感 ≥ 320",
+  "condition": {
+    "stage": "high",
+    "minTurn": 72,
+    "minAffinity": {
+      "su_wanqing": 280
+    }
+  },
+  "speakerId": "su_wanqing",
+  "lines": [
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "考前最后一周，校园里的广玉兰全开了。苏晚晴走到花坛长椅旁，递给你一份折叠成三层的淡蓝色信笺，没有用任何电子文档。"
+    },
+    {
+      "speakerId": "su_wanqing",
+      "speakerName": "苏晚晴",
+      "mood": "happy",
+      "text": "难得写一次纯手写长信，字数不多——左半边是我自己整理的 2030 大学四年愿景，右半边留给了你的交叉研究接口。"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "mood": "happy",
+      "text": "连未来跨学科合作都要提前写好“接口文档”吗？太有你的个人风格了。"
+    },
+    {
+      "speakerId": "su_wanqing",
+      "speakerName": "苏晚晴",
+      "mood": "determined",
+      "text": "因为高中这三年让我确定了一件事：好系统不仅需要严密逻辑，更需要一个让你始终相信明天的伙伴。"
+    },
+    {
+      "speakerId": "su_wanqing",
+      "speakerName": "苏晚晴",
+      "mood": "happy",
+      "text": "考场别慌，你走过的每一步扎实复盘都会在答卷上发光。九月的新风里见，{player}。"
+    }
+  ],
+  "choices": [
+    {
+      "id": "su_5_finale",
+      "label": "“这份 2030 接口文档我签收了！考完见，理想之城见！”",
+      "hint": "个人线圆满完结 · 解锁成就《理性与微光》· 英/政 +4",
+      "resultText": "广玉兰清香扑鼻而来，苏晚晴向你伸出手轻轻一握，既是从容告别高中岁月，也是正式接通下一段星辰征途。",
+      "effects": {
+        "affinity": {
+          "su_wanqing": 25
+        },
+        "mastery": {
+          "english": 4,
+          "politics": 4
+        },
+        "stats": {
+          "logic": 12,
+          "tech": 4,
+          "eq": 9
+        },
+        "vitals": {
+          "mood": 15,
+          "stress": -12
+        },
+        "setFlag": "route_su_true_end",
+        "grantKeepsake": "ks_letter_2030",
+        "setRouteStage": {
+          "classmateId": "su_wanqing",
+          "stage": 5
+        },
+        "socialPost": {
+          "authorId": "su_wanqing",
+          "authorName": "苏晚晴",
+          "channel": "moments",
+          "tag": "2030 备忘",
+          "content": "写完给 2030 的两页纸。感谢这一程帮我校准过航向的同行者，考场见真章。"
+        }
+      }
+    }
+  ]
+}

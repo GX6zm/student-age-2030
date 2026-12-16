@@ -1,0 +1,87 @@
+{
+  "id": "route_chen_5",
+  "title": "陈燃 · 毕业电台",
+  "stage": "high",
+  "sceneTag": "校园广播室",
+  "once": true,
+  "priority": 30,
+  "routeCharacterId": "chen_ran",
+  "routeChapter": 5,
+  "unlockHint": "高三第 71 回合起 · 好感 ≥ 280",
+  "condition": {
+    "stage": "high",
+    "minTurn": 71,
+    "minAffinity": {
+      "chen_ran": 320
+    }
+  },
+  "speakerId": "chen_ran",
+  "lines": [
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "高考前倒数一周的最后一节晚自习铃响过，全校广播突然放起一段陌生的片头音乐，紧接着传来陈燃爽朗却难得带着一点点哽咽的声音。"
+    },
+    {
+      "speakerId": "chen_ran",
+      "speakerName": "陈燃",
+      "mood": "happy",
+      "text": "各位未来 2030 届的战友们晚上好！这期特辑收进了咱们从初一运动会加油声、到高三翻书声的三十段原声录音……"
+    },
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "走出广播室时，陈燃递给你一张塞着 NFC 贴纸的小卡带纪念品，眼里映着走廊尽头的暖光。"
+    },
+    {
+      "speakerId": "chen_ran",
+      "speakerName": "陈燃",
+      "mood": "determined",
+      "text": "隐藏轨第 31 段没公开放出来——那里面留着我跟 {player} 一起从大雨架空层闯到今天的全部笑声。"
+    },
+    {
+      "speakerId": "chen_ran",
+      "speakerName": "陈燃",
+      "mood": "happy",
+      "text": "不管未来在哪个城市开启新局，按下播放键，咱们随时都在同一个频道！"
+    }
+  ],
+  "choices": [
+    {
+      "id": "chen_5_finale",
+      "label": "“太犯规了陈燃！考完第一件事就拿着这张卡带聚餐循环播放！”",
+      "hint": "个人线圆满完结 · 解锁成就《热血不散场》· 压力清零感",
+      "resultText": "全班在楼道里自发响起的掌声久久没停，那些曾让你焦头烂额的题海，此刻都变成了滚烫发光的青春记忆。",
+      "effects": {
+        "affinity": {
+          "chen_ran": 25
+        },
+        "mastery": {
+          "pe": 4,
+          "biology": 3
+        },
+        "stats": {
+          "eq": 15,
+          "grit": 5
+        },
+        "vitals": {
+          "mood": 18,
+          "stress": -15
+        },
+        "setFlag": "route_chen_true_end",
+        "grantKeepsake": "ks_radio_tape",
+        "setRouteStage": {
+          "classmateId": "chen_ran",
+          "stage": 5
+        },
+        "socialPost": {
+          "authorId": "chen_ran",
+          "authorName": "陈燃",
+          "channel": "wall",
+          "tag": "毕业电台",
+          "content": "校园声景特辑上线完毕！感谢六年里从暴雨夜一路跟到今天的所有伙伴，考场稳赢，盛夏再聚！"
+        }
+      }
+    }
+  ]
+}

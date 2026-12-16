@@ -5,6 +5,36 @@
 
 ## [未发布] — 2026-12-15
 
+**新增：图形化剧情 / 文本编辑器（2026-12-16）**
+
+### 新增（Added）
+
+- **图形化剧情 / 文本编辑器**：新增 `tools/story-editor/` 本地编辑器（零第三方依赖的 Node 服务 + 零构建 Vue 3 页面），`npm run editor` 启动后访问 `http://127.0.0.1:4600`。
+  - 事件列表按分类（主线 / 日常节点 / 角色个人线）、学段、角色、地点筛选，搜索覆盖标题、id、台词、选项与 flag；顶部显示各分类数量。
+  - 可视化编辑事件基本信息、触发条件 `condition`（学段/回合/属性/好感/flag 等）、台词序列（增删、上移下移、复制、说话人自动补全、92 字提示）、选项与 `effects`（数值/属性/状态/学科/好感/倾向/flag/消息/动态/关系模式等分组表单）。
+  - 支持 JSON 源码视图（应用 JSON 到表单、复制/重置）、新建事件草稿、另存为副本、丢弃草稿、删除事件（先备份）。
+  - 保存前服务端校验：拦截错误 `speakerId`、未知 `effects` 字段、`routeChapter` 越界或缺少配对、非法枚举/数值等，错误可定位到字段路径；同一规则可用于 `npm run editor:validate` 全量校验。
+  - 每次保存/删除自动备份旧文件到 `content/.backups/`（每个事件保留最近 10 份，已加入 `.gitignore`）；保存后回读比对确保写入完整。
+  - 内置 VN 风格剧情预览（逐句播放、场景标签、复用背景图与立绘、选项结果与效果摘要），不依赖 dev server 或 iframe。
+  - “个人线文本”页签可编辑 8 位角色的路线标题、五幕章节名与四档 2030 后日谈文本（`content/route-summaries.json`）。
+  - 新增 `npm run editor:test`（校验器 7 条 node:test 用例）。
+
+### 变更（Changed）
+
+- **剧情内容单一真源迁移到 JSON**：原 `src/data/events.ts`（19 个事件）、`src/data/storyMain.ts`（9 个主线章节）、`src/data/characterRoutes.ts`（40 个个人线事件 + 卷首/后日谈）全部导出为 `content/events/<id>.json` 共 68 个文件；分类与排序记在 `content/index.json`，卷首/后日谈记在 `content/route-summaries.json`。
+- 新增 `src/data/contentEvents.ts` 通过 Vite `import.meta.glob` 加载并分类事件；`src/data/events.ts`、`src/data/storyMain.ts`、`src/data/characterRoutes.ts` 改为只做类型化转出，运行时行为与数据内容保持不变。
+- `README.md` 新增编辑器使用说明与数据布局；`PROJECT_CHECKPOINT.md` 与 `docs/STORY_EDITOR_PLAN.md` 标记编辑器已交付并补充实现调整说明。
+
+### 验证（Verified）
+
+- `npm run typecheck`：0 错误。
+- `npm run test`：10 个测试文件、54 条用例全部通过（6.21s）。
+- `npm run build`：✓；`assets/index-BQRSLWGk.js` 584.05 kB、`assets/index-DO5U5pMa.css` 163.05 kB；`dist/` 中不含编辑器文件。
+- `npm run build:single`：✓；`dist-single/index.html` 6,116,051 字节（约 5.83 MiB）。
+- `npm run editor:test`：7/7 通过；`npm run editor:validate`：68 个事件，0 错误、8 个既有格式提示。
+- 接口回归：错误 `speakerId` / 未知 `effects.foo` / `routeChapter=6` 均返回 400 且旧文件未被改写；新建、更新（生成备份）、删除与 `index.json` 同步正常。
+- 无头 Chrome 交互回归：列表载入 68 个事件、主线第一章 27 句台词、预览推进、JSON 视图、全量校验、个人线文本表单与新建事件保存流程均通过。
+
 **体验：UI 向《学生时代》原作靠拢（标题页 / 顶栏 / 手账 / AVG / 场景热点）**
 
 ### 变更（Changed）

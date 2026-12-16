@@ -9,7 +9,10 @@
     "test": "vitest run",
     "build": "vite build",
     "build:single": "vite build --mode singlefile",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "editor": "node tools/story-editor/server.mjs",
+    "editor:validate": "node tools/story-editor/validate.mjs",
+    "editor:test": "node --test tools/story-editor/validate.test.mjs"
   },
   "dependencies": {
     "vue": "^3.5.13"
