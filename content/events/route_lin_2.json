@@ -1,8 +1,8 @@
 {
   "id": "route_lin_2",
-  "title": "林知夏 · 跨班暗号",
+  "title": "林知夏 · 跨层折角条",
   "stage": "middle",
-  "sceneTag": "二楼走廊",
+  "sceneTag": "初中部 · 楼梯转角",
   "once": true,
   "priority": 30,
   "routeCharacterId": "lin_zhixia",
@@ -20,39 +20,71 @@
     {
       "speakerId": "narrator",
       "speakerName": "旁白",
-      "text": "升上初中后你们分进了相邻却不同楼层的两个班。课间十分钟的走廊总是人声鼎沸，你刚从楼梯口走过，窗缝里就伸出一只攥着折成三角形便签的手。"
+      "text": "滨河一中初中部课间只有十分钟。二楼到三楼的楼梯拐角挤满接水的人，透气窗缝里忽然戳出一只捏着三角纸条的手。"
     },
     {
       "speakerId": "lin_zhixia",
       "speakerName": "林知夏",
       "mood": "tired",
-      "text": "{player} 救命……我们班新来的语文老师要求每周写两千字读后感，但我刚背完三页历史时间轴，脑子已经糊成一锅粥了。"
+      "text": "（隔着防盗网小声喊）{player}！别往上走了，低头！"
     },
     {
       "speakerId": "player",
       "speakerName": "我",
+      "text": "（接住纸条展开）借近代史条约表一用？你们三班不是明天才测历史吗？"
+    },
+    {
+      "speakerId": "lin_zhixia",
+      "speakerName": "林知夏",
+      "mood": "tired",
+      "text": "别提了，刚被语文老师留堂训了半节课全班，我背好的年份全忘光了。"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "text": "谁又惹你们班主任了？"
+    },
+    {
+      "speakerId": "lin_zhixia",
+      "speakerName": "林知夏",
       "mood": "normal",
-      "text": "你先把纸条塞回来——这回我带了上次整理的历史对比表，顺便也听你讲讲你想写的那本散文集。"
+      "text": "我同桌呗。交《朝花夕拾》读后感，偷懒拿手机里那个对话助手直接生成了一篇抄上去。"
     },
     {
       "speakerId": "lin_zhixia",
       "speakerName": "林知夏",
       "mood": "happy",
-      "text": "我就知道关键时刻还是自家 {buddy} 靠谱！话说我最近发现一个超好用又容易翻车的办法，用班级群里流行的 AI 总结助手帮你顺一遍提纲？"
+      "text": "（趴在窗台上憋笑）里头编了句「鲁迅先生在百草园吃着冰镇西瓜仰望星空」，被老师站讲台上字正腔圆念了一遍！"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "text": "……鲁迅听了都得连夜把西瓜皮扣他头上。"
     },
     {
       "speakerId": "lin_zhixia",
       "speakerName": "林知夏",
       "mood": "normal",
-      "text": "不过昨天看同桌直接复制粘贴交上去，当场被老师挑出五处编造的引文……幸好我先自己写了三百字真实感受再让它查语病。"
+      "text": "所以老师罚全班重交手写提纲，不许套网上的模板。（伸手指敲敲窗框）你的历史表快递给我救命。"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "text": "（从校服兜里摸出折好的A4纸塞进窗缝）背面有我画的箭头，别给我弄丢了。"
+    },
+    {
+      "speakerId": "lin_zhixia",
+      "speakerName": "林知夏",
+      "mood": "determined",
+      "text": "丢不了，借一还一。（把纸塞进红皮本夹好）放学老街巷口等我，请你喝热豆乳茶，顺便帮我听听作文开头顺不顺。"
     }
   ],
   "choices": [
     {
       "id": "lin_2_notes",
-      "label": "“来对练！我给你讲历史脉络，你帮我打磨议论文开头。”",
+      "label": "午休就去楼梯口，我考你年份，你帮我改作文开头",
       "hint": "好感 +10 · 语文/历史 +3 · 压力 -5",
-      "resultText": "午休二十分钟变成了效率最高的小型沙龙，你们互相在笔记角画下了各自独有的暗号涂鸦。",
+      "resultText": "中午两人坐在楼梯台阶上互换本子，她在你议论文第一段划掉三句废话，页脚还画了颗歪星星抵账。",
       "effects": {
         "affinity": {
           "lin_zhixia": 10
@@ -77,9 +109,9 @@
     },
     {
       "id": "lin_2_milktea",
-      "label": "“周末放学去巷口老店买杯豆乳茶，顺便把草稿当面读一遍。”",
+      "label": "行，放学巷口豆乳茶见，我要加双份黄豆粉",
       "hint": "好感 +12 · 心情 +10 · 压力 -8",
-      "resultText": "热腾腾的豆乳泡沫消散了初中的慌乱感，林知夏在街灯下念完作文最后一段时笑得格外灿烂。",
+      "resultText": "傍晚巷口塑料杯冒着热气，她吸了一口沾了嘴角一圈豆粉，蹲在路灯下把重写的读后感念给你听。",
       "effects": {
         "affinity": {
           "lin_zhixia": 12

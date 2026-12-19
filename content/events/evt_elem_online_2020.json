@@ -1,8 +1,8 @@
 {
   "id": "evt_elem_online_2020",
-  "title": "2020 居家网课切屏诱惑",
+  "title": "网课连麦与切屏",
   "stage": "elementary",
-  "sceneTag": "家里书桌 · 腾讯会议直播中",
+  "sceneTag": "小卖部二楼 · 书桌平板前",
   "once": true,
   "priority": 10,
   "condition": {
@@ -13,21 +13,47 @@
     {
       "speakerId": "narrator",
       "speakerName": "旁白",
-      "text": "春天迟迟没有开学。平板屏幕上方老师正在讲应用题，右上角却弹出林知夏发来的小游戏组队邀请。"
+      "text": "上午第二节数学网课，平板上的共享课件突然卡成了彩色马赛克。"
+    },
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "班里不知谁忘了关麦，笃笃笃的切菜声混着油锅爆香声，盖过了耳机里的电流音。"
+    },
+    {
+      "speakerId": "teacher",
+      "speakerName": "赵敏",
+      "mood": "normal",
+      "text": "（声音断断续续）谁家在剁排骨……先把麦关了……看第三道行程题……"
+    },
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "屏幕顶上叮地跳出一条消息弹窗——是林知夏发来的小程序五子棋房间号。"
     },
     {
       "speakerId": "lin_zhixia",
-      "speakerName": "林知夏（消息）",
-      "mood": "normal",
-      "text": "{player}！老师共享屏幕时根本看不见你界面，这节先挂着，偷偷来一局五分钟？"
+      "speakerName": "林知夏",
+      "mood": "happy",
+      "text": "（弹窗消息）{player}快进房！赵老师网卡住了，她共享屏幕看不见咱们切后台！"
+    },
+    {
+      "speakerId": "mom",
+      "speakerName": "梁慧芳",
+      "text": "（在楼下柜台喊）楼上没断网吧？我刚听见你们老师点人名了！"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "text": "没断，正讲应用题呢！"
     }
   ],
   "choices": [
     {
       "id": "online_focus",
-      "label": "拒绝切屏，拿笔记本把老师板书全记下来",
+      "label": "划掉弹窗，趁卡顿把模糊的例题步骤抄下来",
       "hint": "自律 +6，数学/英语提升，压力 +5",
-      "resultText": "你克制住了切屏的冲动。返校摸底测试时，网课期间落下的差距一下子拉开了。",
+      "resultText": "刚把线段图补完，画面突然恢复高清，赵老师第一个点我开麦念算式，我对着本子一字没卡。",
       "effects": {
         "stats": {
           "discipline": 6,
@@ -45,9 +71,9 @@
     },
     {
       "id": "online_peek",
-      "label": "偷偷切屏玩十分钟，听见点名再切回来",
+      "label": "把直播缩成小窗，切进去跟她快下一盘五子棋",
       "hint": "心情 +14，压力 -8，但自律 -2",
-      "resultText": "险些被点名连麦，心跳快得像打鼓，不过居家闷着的心情倒是爽快了不少。",
+      "resultText": "刚用双活三堵死她的黑子，小窗里赵老师突然喊我名字，我手忙脚乱点回麦键，差点按成投降。",
       "effects": {
         "vitals": {
           "mood": 14,

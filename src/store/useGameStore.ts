@@ -122,7 +122,7 @@ export type NotebookTab =
 const screen = ref<'title' | 'playing'>('title')
 const state = ref<GameState>(
   createInitialState({
-    playerName: '林致远',
+    playerName: '周叙',
     gender: 'boy',
     birthYear: 2012,
     familyPerk: 'scholar'
@@ -461,7 +461,6 @@ export function useGameStore() {
     customBubble.value = getActionSpokenBubble(
       actionId,
       currentStage.value,
-      state.value.gender,
       subName,
       mateName,
       res.message.includes('水分')

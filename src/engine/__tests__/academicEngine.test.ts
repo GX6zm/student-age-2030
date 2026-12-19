@@ -30,7 +30,7 @@ describe('academicEngine', () => {
 
     const highState = createInitialState({
       playerName: '学霸',
-      gender: 'girl',
+      gender: 'boy',
       birthYear: 2012,
       familyPerk: 'tech'
     })

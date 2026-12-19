@@ -1,8 +1,8 @@
 {
   "id": "route_chen_2",
-  "title": "陈燃 · 社团海报",
+  "title": "陈燃 · 楼梯口海报",
   "stage": "middle",
-  "sceneTag": "实验楼拐角",
+  "sceneTag": "实验楼楼梯口",
   "once": true,
   "priority": 30,
   "routeCharacterId": "chen_ran",
@@ -20,39 +20,69 @@
     {
       "speakerId": "narrator",
       "speakerName": "旁白",
-      "text": "午休时的实验楼拐角摆开了一卷大号牛皮纸，陈燃蹲在地上满手水彩颜料，眉头难得皱成一团。"
-    },
-    {
-      "speakerId": "chen_ran",
-      "speakerName": "陈燃",
-      "mood": "tired",
-      "text": "惨了……我申请办一个融合运动摄影和动漫翻唱的兴趣小站，教导处驳回两次了，说“不够体现学科价值，影响初二考风”。"
+      "text": "初二午休的实验楼楼梯口摊着一大张牛皮纸。陈燃盘腿坐在水泥台阶上，下巴蹭了一道蓝水粉，正对着半截大字发愁。"
     },
     {
       "speakerId": "player",
       "speakerName": "我",
       "mood": "normal",
-      "text": "要不别只写玩乐？改成“校园物理力学摄影与声学创作实践社”，顺便把每月期中成绩达标作为入社条件！"
+      "text": "（踢了下旁边的洗笔桶）招新海报画一半怎么停了？颜料都快干在刷子上了。"
+    },
+    {
+      "speakerId": "chen_ran",
+      "speakerName": "陈燃",
+      "mood": "tired",
+      "text": "（把沾满红颜料的手往旧球裤上抹了一把）别提了，刚从教导处出来，申请表第二次被打回来了。"
+    },
+    {
+      "speakerId": "chen_ran",
+      "speakerName": "陈燃",
+      "mood": "tired",
+      "text": "主任瞄了一眼‘街球摄影与翻唱社’，红笔一挥说纯属瞎玩，影响初二月考风气，不批活动室。"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "mood": "normal",
+      "text": "（蹲下来捡起那张皱巴巴的申请表）你顶着这名字往教导处递，不等于往枪口上撞吗？"
     },
     {
       "speakerId": "chen_ran",
       "speakerName": "陈燃",
       "mood": "shock",
-      "text": "哇——不愧是 {player}！把热爱包装成项目制学习，德育主任肯定挑不出刺！快来帮我改这两行海报标语！"
+      "text": "那改叫啥？总不能叫课后刷题互助组吧，谁来啊！"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "mood": "happy",
+      "text": "换个名头呗。拍球要算快门和抛物线，录歌要调混响——直接改成‘声学与摄影兴趣小组’。"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "mood": "normal",
+      "text": "再拿着表去三楼办公室找物理老师签个挂靠字，老头最喜欢学生借他器材库那些旧麦克风了。"
+    },
+    {
+      "speakerId": "chen_ran",
+      "speakerName": "陈燃",
+      "mood": "shock",
+      "text": "（眼睛一下瞪圆了，啪地拍了下大腿）我靠，{player}你这脑子怎么长的！这名字一听就能报市里科技节！"
     },
     {
       "speakerId": "chen_ran",
       "speakerName": "陈燃",
       "mood": "happy",
-      "text": "以后社团第一号核心联合创始人就写你的名字，谁说初中只能低头死背题？"
+      "text": "（把平头画笔塞进我手里）快快快，帮我把牛皮纸上那俩字盖掉重写，我现在就去洗把脸堵物理老师去！"
     }
   ],
   "choices": [
     {
       "id": "chen_2_plan",
-      "label": "“海报交给我排版，你去和老师谈‘学业与社团双达标’方案。”",
+      "label": "海报大字交给我盖，你赶紧去求物理老师签字",
       "hint": "好感 +12 · 信息素养 +3 · 情商 +4 · 心情 +8",
-      "resultText": "两天后布告栏多了一张极具创意的社团海报，德育处老师看完策划书竟然还赞了一句“很有想法”。",
+      "resultText": "十分钟后陈燃捏着盖了红章的申请表冲下楼梯，你俩赶在上课铃前把半干的牛皮纸贴上了公告栏。",
       "effects": {
         "affinity": {
           "chen_ran": 25
@@ -77,9 +107,9 @@
     },
     {
       "id": "chen_2_podcast",
-      "label": "“顺便开一档五分钟课间校园声景电台，大家压力大时都能听。”",
+      "label": "顺便在申请表里加一条午间五分钟广播试音",
       "hint": "好感 +10 · 语文 +3 · 压力 -10",
-      "resultText": "第一期电台播完后校园墙瞬间刷屏点赞，陈燃激动得差点把午饭鸡腿全夹给你。",
+      "resultText": "物理老师痛快签了字还借出一支旧动圈麦，陈燃乐得午饭把餐盘里的卤鸡腿直接夹进了你碗里。",
       "effects": {
         "affinity": {
           "chen_ran": 10

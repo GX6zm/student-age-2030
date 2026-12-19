@@ -1,6 +1,6 @@
 {
   "id": "route_lu_4",
-  "title": "陆沉舟 · 坐标原点",
+  "title": "陆沉舟 · 卷角草稿",
   "stage": "high",
   "sceneTag": "阅览室窗边",
   "once": true,
@@ -20,39 +20,69 @@
     {
       "speakerId": "narrator",
       "speakerName": "旁白",
-      "text": "高二下学期自习室闭馆音乐响起，大家纷纷收拾书包离开。陆沉舟却突然按住你正准备放进包里的物理模拟卷，指着背面最右下角的一块空白。"
+      "text": "高二下学期的阅览室闭馆铃准点响起。前排同学哗啦啦拉上书包拉链，陆沉舟却伸手按住了你刚要折起来的物理卷。"
     },
     {
       "speakerId": "lu_chenzhou",
       "speakerName": "陆沉舟",
       "mood": "normal",
-      "text": "我习惯给高三做风险预测：强基保底、裸分冲刺、专业梯度，每个变量都能算出最优选。"
+      "text": "等等，背面右下角那块空白先别擦。"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "mood": "normal",
+      "text": "（凑过去看）你画的这三列横线是什么？电路图改流程图了？"
     },
     {
       "speakerId": "lu_chenzhou",
       "speakerName": "陆沉舟",
-      "mood": "determined",
-      "text": "不过无论最后咱们报哪两座城市，我还是想拉你做一辈子的双核研发搭档——咱们以后一起搞个开源项目，或者并肩冲同一片学术圈。"
+      "mood": "normal",
+      "text": "（用铅笔尖点了点最上面两行）下学期一模的分数线梯度。左边是强基工科，右边是咱们都能冲的那两座大学城。"
     },
     {
       "speakerId": "player",
       "speakerName": "我",
       "mood": "happy",
-      "text": "少来了，你就是怕以后熬夜调参没人替你写技术文档吧？"
+      "text": "好家伙，高二还没放暑假呢，陆工已经开始排志愿表了？"
+    },
+    {
+      "speakerId": "lu_chenzhou",
+      "speakerName": "陆沉舟",
+      "mood": "normal",
+      "text": "省得到时候抓瞎。你看这条高铁线，就算不在同一个校区，周末坐车也就四十分钟。"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "mood": "happy",
+      "text": "懂了，你这是怕上了大学没人听你半夜吐槽代码报错，提前抓壮丁呢。"
+    },
+    {
+      "speakerId": "lu_chenzhou",
+      "speakerName": "陆沉舟",
+      "mood": "normal",
+      "text": "（推了下黑框眼镜，面不改色）我是怕你到时候连实验室服务器都配不明白，还得远程求我借显卡跑程序。"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "mood": "happy",
+      "text": "行啊，蹭你显卡跑一次代码，我请你去南门撸一顿烤串，不亏吧？"
     },
     {
       "speakerId": "lu_chenzhou",
       "speakerName": "陆沉舟",
       "mood": "happy",
-      "text": "被你看穿了。走吧兄弟，先约定好高三怎么把第一轮模考彻底打穿！"
+      "text": "（把卷角折好推回给我）这笔账记下了。走吧，管理员阿姨已经在关后排灯了，明天高三一轮题册开刷。"
     }
   ],
   "choices": [
     {
       "id": "lu_4_bestie",
-      "label": "“咱们是史上最强双核学术搭档，去各自最闪光的地方顶峰相见！”",
+      "label": "一言为定，以后你的显卡和我的烤串长期绑定",
       "hint": "挚友线确认 · 好感 +10 · 数学/物理 +3",
-      "resultText": "陆沉舟释然地笑了，把黑笔在指间转了半圈：“也是，双核并行确实是最优架构。谁都不许掉队。”",
+      "resultText": "他把黑笔插回笔袋，顺手拍了下你的肩：“先把电磁学大题满分拿稳，不然烤串翻倍。”",
       "effects": {
         "affinity": {
           "lu_chenzhou": 10
@@ -80,9 +110,9 @@
     },
     {
       "id": "lu_4_pragmatic",
-      "label": "“先拿下高三一模前十，让分数替我们决定最好的城市坐标！”",
+      "label": "先把下回一模前十拿下，考完再挑哪家烤串店",
       "hint": "挚友并行 · 数/物 +4 · 自律 +3 · 好感 +6",
-      "resultText": "陆沉舟点点头：“务实。那明天开始高强度互批压轴题，谁错了就请喝美式。”",
+      "resultText": "他点点头拎起单肩包：“明天起每天晚自习互改一道压轴题，漏一步请喝冰美式。”",
       "effects": {
         "affinity": {
           "lu_chenzhou": 6

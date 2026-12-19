@@ -1,8 +1,8 @@
 {
   "id": "evt_high_100_days",
-  "title": "高三百日誓师大会",
+  "title": "翻进两位数的粉笔字",
   "stage": "high",
-  "sceneTag": "礼堂 · 红色横幅之下",
+  "sceneTag": "高三教学楼 · 挂满红横幅的走廊",
   "once": true,
   "priority": 10,
   "condition": {
@@ -13,21 +13,43 @@
     {
       "speakerId": "narrator",
       "speakerName": "旁白",
-      "text": "大屏幕上的倒计时正式翻进两位数。从 2018 年背上书包走进小学大门，到即将迎来 2030 年的夏天，十余年的光阴只剩最后六回合冲刺。"
+      "text": "二月底的早风还带着凉气，高三教学楼二楼到四楼的栏杆外，一夜之间垂下了十几条长长的红布横幅。"
+    },
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "早读铃响前，值日生站上讲台旁的小木凳，擦掉后黑板上的「100」，换成了两位数「99」。"
+    },
+    {
+      "speakerId": "chen_ran",
+      "speakerName": "陈燃",
+      "mood": "determined",
+      "text": "（摸着刚发下来的红底金字腕带）好家伙，昨天还是三位数，今天一看这俩九，手心真有点冒汗。"
+    },
+    {
+      "speakerId": "lin_zhixia",
+      "speakerName": "林知夏",
+      "mood": "normal",
+      "text": "桌洞里的空笔芯我都攒满一铁盒了，再攒小半盒，咱们就该收书包出考场了。"
+    },
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "旁边座位上，陆沉舟伸过那支用了三年的金属自动铅笔，用磨掉漆的笔尾在我桌角轻轻叩了两下。"
     },
     {
       "speakerId": "lu_chenzhou",
       "speakerName": "陆沉舟",
       "mood": "determined",
-      "text": "别怕最后这段路，有我们在旁边一起跑呢。理想大学见！"
+      "text": "（递过来半盒黑色替芯）最后九十九天，别掉队。九月份去同一座城市报到。"
     }
   ],
   "choices": [
     {
       "id": "sprint_all_out",
-      "label": "“拼尽全力，不留遗憾！”",
+      "label": "接过替芯压进笔管：「一言为定，考场见真章」",
       "hint": "全科 +3，抗压 +5，心情 +10",
-      "resultText": "掌声震耳欲聋，你的笔袋里塞满了十二年的蓄力。",
+      "resultText": "窗外的红横幅被早风吹得啪啪轻响，我拧开笔帽，翻开了高三第三轮理综套卷的第一页。",
       "effects": {
         "allActiveMastery": 3,
         "stats": {

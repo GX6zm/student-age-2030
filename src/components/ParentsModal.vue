@@ -14,7 +14,9 @@ const hasFamilyPhoto = computed(() =>
   (store.state.keepsakes ?? []).includes('ks_family_photo')
 )
 const activeParentId = computed(() => (store.state.turn % 2 === 1 ? 'mom' : 'dad'))
-const activeParentName = computed(() => (activeParentId.value === 'mom' ? '妈妈' : '爸爸'))
+const activeParentName = computed(() =>
+  activeParentId.value === 'mom' ? '妈妈 · 梁慧芳' : '爸爸 · 周建国'
+)
 
 function chooseTopic(topicId: ParentTopicId): void {
   const res = store.talkToParents(topicId)
@@ -27,7 +29,7 @@ function chooseTopic(topicId: ParentTopicId): void {
 <template>
   <div class="modal-backdrop" @click.self="store.activeDrawer = null">
     <div class="modal-panel wide parents-panel">
-      <div class="tape-label modal-tape">家里客厅</div>
+      <div class="tape-label modal-tape">小卖部楼上 · 客厅</div>
       <button
         type="button"
         class="icon-square parents-close"
@@ -61,8 +63,8 @@ function chooseTopic(topicId: ParentTopicId): void {
         <div class="parents-layout">
           <div class="parent-stage">
             <div class="parent-stage-label">
-              <span class="label-cap">家庭场景</span>
-              <span>晚饭后 · 客厅</span>
+              <span class="label-cap">家里日常</span>
+              <span>晚饭后 · 二楼饭桌旁</span>
             </div>
             <div class="parent-portrait">
               <CharacterAvatar
@@ -74,7 +76,7 @@ function chooseTopic(topicId: ParentTopicId): void {
               <span class="parent-name-plate">{{ activeParentName }}</span>
             </div>
             <div class="parent-stage-note small muted">
-              灯光很暖，电视里放着晚间新闻
+              楼下卷帘门拉了一半，电视里放着本地民生新闻
             </div>
           </div>
 
@@ -107,8 +109,8 @@ function chooseTopic(topicId: ParentTopicId): void {
               <div class="bond-note small muted">
                 {{
                   hasFamilyPhoto
-                    ? '已收藏珍视物「暖光全家福相框」（每回合压力 -3，回精力 +5，信任获取 +10%）'
-                    : '默契度达到 65 可解锁珍视物「暖光全家福相框」；积累「信任」可在家庭议事交涉赢永久加成。'
+                    ? '已收藏珍视物「周记门前全家福」（每回合压力 -3，回精力 +5，信任获取 +10%）'
+                    : '默契度达到 65 可解锁珍视物「周记门前全家福」；攒够「信任」可在家庭议事里谈下零花和作息条件。'
                 }}
               </div>
             </div>
@@ -116,14 +118,14 @@ function chooseTopic(topicId: ParentTopicId): void {
             <div v-if="lastDialogue" class="vn-box dialogue-box">
               <div class="vn-name-tab">{{ activeParentName }}</div>
               <p class="vn-text dialogue-text">{{ lastDialogue }}</p>
-              <div class="vn-hint">— 聊完后，客厅里的气氛又暖了一点</div>
+              <div class="vn-hint">— 饭桌上的搪瓷杯还冒着热气</div>
             </div>
             <div v-else class="vn-box dialogue-box idle-box">
               <div class="vn-name-tab">旁白</div>
               <p class="vn-text dialogue-text">
-                晚饭后的客厅很安静。爸妈坐在沙发上，好像正等着你说点什么……
+                楼下收款音箱刚歇了一会儿。梁慧芳在清零钱袋，周建国架着老花镜看报纸，抬头问你吃饱没有。
               </p>
-              <div class="vn-hint">— 挑一个话题，开始聊天</div>
+              <div class="vn-hint">— 挑一件事跟家里开口</div>
             </div>
 
             <div class="topics-grid">

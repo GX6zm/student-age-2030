@@ -1,21 +1,19 @@
-import type { GameState, Gender, StageId, TurnInfo } from '../types/game'
+import type { GameState, StageId, TurnInfo } from '../types/game'
 
 export function formatText(
   template: string,
-  state: Pick<GameState, 'playerName' | 'gender'>
+  state: Pick<GameState, 'playerName'> & { gender?: string }
 ): string {
-  const isBoy = state.gender === 'boy'
   return template
     .replaceAll('{player}', state.playerName)
-    .replaceAll('{buddy}', isBoy ? '铁哥们' : '好姐妹')
-    .replaceAll('{bro}', isBoy ? '兄弟' : '姐妹')
-    .replaceAll('{kid}', isBoy ? '臭小子' : '小丫头')
+    .replaceAll('{buddy}', '铁哥们')
+    .replaceAll('{bro}', '兄弟')
+    .replaceAll('{kid}', '臭小子')
 }
 
 export function getActionSpokenBubble(
   actionId: string,
   stage: StageId,
-  gender: Gender,
   subjectName: string,
   mateName?: string,
   hasWater?: boolean
@@ -23,93 +21,91 @@ export function getActionSpokenBubble(
   if (actionId === 'study_focus') {
     if (hasWater) {
       return stage === 'middle'
-        ? `先靠搜题把 ${subjectName} 作业糊弄过去了……等周末还是得自己重算几遍。`
-        : `${subjectName} 这些步骤看着全对，可考场换个问法心里还是有点虚。`
+        ? `${subjectName} 照着搜题抄得倒是快……回头遮住答案还得自己重算一遍。`
+        : `${subjectName} 这步是模型帮我凑出来的，真换个条件多半得卡壳。`
     }
     if (stage === 'elementary') {
-      return `今天把 ${subjectName} 练得顺手多了！写完这页再去玩会儿！`
+      return `这页 ${subjectName} 算完啦！铅笔头都写秃了一截。`
     }
     if (stage === 'middle') {
-      return `${subjectName} 这几道典型题算是拆明白了，记进错题本免得下次再踩坑。`
+      return `${subjectName} 这道题的坑总算摸清了，红笔圈出来贴桌角。`
     }
-    return `刚把 ${subjectName} 的一个专题压轴啃下来，手腕都写酸了但心里很踏实。`
+    return `刚把 ${subjectName} 最后一问算通，草稿纸正反面全写满了。`
   }
 
   if (actionId === 'study_balanced') {
-    if (stage === 'elementary') return '语数英每门都翻了一遍，明天听写应该稳啦！'
-    if (stage === 'middle') return '初中科目一下子这么多，得雨露均沾才行，不能偏科！'
-    return '先把几门短板兜住底线，总分才能一层层往上推。'
+    if (stage === 'elementary') return '生字本和口算卡都过了一遍，明天赵老师抽查肯定不慌。'
+    if (stage === 'middle') return '七八门课轮着翻了一圈，至少下回周测不会哪科突然塌方。'
+    return '先把拉分的弱科补齐，走班换教室的时候心里踏实多了。'
   }
 
   if (actionId === 'squeeze_water') {
-    if (stage === 'elementary') return '把错题重抄重算了一遍，原来之前都是粗心看错数！'
-    if (stage === 'middle') return '合上答案自己从头推到尾，感觉虚浮的水分被挤干了不少。'
-    return '清完这批半懂不懂的假掌握题，上考场终于不用赌运气了。'
+    if (stage === 'elementary') return '把看错进位的题重算了一遍，橡皮屑擦了半桌子。'
+    if (stage === 'middle') return '关掉手机搜题从头手推一遍，果然第三步符号刚才抄反了。'
+    return '把半懂不懂的错题全部重算到出数，这回真弄明白了。'
   }
 
   if (actionId === 'olympiad_grind') {
-    if (stage === 'middle') return '竞赛班的压轴题虽然绕，不过推出来那一刻是真爽！'
-    return '强基和压轴拆解真费脑子，但每拿下一题都能顶好几分底气。'
+    if (stage === 'middle') return '这条辅助线添上去的瞬间，憋了一晚上的气一下顺了！'
+    return '强基题真啃脑子，不过推通最后一步的时候差点在教室拍桌子。'
   }
 
   if (actionId === 'pe_drill') {
-    return '1000 米/跳绳按配速跑下来了，体育中考这 60 分咱不能丢！'
+    return '按陈燃教的三步一呼跑完一千米，嗓子眼发甜，总算进满分线了。'
   }
 
   if (actionId === 'sport_play') {
-    if (stage === 'elementary') return '操场吹着风疯跑两圈太开心了，脑子都清醒啦！'
-    if (stage === 'middle') return '出完一身汗真痛快，写不出来的几何题好像也没那么烦了。'
-    return '在操场跑完几圈，积攒的焦虑散掉一大半，晚上继续加油！'
+    if (stage === 'elementary') return '在西操场追着球疯跑了两圈，后背汗湿透了，真痛快！'
+    if (stage === 'middle') return '抢了半小时篮板出一身透汗，卡了一下午的几何题都不烦了。'
+    return '晚风里绕操场跑完四圈，耳朵里只剩风声，脑子清爽多了。'
   }
 
   if (actionId === 'sleep_recover') {
-    if (stage === 'elementary') return '睡得香喷喷的，老师说睡足觉才能长高个儿！'
-    if (stage === 'middle') return '补完觉终于活过来了，刚才眼睛都快睁不开了。'
-    return '睡个整觉比硬熬两个小时管用多了，状态满血回归。'
+    if (stage === 'elementary') return '一觉睡到楼下卷帘门响，我妈喊两遍才爬起来。'
+    if (stage === 'middle') return '趴枕头上秒睡，醒来脸上还压着一道袖子印。'
+    return '关掉闹钟睡了个整觉，比硬灌两袋黑咖啡管用多了。'
   }
 
   if (actionId === 'citywalk_anime') {
-    if (stage === 'elementary') return '买到想喝的甜饮料还看了一集喜欢的动画，超满足！'
-    if (stage === 'middle') return '戴上耳机听歌溜达一圈，回学校又有心情写作业了。'
-    return '难得偷得半日闲看会儿新番逛逛街，青春也不全是试卷嘛。'
+    if (stage === 'elementary') return '揣着零钱去老街买了根绿豆冰棍，顺便蹲电视前看完了半集动画！'
+    if (stage === 'middle') return '戴耳机在老商业街晃了一圈，开二倍速追完新番更新。'
+    return '去书店街买了杯少冰柠檬水边走边喝，总算不用盯卷子了。'
   }
 
   if (actionId === 'club_activity') {
-    if (stage === 'middle') return '社团大家伙儿鬼点子真多，笑得肚子疼！'
-    return '社团活动总能遇到志同道合的朋友，感觉眼里又有光了。'
+    if (stage === 'middle') return '活动室里一帮人凑一块瞎折腾，差点把插线板接满了！'
+    return '在社团活动室忙活一下午，比闷头坐教室里刷卷子透气多了。'
   }
 
   if (actionId === 'chores_errand') {
-    if (stage === 'elementary') return '帮家里收拾完桌子拿到了奖励零花钱，存进小存钱罐！'
-    if (stage === 'middle') return '把旧教辅清理了一下顺带赚了点零花钱，美滋滋！'
-    return '自力更生攒了一笔小经费，买笔和资料都不用再伸手啦。'
+    if (stage === 'elementary') return '帮我爸把两箱矿泉水码齐了，老妈从零钱袋里摸了几个硬币给我！'
+    if (stage === 'middle') return '帮店里盘完货顺手卖掉一摞旧教辅，兜里又厚实了一点。'
+    return '去书店帮忙理了半天新书，买电容笔替芯和资料不用跟家里开口了。'
   }
 
   if (actionId === 'study_together') {
     const m = mateName || '同桌'
-    if (stage === 'elementary') return `和${m}一起做口算比谁快，不知不觉就写完了！`
-    if (stage === 'middle') return `和${m}互相卡表刷了一套卷子，效率比一个人高好多。`
-    return `和${m}对坐自习的时候，连草稿纸沙沙响都让人觉得安心。`
+    if (stage === 'elementary') return `跟${m}趴在一张桌上比谁先做完口算，我赢了两道题！`
+    if (stage === 'middle') return `和${m}掐着手机秒表刷完一套卷子，比自己闷头写快多了。`
+    return `跟${m}坐一块自习，谁也没玩手机，听着翻页声不知不觉写完两套题。`
   }
 
   if (actionId === 'hangout_tea') {
     const m = mateName || '朋友'
-    return gender === 'boy'
-      ? `跟${m}边喝冰饮边吐槽最近班里的搞笑事，压力一下清零！`
-      : `和${m}捧着热奶茶聊了好多悄悄话，心情瞬间变好了~`
+    return `请${m}在老街喝了杯冰果茶，把班里这周的离谱事全吐槽了一遍。`
   }
 
   if (actionId === 'date_partner') {
-    const m = mateName || 'TA'
-    return `和${m}并肩走了一段路，什么都没说，却什么都懂了。`
+    const m = mateName || '她'
+    return `放学和${m}绕着河堤慢慢走了一大圈，到巷口还不太想说再见。`
   }
 
   if (actionId === 'exchange_notes') {
-    const m = mateName || '朋友'
-    return `借了${m}的笔记顺便给对方讲了一道卡壳题，自己反而更透彻了！`
+    const m = mateName || '同桌'
+    return `拿红笔跟${m}换着批了一遍错题，给对方讲明白的时候自己也顺通了。`
   }
 
-  return '稳稳当当推进了一步！'
+  return '手头的事又往前推了一截。'
 }
 
 export function getIdleSpokenBubble(
@@ -117,41 +113,41 @@ export function getIdleSpokenBubble(
   stage: StageId,
   turnInfo: TurnInfo
 ): string {
+  if (state.vitals.energy < 20) {
+    return stage === 'elementary'
+      ? '困得铅笔都要拿不住了，回家睡一觉或者翻到下个阶段吧。'
+      : '眼皮直打架，再耗着也是白坐，回楼上补个觉或者进下一阶段吧。'
+  }
   if (state.vitals.energy < 28) {
     return stage === 'elementary'
-      ? '好困呀，眼皮都在打架了……想早点钻被窝睡觉。'
-      : '精力快见底了，再硬撑效率只会打折，不如先补个觉。'
+      ? '打了个大哈欠……早点回小卖部楼上钻被窝算了。'
+      : '困得题干都看串行了，不如先回家睡一觉。'
   }
   if (state.vitals.stress >= 72) {
     return stage === 'elementary'
-      ? '最近作业和测验好多呀，好想去操场跑两圈透透气！'
-      : '脑子弦绷得太紧了，赶紧去打球或者听会儿歌松口气吧。'
+      ? '听写本和口算卡堆成小山了，好想去西操场跑两圈！'
+      : '太阳穴突突跳，赶紧去球场出点汗或者去老街买杯冰的缓口气。'
   }
   if (turnInfo.examTitle) {
     return stage === 'elementary'
-      ? `快要【${turnInfo.examTitle}】啦，认真检查一下错题吧！`
-      : `本回合有【${turnInfo.examTitle}】，把状态调整好再去考场！`
-  }
-  if (state.vitals.energy < 20) {
-    return stage === 'elementary'
-      ? '今天体力耗得差不多啦，去补个觉或者点右下角进入下个阶段吧！'
-      : '本回合体力所剩不多，可以补觉回复或进入下一回合~'
+      ? `马上要考【${turnInfo.examTitle}】了，先检查一遍铅笔削好没。`
+      : `这阶段有【${turnInfo.examTitle}】，趁进考场前再翻两眼错题本。`
   }
   if (stage === 'elementary') {
-    return '阳光暖洋洋的！今天先写哪科作业，还是找林知夏玩呀？'
+    return '今天太阳真好！先写哪门作业，还是去后楼喊林知夏出来玩？'
   }
   if (stage === 'middle') {
-    return '初中的科目和活动一下子热闹起来了，得兼顾成绩和状态才行！'
+    return '桌肚里七八门卷子塞得满满当当，今天先从哪科下手？'
   }
-  return '每一次认真复盘，都在替 2030 年的自己攒一份从容。'
+  return '后黑板的倒计时又撕了一页，先把眼前这套题踏踏实实算完。'
 }
 
 export function getStagePostReplies(stage: StageId): string[] {
   if (stage === 'elementary') {
-    return ['哈哈我也刚写完！', '明天放学操场见呀！', '这也太厉害了吧！', '借我看看你那个贴纸~']
+    return ['我也刚写完！', '放学老街石墩见！', '给我留一张贴纸！', '我手表今天一万步了！']
   }
   if (stage === 'middle') {
-    return ['太真实了兄弟，我也是！', '学霸带带我！', '考完必须去校门口买冰饮！', '笑死，已经开始期待假期了']
+    return ['演我精神状态，笑死', '别断火花！回我一下', '考完去后门买柠檬水！', '求借笔记救命']
   }
-  return ['稳住节奏，咱们考场见！', '这份笔记思路太清晰了', '晚自习加油，顶峰相见！', '一起冲过这一轮模考！']
+  return ['这题我也卡了半天', '赋分求放过', '晚自习下课小卖部见', '稳住，下周联考看谁请奶茶']
 }

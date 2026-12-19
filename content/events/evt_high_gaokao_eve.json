@@ -1,8 +1,8 @@
 {
   "id": "evt_high_gaokao_eve",
-  "title": "高考前夜的最后一条消息",
+  "title": "提前拉下的卷帘门",
   "stage": "high",
-  "sceneTag": "六月夏夜的书桌旁",
+  "sceneTag": "小卖部二楼 · 六月夜书桌旁",
   "once": true,
   "priority": 10,
   "condition": {
@@ -13,21 +13,42 @@
     {
       "speakerId": "narrator",
       "speakerName": "旁白",
-      "text": "准考证、2B 铅笔、透明文件袋都已经摆在桌角。手机屏幕亮起，同学群和发小发来最后一声晚安。"
+      "text": "六月六日晚上八点半，楼下哗啦一声闷响——开了十几年的周记小卖部，破天荒提前两个钟头拉下了铁皮卷帘门。"
+    },
+    {
+      "speakerId": "dad",
+      "speakerName": "周建国",
+      "text": "（在楼下轻手轻脚拔掉冰柜插头）慧芳，电视声音再压两格，别吵着楼上。"
+    },
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "我把身份证、印着寸照的准考证、圆规直尺和两支削成扁平头的 2B 铅笔逐样装进透明拉链袋，平放在桌角。"
+    },
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "压在垫板边的手机屏幕亮了一下，是林知夏从巷子斜对面发来的照片：她的桌角也摆着一模一样的透明笔袋。"
     },
     {
       "speakerId": "lin_zhixia",
       "speakerName": "林知夏",
       "mood": "happy",
-      "text": "十二年啦！从电话手表碰到现在，明天进考场前深呼吸三下，平时会的一定全对，不会的也能蒙对！"
+      "text": "（消息）刚去阳台看了一眼，你家小卖部招牌灯今天关得比我家还早。"
+    },
+    {
+      "speakerId": "lin_zhixia",
+      "speakerName": "林知夏",
+      "mood": "happy",
+      "text": "（消息）明早七点四十巷口梧桐树下碰头！进考场前吸三口气，会写的全拿满，拿不准的蒙C也能对！"
     }
   ],
   "choices": [
     {
       "id": "eve_sleep_early",
-      "label": "回一句“明天见”，把手机调成静音十点准时睡觉",
+      "label": "回一句「明早巷口见」，调好双闹钟十点熄灯",
       "hint": "精力回满倾向，压力 -15，状态拉满迎接高考",
-      "resultText": "一夜无梦，醒来时阳光刚好落在书桌准考证上。",
+      "resultText": "拉灭台灯绳，楼下冰柜的嗡嗡声都没了。第二天闹钟还没响我就睁开了眼，晨光正落在透明袋里的准考证红章上。",
       "effects": {
         "vitals": {
           "energy": 25,

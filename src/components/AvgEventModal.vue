@@ -39,9 +39,9 @@ const speakerAvatar = computed(() => {
     return { characterId: spId, appearance: undefined, gender: undefined }
   }
   return {
-    characterId: store.state.gender === 'boy' ? 'player_boy' : 'player_girl',
+    characterId: 'player_boy',
     appearance: undefined,
-    gender: store.state.gender
+    gender: 'boy' as const
   }
 })
 

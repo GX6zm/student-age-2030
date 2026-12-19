@@ -1,8 +1,8 @@
 {
   "id": "evt_elem_graduation",
-  "title": "六年级毕业同学录",
+  "title": "第一页的毕业同学录",
   "stage": "elementary",
-  "sceneTag": "毕业前的下午茶课桌",
+  "sceneTag": "六年级教室 · 吊扇底下",
   "once": true,
   "priority": 9,
   "condition": {
@@ -11,24 +11,45 @@
   "speakerId": "lin_zhixia",
   "lines": [
     {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "离小升初摸底只剩最后一周，头顶老吊扇转得吱呀响，教室里到处是拆装活页同学录的塑料卡扣声。"
+    },
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "林知夏抱着一本浅蓝色硬壳册子堵在我桌前，顺手递来一支刚在我家小卖部抽出来的星座盲盒中性笔。"
+    },
+    {
       "speakerId": "lin_zhixia",
       "speakerName": "林知夏",
       "mood": "normal",
-      "text": "下个月就要小升初啦！你看，大家都传了一圈毕业册，我特意把第一页留给你！"
+      "text": "喏，隐藏款蓝黑替芯，借你开光。第一页我压着没让别人动，专门留给你的。"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "text": "不怕我字写歪了，把你第一页毁了？"
     },
     {
       "speakerId": "lin_zhixia",
       "speakerName": "林知夏",
       "mood": "determined",
-      "text": "不管以后分到哪所初中、哪个班，咱们都要一直当互相撑腰的{buddy}，不许忘了我！"
+      "text": "写歪了也不准撕！下个月升初中摇号分班，不管咱俩在不在一层楼，谁都不许装不认识。"
+    },
+    {
+      "speakerId": "chen_ran",
+      "speakerName": "陈燃",
+      "mood": "happy",
+      "text": "（从后排探过脑袋）还有我呢！第二页归我，好歹咱三个在老街蹭了六年辣条！"
     }
   ],
   "choices": [
     {
       "id": "grad_study",
-      "label": "“一起冲好一点的初中班，写满最后一套小升初卷！”",
+      "label": "签完约好一起冲一中，把最后那套综合卷刷完",
       "hint": "语数英各 +3，抗压 +3",
-      "resultText": "你们头碰头把最后几道行程问题和阅读理解啃了下来。",
+      "resultText": "我在「理想中学」那栏工整写下滨河一中，俩人凑在一张课桌上，拿红笔把最后两道行程题和完形填空对完了。",
       "effects": {
         "mastery": {
           "chinese": 3,
@@ -45,9 +66,9 @@
     },
     {
       "id": "grad_promise",
-      "label": "认真在纪念册写下祝福并合影留念",
+      "label": "一笔一划填满留言栏，拉她去走廊拍张合照",
       "hint": "情商 +4，心情 +10，好感 +10",
-      "resultText": "多年后翻出这张笑得露出一排牙的合照，依然会想起那个蝉鸣刺耳的六月。",
+      "resultText": "我把小卖部座机号抄在「常联系」那格，借赵老师手机在走廊拍了张照，她比剪刀手时还举着那支盲盒笔。",
       "effects": {
         "affinity": {
           "lin_zhixia": 10

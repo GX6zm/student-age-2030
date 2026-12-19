@@ -1,8 +1,8 @@
 {
   "id": "route_su_1",
-  "title": "苏晚晴 · 笔记模板",
+  "title": "苏晚晴 · 分屏错题卡",
   "stage": "high",
-  "sceneTag": "第二自习室",
+  "sceneTag": "高一 · 晚自习教室",
   "once": true,
   "priority": 30,
   "routeCharacterId": "su_wanqing",
@@ -20,39 +20,76 @@
     {
       "speakerId": "narrator",
       "speakerName": "旁白",
-      "text": "新学期转来的苏晚晴总把长发披在肩侧，回答英语和政史问题条理清晰得像答辩汇报，平时却很少主动加入班里的大呼小叫。"
+      "text": "高一晚自习第二节，教室里只有日光灯管的嗡鸣和翻卷声。斜前排新转来的苏晚晴垂着黑长直发，脑后系着紫色蝴蝶结，忽然侧头看了我一眼。"
     },
     {
       "speakerId": "su_wanqing",
       "speakerName": "苏晚晴",
       "mood": "normal",
-      "text": "打扰一下，我看你已经连续把同一组长难句错题手抄了三遍……其实问题出在关系从句修饰对象误判，不光靠重复抄写。"
+      "text": "（压低声音）第三遍了。"
     },
     {
       "speakerId": "player",
       "speakerName": "我",
+      "text": "（笔尖一顿）啊？"
+    },
+    {
+      "speakerId": "su_wanqing",
+      "speakerName": "苏晚晴",
       "mood": "normal",
-      "text": "确实，每次自己觉得看懂了中文译文，合上答案再做完形填空照样丢分。"
+      "text": "这道定语从句，你从晚自习打铃抄到现在。你先行词找反了，抄十遍也没用。"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "text": "……我看参考译文顺下来挺通的，一换新题还是选错关系词。"
+    },
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "她没多解释，把贴着「EN-02」编号标签的平板横过来推到我桌角，笔尖在屏幕上敲了两下，切出左右分屏。"
+    },
+    {
+      "speakerId": "su_wanqing",
+      "speakerName": "苏晚晴",
+      "mood": "normal",
+      "text": "左边是原句主干，介词短语隔开了真正的先行词。你把就近的名词当主语了。"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "text": "（盯着她标红的括号）原来卡在这儿……右边这三句英文也是真题？"
     },
     {
       "speakerId": "su_wanqing",
       "speakerName": "苏晚晴",
       "mood": "determined",
-      "text": "这是我搭的“三步错误归因卡片”。先标注命题陷阱，再要求自己写一句话反例——至于 AI 提示词，只用它生成同结构对照例句，绝不直接要标准答案。"
+      "text": "不是。我让本地模型按同一套陷阱结构造的反例。"
     },
     {
       "speakerId": "su_wanqing",
       "speakerName": "苏晚晴",
-      "mood": "happy",
-      "text": "如果你不嫌麻烦，我们可以互相交换错题卡片。对刚转学来的我来说，有这样认真对题的同学其实挺难得的。"
+      "mood": "normal",
+      "text": "别直接问它这道题选什么，它会顺着你编理由。只给它语法骨架，让它出三道同构题考你，做对才算过。"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "text": "这招够狠。你每科错题都这么拆？"
+    },
+    {
+      "speakerId": "su_wanqing",
+      "speakerName": "苏晚晴",
+      "mood": "normal",
+      "text": "（收回平板，把电容笔扣回磁吸槽）省时间。你要是需要，放学我把空卡片格式发你，做完可以拿来跟我对答案。"
     }
   ],
   "choices": [
     {
       "id": "su_1_template",
-      "label": "“求之不得！今晚我就按你这套归因模板把英语错题重洗一遍。”",
+      "label": "发我一份，今晚我就拿这五道错题试一遍",
       "hint": "好感 +12 · 英语 +4 · 信息素养 +4",
-      "resultText": "苏晚晴眼里闪过一丝不易察觉的欣喜，工整地在模板第一页附上了三套精选英文新闻摘录。",
+      "resultText": "下晚自习铃一响，她干脆地传过来一个空白表格文件，末尾还附了三条她自己筛选过的定语从句指令。",
       "effects": {
         "affinity": {
           "su_wanqing": 25
@@ -72,9 +109,9 @@
     },
     {
       "id": "su_1_welcome",
-      "label": "“谢谢模板！顺便带你熟悉下学校周边最好吃又安静的自习书吧。”",
+      "label": "谢了，周末请你去老街那家安静书吧，抵你的卡片费",
       "hint": "好感 +12 · 英语 +2 · 情商 +4 · 心情 +8",
-      "resultText": "苏晚晴礼貌却真诚地微笑起来：“好啊，那周末请你指路，我带我最喜欢的那套思考笔记本。”",
+      "resultText": "她抬手扶正发侧的紫色蝴蝶结，轻轻点了下头：「周六下午两点我有空，顺便带两套阅读卷过去。」",
       "effects": {
         "affinity": {
           "su_wanqing": 25

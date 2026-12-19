@@ -1,8 +1,8 @@
 {
   "id": "evt_mid_desk_mate",
-  "title": "初一新同桌：传说中的奥数大佬",
+  "title": "靠窗座的新同桌",
   "stage": "middle",
-  "sceneTag": "初一教室 · 第三排靠窗",
+  "sceneTag": "滨河一中 · 初一第三排靠窗",
   "once": true,
   "priority": 10,
   "condition": {
@@ -13,21 +13,42 @@
     {
       "speakerId": "narrator",
       "speakerName": "旁白",
-      "text": "开学第一周，班主任按摸底成绩排座位。坐你旁边的男生一放下书包就开始拆一套初联几何题。"
+      "text": "升入滨河一中第一周，赵敏按入学摸底排完座位。靠窗的新同桌刚挂好书包，就摸出一本绿皮竞赛几何题。"
+    },
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "他手里的金属自动铅笔咔哒按出两格芯，三两下在圆上添了两条虚线辅助线。"
     },
     {
       "speakerId": "lu_chenzhou",
       "speakerName": "陆沉舟",
       "mood": "normal",
-      "text": "陆沉舟，以后坐旁边。笔记漏记了直接拿我的看，不过别想找我抄作业——我字写得太快，你自己也抄不懂。"
+      "text": "陆沉舟。咱俩先把桌面规矩定了——中间这条木纹归公，手肘过线我不计较。"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "text": "还有别的规矩？"
+    },
+    {
+      "speakerId": "lu_chenzhou",
+      "speakerName": "陆沉舟",
+      "mood": "normal",
+      "text": "上课漏记的板书，我的活页本随便翻。但早读找我抄现成作业免谈，我跳步多，你抄了也圆不回来。"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "text": "（看了一眼他草稿纸上飞快的连笔数字）这字确实够防盗的。"
     }
   ],
   "choices": [
     {
       "id": "desk_challenge",
-      "label": "“巧了，我也最烦抄作业。下次月考咱俩比比数学？”",
+      "label": "谁稀罕抄，月底第一次数学月考咱俩碰碰",
       "hint": "思维 +3，数学 +4，陆沉舟好感 +8",
-      "resultText": "陆沉舟推了推眼镜，嘴角微扬：“行啊，我奉陪。”",
+      "resultText": "陆沉舟转了半圈自动铅笔，拿笔尖敲了敲那道几何压轴题：「行，先看谁十分钟内把这道辅助线证出来。」",
       "effects": {
         "affinity": {
           "lu_chenzhou": 8
@@ -43,9 +64,9 @@
     },
     {
       "id": "desk_humble",
-      "label": "“那以后物理和几何压轴多指教！我语文笔记也可以借你。”",
+      "label": "成交，几何压轴我找你，语文阅读笔记随你翻",
       "hint": "情商 +3，陆沉舟好感 +10",
-      "resultText": "陆沉舟明显愣了一下，点点头：“其实我语文现代文阅读确实老扣分，成交。”",
+      "resultText": "陆沉舟顿了一下，把绿皮题集往中间推了半寸：「那我不客气了，昨天发的散文赏析题我就空着两道。」",
       "effects": {
         "affinity": {
           "lu_chenzhou": 10

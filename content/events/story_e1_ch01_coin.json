@@ -19,7 +19,7 @@
     {
       "speakerId": "mom",
       "speakerName": "梁慧芳",
-      "text": "周叙！别光顾着抠纸箱上的胶带，新书包背好，里头水壶盖子拧紧了没有？"
+      "text": "{player}！别光顾着抠纸箱上的胶带，新书包背好，里头水壶盖子拧紧了没有？"
     },
     {
       "speakerId": "player",
@@ -72,7 +72,7 @@
     {
       "speakerId": "player",
       "speakerName": "我",
-      "text": "我叫周叙。前面拐弯就是学校，我走过两次。"
+      "text": "我叫{player}。前面拐弯就是学校，我走过两次。"
     },
     {
       "speakerId": "narrator",
@@ -105,7 +105,7 @@
     {
       "speakerId": "player",
       "speakerName": "我",
-      "text": "报告老师！我叫周叙，我家就在老街口开小卖部，这五毛钱是我从沙发缝里捡的！"
+      "text": "报告老师！我叫{player}，我家就在老街口开小卖部，这五毛钱是我从沙发缝里捡的！"
     },
     {
       "speakerId": "narrator",
@@ -138,7 +138,7 @@
     {
       "speakerId": "narrator",
       "speakerName": "旁白",
-      "text": "林知夏凑近看了看，从铅笔盒里抽出一张印着十几颗金色五角星的贴纸，撕下一颗，贴在我那个掉漆的塑料铅笔盒右上角，又一笔一画写下「周叙」两个字。"
+      "text": "林知夏凑近看了看，从铅笔盒里抽出一张印着十几颗金色五角星的贴纸，撕下一颗，贴在我那个掉漆的塑料铅笔盒右上角，又一笔一画写下「{player}」两个字。"
     },
     {
       "speakerId": "lin_zhixia",

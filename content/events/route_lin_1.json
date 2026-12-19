@@ -1,8 +1,8 @@
 {
   "id": "route_lin_1",
-  "title": "林知夏 · 半张贴纸",
+  "title": "林知夏 · 半板金星贴",
   "stage": "elementary",
-  "sceneTag": "文具店台阶",
+  "sceneTag": "老街 · 文具店台阶",
   "once": true,
   "priority": 30,
   "routeCharacterId": "lin_zhixia",
@@ -20,39 +20,71 @@
     {
       "speakerId": "narrator",
       "speakerName": "旁白",
-      "text": "下午四点半，小学门卫室旁的槐树影拉得老长。林知夏背着粉色双肩包蹲在文具店台阶上，怀里抱着一个掉漆的小饼干铁盒。"
+      "text": "放学铃响过一刻钟，街角文具店门口的水泥台阶晒得发烫。林知夏把书包垫在身后，怀里抱着个掉漆的蓝铁皮饼干盒。"
     },
     {
       "speakerId": "lin_zhixia",
       "speakerName": "林知夏",
-      "mood": "happy",
-      "text": "{player}，快过来！我找了三天，终于凑齐这套星空水豚贴纸了——不过老板只剩最后一张金边闪卡。"
+      "mood": "normal",
+      "text": "你慢死了，{player}。从校门口走到这儿一共两百一十步，你磨蹭了五分钟。"
     },
     {
       "speakerId": "player",
       "speakerName": "我",
-      "mood": "normal",
-      "text": "那你最喜欢哪一只？我可以先挑普通款，闪卡留给你贴在听写本封面上。"
+      "text": "刚才在门口系鞋带……你抱你妈装针线的铁盒干嘛？"
     },
     {
       "speakerId": "lin_zhixia",
       "speakerName": "林知夏",
       "mood": "determined",
-      "text": "才不要呢！我拿美工刀小心地从中间裁开啦——一半贴你新买的错题本，一半放我铁盒最底下一层。"
+      "text": "什么装针线的，现在归我了。（掀开盒盖，抽出把塑料圆头小剪刀）看，最后一板烫金五角星，三块五。"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "text": "这么贵？你不是攒钱买彩色橡皮吗？"
+    },
+    {
+      "speakerId": "lin_zhixia",
+      "speakerName": "林知夏",
+      "mood": "normal",
+      "text": "橡皮哪有这个管用。（低头咔嚓咔嚓沿着中线剪开）一共二十颗，一人十颗，省得你总来借我的。"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "text": "（凑过去看）你那边怎么好像多半颗边角？"
     },
     {
       "speakerId": "lin_zhixia",
       "speakerName": "林知夏",
       "mood": "happy",
-      "text": "以后不管升上几年级，咱们每次月考拿了满分，就在这半张贴纸背面画一颗小星星，看谁先凑满十颗！"
+      "text": "那是我出钱买的利息！（把左半板拍进我手心里，右半板压进铁盒最底下）听好了啊，规则很简单。"
+    },
+    {
+      "speakerId": "lin_zhixia",
+      "speakerName": "林知夏",
+      "mood": "determined",
+      "text": "往后听写和单元测，谁拿一次一百分，就在自己那半板背面画个勾。先画满十个的赢。"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "text": "那输了的人呢？"
+    },
+    {
+      "speakerId": "lin_zhixia",
+      "speakerName": "林知夏",
+      "mood": "happy",
+      "text": "（从兜里摸出红皮小本子翻开）输的去你家冰柜拿两瓶橘子汽水，不许记周叔叔账上，得花自己的零花钱。"
     }
   ],
   "choices": [
     {
       "id": "lin_1_swear",
-      "label": "“拉钩盖章！谁半途偷懒就请对方喝一周橘子汽水。”",
+      "label": "跟她拉钩，谁少考一百分谁请喝橘子汽水",
       "hint": "好感 +10 · 语文 +3 · 心情 +8",
-      "resultText": "林知夏笑得眼睛弯成月牙，把那半张金边贴纸郑重地按在了你的笔记本扉页上。",
+      "resultText": "她大拇指往我手背上一按，把那半板金星贴拍在我本子封皮上，连边角气泡都拿指甲刮平了。",
       "effects": {
         "affinity": {
           "lin_zhixia": 10
@@ -76,9 +108,9 @@
     },
     {
       "id": "lin_1_diary",
-      "label": "“顺便教我写一段日记吧，我总觉得自己作文干巴巴的。”",
+      "label": "拿我的周记本给她挑错字，顺便借她单词卡抄两页",
       "hint": "好感 +8 · 语文 +4 · 英语 +2",
-      "resultText": "林知夏立刻化身小老师，趴在水泥台阶上用彩笔帮你把流水账改成了有画面感的短文。",
+      "resultText": "她蹲在台阶上拿红铅笔圈出我三个错别字，才把半板金星贴拍在我周记本封皮上。",
       "effects": {
         "affinity": {
           "lin_zhixia": 8

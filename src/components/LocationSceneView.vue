@@ -79,8 +79,8 @@ const sceneStageGuest = computed(() => {
   if (store.state.currentLocation === 'home') {
     return {
       id: store.state.turn % 2 === 1 ? 'mom' : 'dad',
-      name: store.state.turn % 2 === 1 ? '妈妈' : '爸爸',
-      tag: '家庭谈心 / 议事'
+      name: store.state.turn % 2 === 1 ? '梁慧芳' : '周建国',
+      tag: '客厅唠嗑 / 议事'
     }
   }
   if (
@@ -91,8 +91,8 @@ const sceneStageGuest = computed(() => {
   ) {
     return {
       id: 'teacher',
-      name: '班主任',
-      tag: '考前叮嘱'
+      name: '赵敏',
+      tag: '考前巡班'
     }
   }
   return null
@@ -296,8 +296,8 @@ function canConfess(id: string): boolean {
 
             <div class="idle-float sprite-shadow">
               <CharacterAvatar
-                :character-id="store.state.gender === 'boy' ? 'player_boy' : 'player_girl'"
-                :gender="store.state.gender"
+                character-id="player_boy"
+                gender="boy"
                 :stage="store.currentStage"
                 :mood="store.protagonistMood"
                 variant="standing"
@@ -508,8 +508,8 @@ function canConfess(id: string): boolean {
       <div class="player-card">
         <div class="pc-avatar">
           <CharacterAvatar
-            :character-id="store.state.gender === 'boy' ? 'player_boy' : 'player_girl'"
-            :gender="store.state.gender"
+            character-id="player_boy"
+            gender="boy"
             :stage="store.currentStage"
             variant="portrait"
             :size="46"

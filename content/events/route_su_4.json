@@ -1,8 +1,8 @@
 {
   "id": "route_su_4",
-  "title": "苏晚晴 · 灯塔之约",
+  "title": "苏晚晴 · 闭馆书签",
   "stage": "high",
-  "sceneTag": "区图书馆",
+  "sceneTag": "区图书馆 · 四楼阅览区",
   "once": true,
   "priority": 30,
   "routeCharacterId": "su_wanqing",
@@ -20,36 +20,74 @@
     {
       "speakerId": "narrator",
       "speakerName": "旁白",
-      "text": "高三百日誓师前的周末，城市图书馆四楼暖灯亮到九点半。收拾完最后一叠中英文对照材料，苏晚晴将一枚刻着灯塔剪影的银色金属书签夹进了你的牛津词典里。"
+      "text": "高三开春的周日晚九点二十五，区图书馆四楼阅览区只剩两盏长桌台灯还亮着。广播里刚响起闭馆前的轻音乐提示。"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "text": "（把一摞英语完形卷塞进书包，揉了揉脖子）总算刷完这周的题了。你东西收好了吗？"
     },
     {
       "speakerId": "su_wanqing",
       "speakerName": "苏晚晴",
       "mood": "normal",
-      "text": "我已经正式和父母达成共识了，凭高三实打实的成绩走自己选定的方向。这半年多，真的多亏你每次都能在细节里兜住我。"
+      "text": "收好了。（伸手按住我桌上那本翻得起毛边的牛津词典，把一枚银色镂空金属书签夹进中间那页）"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "text": "（低头看了一眼露在书页外的银链头）送我的？"
+    },
+    {
+      "speakerId": "su_wanqing",
+      "speakerName": "苏晚晴",
+      "mood": "normal",
+      "text": "嗯。上周我爸终于松口同意我留国内高考了，顺路在楼下文创店买的，算谢礼。"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "text": "你那是自己期末考到年级第一硬挣来的，谢我干嘛。"
+    },
+    {
+      "speakerId": "su_wanqing",
+      "speakerName": "苏晚晴",
+      "mood": "normal",
+      "text": "那天书吧下大雨，要是没跟你聊那半小时，我可能真去签预科表了。（背起书包站在桌边，垂眼看着我）"
     },
     {
       "speakerId": "su_wanqing",
       "speakerName": "苏晚晴",
       "mood": "determined",
-      "text": "我习惯做任何长期规划前先确认边界——所以今天我也想坦诚问你一次，{player}。"
+      "text": "还有五分钟闭馆熄灯。{player}，我说话不喜欢绕弯子，想跟你确认一件事。"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "text": "（停住拉书包拉链的手）你说。"
     },
     {
       "speakerId": "su_wanqing",
       "speakerName": "苏晚晴",
-      "mood": "happy",
-      "text": "走过高三这座独木桥后，2030 年的秋天，你愿意和我以恋人身份并肩探索下一段未知，还是做彼此一生最信任的理性挚友？"
+      "mood": "normal",
+      "text": "再过三个月考完那个夏天，等这本词典用不上了，我们俩算什么关系？"
+    },
+    {
+      "speakerId": "su_wanqing",
+      "speakerName": "苏晚晴",
+      "mood": "determined",
+      "text": "是接着做互相改卷子的好朋友，还是……我可以把你写进我一个人的计划里？"
     }
   ],
   "choices": [
     {
       "id": "su_4_romance",
-      "label": "“我想成为你计划里最温暖的变量——现在就向你正式表白。”",
+      "label": "写进你一个人的计划里吧——我想正式追你",
       "hint": "开启正式表白仪式（表白加成 +28%）· 好感 +14 · 心情 +15",
       "condition": {
         "notFlag": "has_romance_partner"
       },
-      "resultText": "向来从容的苏晚晴瞬间泛起淡淡红晕，接过你准备好的话头，含笑看着你：“好，我听着呢。”",
+      "resultText": "顶灯啪地暗了一排。她握着平板保护壳的指尖紧了紧，耳廓微红，站在半明半暗的书架旁安静等我开口。",
       "effects": {
         "affinity": {
           "su_wanqing": 14
@@ -74,15 +112,15 @@
         "groupMessage": {
           "sender": "苏晚晴",
           "channel": "dm",
-          "content": "那枚灯塔书签交给你保管了，我也在等你的正式答卷。"
+          "content": "那枚银书签先夹你词典里。刚才闭馆前你说的话我记下了，等你正式开口。"
         }
       }
     },
     {
       "id": "su_4_bestie",
-      "label": "“我们要做不被他人定义的同行灯塔，在各自热爱的领域顶峰重逢。”",
+      "label": "做最铁的挚友，以后上了大学还接着跟你换书单",
       "hint": "挚友线确认 · 好感 +10 · 信息素养 +4 · 思维 +3",
-      "resultText": "苏晚晴目光澄澈地含笑点头：“很契合我们的风格。互相校准航向，绝不迷航。”",
+      "resultText": "她神色舒展开，伸手替我把词典合拢拍平：「好，这样最清楚。走吧，保安过来锁门了。」",
       "effects": {
         "affinity": {
           "su_wanqing": 10
@@ -110,9 +148,9 @@
     },
     {
       "id": "su_4_goal",
-      "label": "“把所有约定先落到眼前这一套冲刺卷上，考出我们最好的位次！”",
+      "label": "先把最后三个月卷子刷透，考完出分那天再答复你",
       "hint": "挚友并行 · 英语/政治 +3 · 自律 +3 · 好感 +6",
-      "resultText": "苏晚晴爽快地收起书签：“好，用最高效的自律兑现未来。”",
+      "resultText": "她点点头把椅子轻轻推回桌底：「合理。那这枚书签先押在你这儿，六月再算。」",
       "effects": {
         "affinity": {
           "su_wanqing": 6

@@ -89,8 +89,8 @@ describe('Stamina scaling, books, keepsakes, and parent talks', () => {
 
   it('supports parent conversations and unlocks family photo keepsake at bond 65', () => {
     const state = createInitialState({
-      playerName: '林致远',
-      gender: 'girl',
+      playerName: '周叙',
+      gender: 'boy',
       birthYear: 2012,
       familyPerk: 'warm'
     })

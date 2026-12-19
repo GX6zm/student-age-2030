@@ -7,7 +7,10 @@ import { EVENTS } from '../data/events'
 import { STORY_EVENTS } from '../data/storyMain'
 import { LOCATION_MAP } from '../data/locations'
 import { EXAM_QUIZ_BANK } from '../data/minigameBank'
-import { PARENT_CHAT_QUOTES, PARENT_TOPICS } from '../data/parents'
+import {
+  PARENT_CHAT_QUOTES_BY_SPEAKER,
+  PARENT_TOPICS
+} from '../data/parents'
 import {
   ALL_SUBJECT_IDS,
   SUBJECT_META,
@@ -1258,7 +1261,7 @@ export function attemptConfession(
   }
 
   cs.affinity = clamp(round1(cs.affinity + 10), 0, 450)
-  const msg = `向 ${def.name} 表白未果（成功率 ${Math.round(rate * 100)}%），对方温柔表示还需要一点时间；好感 +10。`
+  const msg = `向 ${def.name} 表白没能成（成功率 ${Math.round(rate * 100)}%）。她沉默了一会儿，说眼下还想先把书念稳；好感 +10。`
   state.turnLog.unshift(msg)
   pushBrief(state, msg)
   return { ok: true, success: false, rate, message: msg }
@@ -1379,11 +1382,14 @@ export function performParentInteraction(
   state: GameState,
   topicId: ParentTopicId
 ): { ok: boolean; message: string; dialogue: string } {
+  const isMom = state.turn % 2 === 1
   if (state.parentTalkedThisTurn) {
     return {
       ok: false,
-      message: '本回合已经和爸妈好好聊过啦。',
-      dialogue: '爸妈笑着摆摆手：“快去忙自己的事或早点休息吧，下回合再聊！”'
+      message: '这阶段已经跟家里聊过了。',
+      dialogue: isMom
+        ? '梁慧芳摆摆手：“行了别在这儿磨蹭，回屋看你的书去，我还要盘楼下的货。”'
+        : '周建国挥挥报纸：“去去去，该干嘛干嘛去，下回再跟你爷俩唠。”'
     }
   }
   const topic = PARENT_TOPICS.find((t) => t.id === topicId)
@@ -1394,7 +1400,7 @@ export function performParentInteraction(
     return {
       ok: false,
       message: `精力不足（需要 ${topic.energyCost}，当前 ${round1(state.vitals.energy)}/${getMaxEnergy(state)}）。`,
-      dialogue: '先补个觉恢复一点精力再陪爸妈说话吧。'
+      dialogue: '困得直打哈欠，先回屋睡一觉再来唠吧。'
     }
   }
 
@@ -1413,9 +1419,9 @@ export function performParentInteraction(
     const trustGain = addTrust(state, 4 + Math.floor(eqLv / 2))
     applyVitals(state, { stress: -12, mood: 8 })
     applyStats(state, { eq: 4 })
-    const quotes = PARENT_CHAT_QUOTES[stage]
+    const quotes = PARENT_CHAT_QUOTES_BY_SPEAKER[isMom ? 'mom' : 'dad'][stage]
     dialogue = quotes[(state.turn + (state.parentBond ?? 46)) % quotes.length]
-    summary = `客厅谈心：信任 +${trustGain}，心情 +8，压力 -12，情商↑`
+    summary = `饭后唠嗑：信任 +${trustGain}，心情 +8，压力 -12，情商↑`
   } else if (topicId === 'report') {
     bondDelta = 7
     const latestExam = state.examHistory[state.examHistory.length - 1]
@@ -1424,20 +1430,26 @@ export function performParentInteraction(
       state.money += reward
       const trustGain = addTrust(state, 5)
       applyVitals(state, { mood: 10, stress: -6 })
-      dialogue = `爸妈看完你的【${latestExam.examTitle}】成绩开心得直点头：“超越了 ${latestExam.percentile}% 的同学！这 ¥${reward} 拿去买点爱吃的或好书！”`
-      summary = `汇报佳绩获赞：零花钱 +¥${reward}，信任 +${trustGain}，心情 +10`
+      dialogue = isMom
+        ? `梁慧芳把【${latestExam.examTitle}】成绩条看了两遍，嘴角压不住笑，从零钱袋里抽出 ¥${reward} 拍桌上：“考进前 ${100 - latestExam.percentile}% 了啊？拿去买书，不许全造在烤肠上！”`
+        : `周建国推高老花镜端详着【${latestExam.examTitle}】卷子，乐得直拍大腿：“好小子，比全年级 ${latestExam.percentile}% 的人考得都高！这 ¥${reward} 爸批了，改善伙食去！”`
+      summary = `报喜拿奖：零花钱 +¥${reward}，信任 +${trustGain}，心情 +10`
     } else if (latestExam) {
       const trustGain = addTrust(state, 4)
       applyVitals(state, { stress: -14, mood: 6 })
       applyStats(state, { grit: 2 })
-      dialogue = `爸妈认真看了【${latestExam.examTitle}】卷面后宽慰你：“名次起伏很正常，错题弄懂就是实实在在的进步，家里永远托着你。”`
-      summary = `和爸妈复盘考试：信任 +${trustGain}，压力 -14，抗压 +2`
+      dialogue = isMom
+        ? `梁慧芳扫了一眼【${latestExam.examTitle}】卷上的红叉，叹口气把汤碗推给你：“先把饭吃饱。粗心丢的分自己拿红笔订正完，下回别在同一个坑里摔就行。”`
+        : `周建国把【${latestExam.examTitle}】卷子折好递回来：“名次掉两下怕什么，谁还没考砸过几回？把没吃透的题圈出来，明儿接着干。”`
+      summary = `家里看卷子：信任 +${trustGain}，压力 -14，抗压 +2`
     } else {
       const trustGain = addTrust(state, 4)
       applyVitals(state, { mood: 6, stress: -8 })
       applyStats(state, { discipline: 2 })
-      dialogue = '你跟爸妈认真聊了最近各科的学习计划，老爸老妈直夸你越来越有主见。'
-      summary = `汇报学习规划：信任 +${trustGain}，自律 +2，压力 -8`
+      dialogue = isMom
+        ? '梁慧芳听完你列的两周作业安排，点点头：“心里有数就行，别光嘴上排得好看，三天打鱼两天晒网。”'
+        : '周建国听你说完这阵子的复习打算，满意地点点头：“成，知道自己哪科缺火候，比你爸当年强多了。”'
+      summary = `跟家里对计划：信任 +${trustGain}，自律 +2，压力 -8`
     }
   } else if (topicId === 'allowance') {
     bondDelta = 4
@@ -1446,26 +1458,30 @@ export function performParentInteraction(
     const amount = Math.max(25, Math.min(65, 22 + bonus))
     state.money += amount
     applyStats(state, { eq: 3 })
-    dialogue = `你条理清晰地列出想买的书单和文具用途，老妈笑着转账 ¥${amount}：“会做预算了不起，挑真正有用的买！”`
-    summary = `获批成长经费 +¥${amount}，情商↑`
+    dialogue = isMom
+      ? `梁慧芳接过你写的教辅和笔芯单子核了一遍，扫码转来 ¥${amount}：“小票留着回来给我看啊，多出来的零头归你买水喝。”`
+      : `周建国瞄了一眼楼下没动静，痛快掏出 ¥${amount} 塞你手里：“买资料该花就花，不够再跟爸吱声。”`
+    summary = `报销学习经费 +¥${amount}，情商↑`
   } else {
     bondDelta = 9
     const trustGain = addTrust(state, 5)
     applyVitals(state, { health: 6, mood: 10, stress: -10 })
     applyStats(state, { eq: 5, grit: 1 })
-    dialogue = '陪爸妈去买菜做了顿热气腾腾的晚饭，饭后迎着晚风在小区外走了半小时，整个人彻底松弛下来。'
-    summary = `家庭帮厨散步：信任 +${trustGain}，体魄↑，心情 +10，压力 -10`
+    dialogue = isMom
+      ? '帮梁慧芳把新进的两箱饮料码进冰柜，晚饭后跟着她在河堤青石板上溜达了半小时，吹完河风脑子清爽多了。'
+      : '帮周建国卸完三轮车上的货箱，爷俩揣着两瓶汽水在河堤石墩边边走边扯闲篇，攒了一周的闷气散了个干净。'
+    summary = `看店与河堤溜弯：信任 +${trustGain}，体魄↑，心情 +10，压力 -10`
   }
 
   state.parentBond = clamp((state.parentBond ?? 46) + bondDelta, 0, 100)
   if (state.parentBond >= 65 && grantKeepsakeToState(state, 'ks_family_photo')) {
-    summary += ' · 解锁珍视物「暖光全家福相框」'
+    summary += ' · 解锁珍视物「周记门前全家福」'
     state.messages.unshift({
       id: `msg_fam_ks_${state.turn}_${Date.now()}`,
       turn: state.turn,
-      sender: '相亲相爱一家人',
+      sender: '梁慧芳',
       channel: 'family',
-      content: '周末路上顺便把全家合照洗出来装框啦，永远为你留着这盏暖灯！',
+      content: '上次在小卖部卷帘门前拍的那张一家三口洗出来了，我买了个木头相框摆电视柜左边了。',
       read: false
     })
   }
@@ -1988,7 +2004,7 @@ export function advanceTurn(state: GameState): void {
       applyVitals(state, { mood: -3 })
       if (mate.intimacy <= ROMANCE_RULES.breakupAt) {
         mate.relationMode = 'bestie'
-        const msg = `${partnerName}轻声说：“我们还是做最好的朋友吧。”——因长期疏远，恋爱关系退回挚友。`
+        const msg = `放学路口，${partnerName}把借你的伞递了回来：“最近各忙各的，咱们还是先退回朋友吧。”——长期疏远，关系退回挚友。`
         briefs.push(msg)
       } else {
         briefs.push(`提醒：已 ${idle} 回合未与${partnerName}约会，亲密度 -${ROMANCE_RULES.neglectPenalty}`)

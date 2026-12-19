@@ -1,8 +1,8 @@
 {
   "id": "evt_mid_chenran_ball",
-  "title": "暴雨天躲雨与篮球场约战",
+  "title": "雷阵雨与积水半场",
   "stage": "middle",
-  "sceneTag": "中学风雨操场长廊",
+  "sceneTag": "体育馆屋檐下 · 篮球场边",
   "once": true,
   "priority": 9,
   "condition": {
@@ -11,23 +11,45 @@
   "speakerId": "chen_ran",
   "lines": [
     {
-      "speakerId": "chen_ran",
-      "speakerName": "陈燃",
-      "mood": "happy",
-      "text": "{bro}，躲雨呢？我是隔壁班陈燃！刚听说你们班有人数学小测完直接趴桌上怀疑人生——别郁闷了，等雨停咱去操场打半场？"
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "午后一场急雷阵雨把放学的人全堵在体育馆屋檐下，雨水顺着铁皮排水管哗哗往下砸。"
     },
     {
       "speakerId": "narrator",
       "speakerName": "旁白",
-      "text": "初中的学科一下子从四门暴涨到七门，不少同学一时适应不过来。陈燃却永远有使不完的精力。"
+      "text": "分去隔壁班的陈燃单手夹着颗磨掉皮的篮球跑过来，脑门上新绑了条扎眼的橙色运动发带。"
+    },
+    {
+      "speakerId": "chen_ran",
+      "speakerName": "陈燃",
+      "mood": "happy",
+      "text": "老周，发什么呆呢！刚考完试就垮着张脸，你们班下午也连测了三张小卷子？"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "text": "数学刚收走，历史和生物课代表又抱着卷子进来了，七门课轮着轰炸。"
+    },
+    {
+      "speakerId": "chen_ran",
+      "speakerName": "陈燃",
+      "mood": "tired",
+      "text": "谁不是啊，我把道法大题背串到历史朝代表里去了，差点交白卷。"
+    },
+    {
+      "speakerId": "chen_ran",
+      "speakerName": "陈燃",
+      "mood": "happy",
+      "text": "（拿球撞了下我肩膀）你看天边亮了，再过五分钟准停！去积水场子投半场，谁输谁请冰镇盐汽水？"
     }
   ],
   "choices": [
     {
       "id": "ran_play",
-      "label": "接过他递来的水，加入雨后球局彻底出汗",
+      "label": "走着，去积水球场投半场出出汗",
       "hint": "体魄 +8，压力 -12，陈燃好感 +12",
-      "resultText": "一场球打完浑身透亮，背不下来的道法与历史好像也没那么可怕了。",
+      "resultText": "球鞋踩过水洼溅起一裤腿泥点，陈燃一个急停跳投砸在篮脖子上，我抢下篮板反手打板进了绝杀球。",
       "effects": {
         "affinity": {
           "chen_ran": 12
@@ -44,9 +66,9 @@
     },
     {
       "id": "ran_talk",
-      "label": "坐在看台上边喝水边聊各科怎么抓重点",
+      "label": "球场太滑，坐台阶上喝汽水对对小四门重点",
       "hint": "情商 +3，史地生政各 +2，陈燃好感 +8",
-      "resultText": "陈燃给你分享了他的“睡前十分钟快背法”，意外地实用。",
+      "resultText": "俩人坐在干台阶上拧开盐汽水，陈燃从球裤兜里掏出折成方块的朝代顺口溜纸条，居然比课本好背多了。",
       "effects": {
         "affinity": {
           "chen_ran": 8

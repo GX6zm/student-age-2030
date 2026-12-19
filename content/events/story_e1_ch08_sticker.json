@@ -23,7 +23,7 @@
       "speakerId": "lin_zhixia",
       "speakerName": "林知夏",
       "mood": "tired",
-      "text": "（翻开看了两页，停住）周叙，这书是我爸从旧书摊淘的。他说过不许折角。"
+      "text": "（翻开看了两页，停住）{player}，这书是我爸从旧书摊淘的。他说过不许折角。"
     },
     {
       "speakerId": "player",
@@ -38,7 +38,7 @@
     {
       "speakerId": "narrator",
       "speakerName": "旁白",
-      "text": "她的本子上记着密密麻麻的小字：某月某日，周叙借橡皮半天未还；某月某日，说好一起走到路口，他先跑了。"
+      "text": "她的本子上记着密密麻麻的小字：某月某日，{player}借橡皮半天未还；某月某日，说好一起走到路口，他先跑了。"
     },
     {
       "speakerId": "player",
@@ -49,7 +49,7 @@
       "speakerId": "lin_zhixia",
       "speakerName": "林知夏",
       "mood": "normal",
-      "text": "就是记仇。（写下）「违约：周叙弄卷漫画一本」。"
+      "text": "就是记仇。（写下）「违约：{player}弄卷漫画一本」。"
     },
     {
       "speakerId": "narrator",

@@ -14,9 +14,9 @@ export const CLASSMATES: ClassmateDef[] = [
     vindicateA0: 0.20,
     vindicateF0: 0.22,
     bioByStage: {
-      elementary: '住在同一个小区，电话手表第一批好友，总是把好看的贴纸分你一半。',
-      middle: '升初中后分到隔壁班，每天在班群里分享离谱网梗，写作文特别有灵气。',
-      high: '面对高三模拟考的起伏，始终是你最稳的情绪避风港，立志学传媒或汉语言。'
+      elementary: '住你家小卖部后楼三单元，左鬓总别着一枚小金星发夹，红皮笔记本上记满了你借橡皮不还的旧账。',
+      middle: '升入滨河一中分在上下楼隔壁班，课间常从楼梯窗缝塞折角纸条，写周记一眼就能揪出别人抄的套话。',
+      high: '高三卷子堆满桌角的时候总拉你去老街买热饮喘口气，志愿表第一栏早早圈好了新闻与中文系。'
     },
     partnerPerkDesc: '挚友(250+)：每回合自然降压 +3、心情 +1.5，语/英学习效率微幅提升',
     favoriteGiftIds: ['gift_milk_tea', 'gift_novel', 'gift_keychain'],
@@ -27,9 +27,9 @@ export const CLASSMATES: ClassmateDef[] = [
       glasses: false
     },
     cgSlots: [
-      { id: 'cg_lin_1', title: '梧桐树下碰手表', stage: 'elementary', unlockHint: '预留 CG · 完成林知夏第 1 幕解锁' },
-      { id: 'cg_lin_2', title: '夕阳下的银杏道表白', stage: 'high', unlockHint: '预留 CG · 与林知夏表白成功解锁' },
-      { id: 'cg_lin_3', title: '2030 盛夏并肩约定', stage: 'high', unlockHint: '预留 CG · 林知夏第 5 幕与毕业纪念解锁' }
+      { id: 'cg_lin_1', title: '文具店台阶分金星贴', stage: 'elementary', unlockHint: '预留 CG · 完成林知夏第 1 幕解锁' },
+      { id: 'cg_lin_2', title: '老街银杏道夜谈', stage: 'high', unlockHint: '预留 CG · 与林知夏表白成功解锁' },
+      { id: 'cg_lin_3', title: '石桌上的旧电话手表', stage: 'high', unlockHint: '预留 CG · 林知夏第 5 幕与毕业纪念解锁' }
     ]
   },
   {
@@ -45,9 +45,9 @@ export const CLASSMATES: ClassmateDef[] = [
     vindicateA0: 0.28,
     vindicateF0: 0.18,
     bioByStage: {
-      elementary: '在一线城市国际部上小学，尚未与你相遇。',
-      middle: '传闻中某强校的跨学科竞赛选手。',
-      high: '高一新分班后从外地转来，擅长辩论、英文阅读与用 AI 搭工作流，目标清晰得让人佩服。'
+      elementary: '随父母在外地念小学，那会儿你们还不认识。',
+      middle: '外校英语辩论赛名单上常出现的名字，当时还没转来滨河。',
+      high: '高一转来滨河一中，怀里总抱着贴编号标签的平板，说话极短不绕弯，看错题一眼就能点出哪步跳了逻辑。'
     },
     partnerPerkDesc: '挚友(250+)：全科考场稳定性 +2.5%（恋人 +3.5%），思维与信息判定放宽',
     favoriteGiftIds: ['gift_coffee', 'gift_mech_pencil', 'gift_novel'],
@@ -58,9 +58,9 @@ export const CLASSMATES: ClassmateDef[] = [
       glasses: false
     },
     cgSlots: [
-      { id: 'cg_su_1', title: '图书馆落地窗的对坐', stage: 'high', unlockHint: '预留 CG · 完成苏晚晴第 1 幕解锁' },
-      { id: 'cg_su_2', title: '星光与逻辑题解', stage: 'high', unlockHint: '预留 CG · 与苏晚晴表白成功解锁' },
-      { id: 'cg_su_3', title: '写给 2030 的蓝信笺', stage: 'high', unlockHint: '预留 CG · 苏晚晴第 5 幕解锁' }
+      { id: 'cg_su_1', title: '晚自习分屏错题卡', stage: 'high', unlockHint: '预留 CG · 完成苏晚晴第 1 幕解锁' },
+      { id: 'cg_su_2', title: '闭馆前的银色书签', stage: 'high', unlockHint: '预留 CG · 与苏晚晴表白成功解锁' },
+      { id: 'cg_su_3', title: '广玉兰下的三折蓝信', stage: 'high', unlockHint: '预留 CG · 苏晚晴第 5 幕解锁' }
     ]
   },
   {
@@ -200,9 +200,9 @@ export const CLASSMATES: ClassmateDef[] = [
     vindicateA0: 0,
     vindicateF0: 0,
     bioByStage: {
-      elementary: '小学奥数市赛传说级人物，不过当时你们还没同校。',
-      middle: '初一分班考前五的狠人，你的同桌兄弟。嘴上说着“这题很简单”，笔记却永远借你抄。',
-      high: '信息学与物理双线冲刺强基，是你考场最强劲的对手，也是最铁的刷题搭子。'
+      elementary: '全市小学数学竞赛一等奖名单里的常客，小学时跟你在不同片区。',
+      middle: '滨河一中初一分座位坐你旁边的黑框眼镜同桌，嘴上嫌你步骤跳得乱七八糟，手却把三色错题本推过三八线。',
+      high: '眼下总挂着熬夜刷题的淡青，物理和信息学两头跑，考砸了就拉你去楼梯间一题一题拆卷子。'
     },
     partnerPerkDesc: '挚友(250+)：数学/物理/化学学习效率额外 +10%（兄弟路线不可表白）',
     favoriteGiftIds: ['gift_mech_pencil', 'gift_coffee', 'gift_novel'],
@@ -226,9 +226,9 @@ export const CLASSMATES: ClassmateDef[] = [
     vindicateA0: 0,
     vindicateF0: 0,
     bioByStage: {
-      elementary: '区少儿运动会接力赛常见身影。',
-      middle: '篮球场常驻选手、校园墙头号段子手，体育中考全靠他带节奏跑完 1000 米。',
-      high: '高二牵头办了校园科技与动漫社团，总能在全班气压最低时拉兄弟们去操场松口气。'
+      elementary: '住你家隔壁单元的皮小子，二年级举着红表带手表满教室碰好友，暴雨天拉你在小卖部走廊打弹珠阵地战。',
+      middle: '额头绑着橙色运动发带常驻西操场，手机聊天框里的火花断一天都要急得满走廊借热点，一千米全靠他带步频。',
+      high: '白耳机挂在脖子上牵头折腾社团和广播站，班里气压最低的时候总能拽着一帮人去球场出汗透气。'
     },
     partnerPerkDesc: '挚友(250+)：所有放松与社团减压、心情收益 +35%（兄弟路线不可表白）',
     favoriteGiftIds: ['gift_milk_tea', 'gift_keychain', 'gift_wristband'],

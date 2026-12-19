@@ -19,9 +19,6 @@ import boyMiddle from './sprites/boy_middle.webp'
 import chenRan from './sprites/chen_ran.webp'
 import chenRanMiddle from './sprites/chen_ran_middle.webp'
 import dadSprite from './sprites/dad.webp'
-import girlElementary from './sprites/girl_elementary.webp'
-import girlHigh from './sprites/girl_high.webp'
-import girlMiddle from './sprites/girl_middle.webp'
 import linZhixia from './sprites/lin_zhixia.webp'
 import linZhixiaElementary from './sprites/lin_zhixia_elementary.webp'
 import linZhixiaHigh from './sprites/lin_zhixia_high.webp'
@@ -76,12 +73,6 @@ export const CHARACTER_SPRITES: Record<
     middle: boyMiddle,
     high: boyHigh,
     default: boyMiddle
-  },
-  player_girl: {
-    elementary: girlElementary,
-    middle: girlMiddle,
-    high: girlHigh,
-    default: girlMiddle
   },
   lin_zhixia: {
     elementary: linZhixiaElementary,

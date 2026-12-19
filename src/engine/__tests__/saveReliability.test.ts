@@ -204,7 +204,7 @@ describe('save reliability: legacy save migration & import hardening', () => {
   it('imports exported saves and rejects malformed JSON with clear messages', () => {
     const state = createInitialState({
       playerName: '导入测试',
-      gender: 'girl',
+      gender: 'boy',
       birthYear: 2012,
       familyPerk: 'warm'
     })
@@ -237,10 +237,12 @@ describe('save reliability: legacy save migration & import hardening', () => {
 
   it('migrates an old high-school save imported as raw JSON without losing the run or crashing on day 44', () => {
     const raw = JSON.parse(JSON.stringify(makeLegacy())) as Record<string, unknown>
+    raw.gender = 'girl'
     raw.pendingEventId = 'evt_removed_event'
     raw.pendingConfessionId = 'heroine_3'
     const migrated = importSaveJson(JSON.stringify(raw))
     expect(migrated.turn).toBe(44)
+    expect(migrated.gender).toBe('boy')
     expect(migrated.playerName).toBe('旧档同学')
     expect(migrated.subjectSelection.locked).toBe(false)
     expect(migrated.pendingEventId).toBeNull()

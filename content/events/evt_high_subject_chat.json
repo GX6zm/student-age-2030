@@ -1,8 +1,8 @@
 {
   "id": "evt_high_subject_chat",
-  "title": "高一选科前的夜谈",
+  "title": "折皱的走班选科表",
   "stage": "high",
-  "sceneTag": "晚自习后的便利店门口",
+  "sceneTag": "高一教室 · 晚自习课间窗台",
   "once": true,
   "priority": 9,
   "condition": {
@@ -11,24 +11,45 @@
   "speakerId": "lu_chenzhou",
   "lines": [
     {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "高一期末考前两周，粉红色的走班选科意向表发到了每个人桌上，底下要求家长和学生双签字。"
+    },
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "晚自习课间，陆沉舟和苏晚晴凑在靠走廊的窗台边，中间摊着一张折出十字印的高校专业选科对照表。"
+    },
+    {
       "speakerId": "lu_chenzhou",
       "speakerName": "陆沉舟",
       "mood": "normal",
-      "text": "下回合期末考完就要定 3+1+2 选科了。新政策下人工智能、芯片和医学基本都要求“物化必选”，可纯理组的赋分也是地狱级难度。"
+      "text": "工科、计算机和临床医学那一栏全是『物理＋化学必选』。不勾这两门，志愿目录直接少一大半。"
     },
     {
       "speakerId": "su_wanqing",
       "speakerName": "苏晚晴",
       "mood": "determined",
-      "text": "别光看别人选什么，要看你是靠专业广度冲上限，还是靠优势学科在赋分制里抢身位。"
+      "text": "但物化捆绑后竞赛生全扎堆在里头，化学要是排在年级中游，等级赋分出来比政史地吃亏不少。"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "text": "（捏着还没打钩的空表凑过去）下月初考完期末就得交正式表，你们俩都定死了？"
+    },
+    {
+      "speakerId": "su_wanqing",
+      "speakerName": "苏晚晴",
+      "mood": "normal",
+      "text": "别跟风勾。先把这次期末九科原始分排个队，看看你靠哪几门拿分最稳。"
     }
   ],
   "choices": [
     {
       "id": "chat_science",
-      "label": "认真向陆沉舟请教物理化学高分思维",
+      "label": "找陆沉舟讨教物理受力与化学守恒的提分点",
       "hint": "物理 +4，化学 +4，思维 +3",
-      "resultText": "他把高一重难点清单划给了你，为选科和期末考打了一针强心剂。",
+      "resultText": "陆沉舟抽过我的选科表翻到背面，用铅笔列出五类必考守恒模型，把氧化还原配平那栏重重画了个圈。",
       "effects": {
         "mastery": {
           "physics": 4,
@@ -44,9 +65,9 @@
     },
     {
       "id": "chat_humanities",
-      "label": "和苏晚晴分析政史地赋分与文科综合能力",
+      "label": "跟苏晚晴拆解政史地材料题的踩点与赋分账",
       "hint": "历史 +4，政治 +4，地理 +3",
-      "resultText": "你们梳理了材料大题的逻辑结构，发现文科同样需要极强的严谨推导。",
+      "resultText": "苏晚晴拿三色荧光笔在往年赋分区间表上标出分界线，把一道历史史料大题拆成四条采分句给我看。",
       "effects": {
         "mastery": {
           "history": 4,

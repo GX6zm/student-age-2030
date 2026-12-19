@@ -20,7 +20,7 @@
       "speakerId": "teacher",
       "speakerName": "赵敏",
       "mood": "normal",
-      "text": "（画面抖了一下）同学们，能听见的扣 1。周叙，你先来，把口算第三题念一遍。"
+      "text": "（画面抖了一下）同学们，能听见的扣 1。{player}，你先来，把口算第三题念一遍。"
     },
     {
       "speakerId": "player",
@@ -41,7 +41,7 @@
       "speakerId": "teacher",
       "speakerName": "赵敏",
       "mood": "normal",
-      "text": "（停顿两秒）周叙，你旁边是不是有人在说话？"
+      "text": "（停顿两秒）{player}，你旁边是不是有人在说话？"
     },
     {
       "speakerId": "narrator",
@@ -52,7 +52,7 @@
     {
       "speakerId": "chen_ran",
       "speakerName": "陈燃",
-      "text": "（隔着门喊）周叙！这关的 boss 打不死，你过来帮我按一下！"
+      "text": "（隔着门喊）{player}！这关的 boss 打不死，你过来帮我按一下！"
     },
     {
       "speakerId": "narrator",
@@ -92,7 +92,7 @@
       "speakerId": "teacher",
       "speakerName": "赵敏",
       "mood": "normal",
-      "text": "周叙，说说你错在哪儿。"
+      "text": "{player}，说说你错在哪儿。"
     },
     {
       "speakerId": "player",

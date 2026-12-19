@@ -1,8 +1,8 @@
 {
   "id": "route_su_3",
-  "title": "苏晚晴 · 雨夜咖啡",
+  "title": "苏晚晴 · 夜雨热牛奶",
   "stage": "high",
-  "sceneTag": "书吧窗边",
+  "sceneTag": "老街书吧 · 二楼靠窗",
   "once": true,
   "priority": 30,
   "routeCharacterId": "su_wanqing",
@@ -20,39 +20,77 @@
     {
       "speakerId": "narrator",
       "speakerName": "旁白",
-      "text": "高二期中过后的一场夜雨把你们留在了书吧二楼。平时连坐姿都永远端正的苏晚晴，难得双手捧着温牛奶沉默了很久。"
+      "text": "高二期中考完那晚下起秋雨，雨点噼里啪啦砸在老街书吧二楼的玻璃窗上。苏晚晴刚接完一通长电话回来，手机屏幕扣在木桌上。"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "text": "（把刚热好的白瓷杯推过去）店员刚送来的热牛奶。家里打来的？"
     },
     {
       "speakerId": "su_wanqing",
       "speakerName": "苏晚晴",
       "mood": "tired",
-      "text": "刚才在电话里又和家里争执了一次……我爸已经帮我托人看好了海外金融预科和最“体面稳妥”的职业表格。"
+      "text": "嗯。我爸找了留学中介，把明年春季的海外商科预科班表格发过来了，催我下周去签字。"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "text": "这么急？你期中政史和英语不是刚拿了年级前三吗？"
     },
     {
       "speakerId": "su_wanqing",
       "speakerName": "苏晚晴",
       "mood": "normal",
-      "text": "可我想留下来参加 2030 国内高考，去报公共治理和人工智能交叉专业——我不甘心永远按别人画好的无菌网格走。"
+      "text": "（双手拢着热牛奶杯壁，拇指慢慢摩挲着杯沿）在他眼里，读商科、进投行或者回他朋友的公司，是最省事的路。"
+    },
+    {
+      "speakerId": "su_wanqing",
+      "speakerName": "苏晚晴",
+      "mood": "normal",
+      "text": "可我不想出国读商科。我想留在这儿正常参加高考，报法学和人工智能合办的那个专业。"
     },
     {
       "speakerId": "player",
       "speakerName": "我",
+      "text": "就是你上次辩论赛查资料时提过的那个算法合规方向？"
+    },
+    {
+      "speakerId": "su_wanqing",
+      "speakerName": "苏晚晴",
+      "mood": "determined",
+      "text": "对。现在到处都在用模型判案子、审合同，可出了错算谁的，很多条文还是空的。我想学这个。"
+    },
+    {
+      "speakerId": "su_wanqing",
+      "speakerName": "苏晚晴",
+      "mood": "tired",
+      "text": "……我妈刚才在电话里叹气，说小姑娘家别总跟家里拧着来。挂了电话我坐楼梯口想了半天，是不是我太轴了。"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "text": "轴什么啊。不喜欢算账本喜欢啃法条，这不挺正常吗？要让我天天背我不爱看的书，我三天就得趴桌上睡着。"
+    },
+    {
+      "speakerId": "su_wanqing",
+      "speakerName": "苏晚晴",
       "mood": "normal",
-      "text": "正因为你平时什么都能规划到零失误，才最清楚自己真心想要什么。外人看那条路安全，但对你来说没灵魂的网格才是冒险。"
+      "text": "（抬起眼看了我一会儿，嘴角轻轻动了一下）我跟班里别人提过一句，他们都说能免高考出国多爽。"
     },
     {
       "speakerId": "su_wanqing",
       "speakerName": "苏晚晴",
       "mood": "happy",
-      "text": "……{player}，你是第一个不是劝我“懂事顺从”，而是真的听懂我在怕什么的人。"
+      "text": "只有你跟我讨论读那几本书会不会犯困。（低头喝了一小口热牛奶）谢了，{player}。"
     }
   ],
   "choices": [
     {
       "id": "su_3_support",
-      "label": "“把你想做的研究路线列一份给家里看，用真实成果替理想说话。”",
+      "label": "把你想报的学校课表打出来，拿成绩单跟你爸好好谈",
       "hint": "好感 +14 · 思维 +4 · 自律 +3 · 心情 +10",
-      "resultText": "苏晚晴眼底重新亮起熟悉而温柔的光彩，在空白笔记本上郑重写下了新的专业志愿方案。",
+      "resultText": "她放下牛奶杯，翻开贴着标签的平板新建了一页表格，把三所目标大学的历年分数线一行行敲了进去。",
       "effects": {
         "affinity": {
           "su_wanqing": 14
@@ -77,9 +115,9 @@
     },
     {
       "id": "su_3_companion",
-      "label": "“你不需要时刻保持完美，偶尔犹豫和迷茫也可以分我一半。”",
+      "label": "先别想下周签字的事，趁热把牛奶喝完，雨快停了",
       "hint": "好感 +14 · 压力 -12 · 情商 +4",
-      "resultText": "窗外雨声细密，苏晚晴轻声说了句“谢谢”，紧绷许久的肩膀终于慢慢放松下来。",
+      "resultText": "她听话地捧起瓷杯喝了半杯，一直绷直的脊背往椅背上靠了靠，陪你一块儿看着窗玻璃上的雨水往下淌。",
       "effects": {
         "affinity": {
           "su_wanqing": 14

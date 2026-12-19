@@ -8,7 +8,6 @@ import { showToast, useGameStore } from '../store/useGameStore'
 import type {
   DifficultyId,
   FamilyPerkId,
-  Gender,
   PersonalityAxes,
   StageId,
   TalentId
@@ -18,8 +17,7 @@ import GameIcon from './GameIcon.vue'
 
 const store = useGameStore()
 
-const playerName = ref('林致远')
-const gender = ref<Gender>('boy')
+const playerName = ref('周叙')
 const previewStage = ref<StageId>('middle')
 const birthYear = ref<2011 | 2012>(2012)
 const difficulty = ref<DifficultyId>('normal')
@@ -82,18 +80,18 @@ function refreshSlots(): void {
 const perkOptions: Array<{ id: FamilyPerkId; title: string; desc: string }> = [
   {
     id: 'scholar',
-    title: '书香自律家庭',
-    desc: '重点片区起步，智力 +6、自律 +8、语数进度加成'
+    title: '柜台伴读 · 严抓功课',
+    desc: '梁慧芳在收银台旁支起小桌盯听写，重点片区起步，智力 +6、自律 +8、语数进度加成'
   },
   {
     id: 'warm',
-    title: '松弛有爱家庭',
-    desc: '初始心情高、零花钱 +¥50，情商 +6、信任 +6'
+    title: '烟火小店 · 松弛有爱',
+    desc: '周建国总往书包侧袋塞零钱，初始心情高、零花钱 +¥50，情商 +6、信任 +6'
   },
   {
     id: 'tech',
-    title: '数字创客家庭',
-    desc: '信息素养 +12、动力 +6、零花钱 +¥40'
+    title: '旧货百宝箱 · 爱拆爱鼓捣',
+    desc: '店里留着旧收音机和零件盒任你折腾，信息素养 +12、动力 +6、零花钱 +¥40'
   }
 ]
 
@@ -178,7 +176,7 @@ function handleConfirm(): void {
 function onStart(): void {
   store.startNewGame({
     playerName: playerName.value,
-    gender: gender.value,
+    gender: 'boy',
     birthYear: birthYear.value,
     difficulty: difficulty.value,
     familyPerk: familyPerk.value,
@@ -342,35 +340,17 @@ function onStart(): void {
 
         <!-- 第一步：性别 + 姓名 + 届别 -->
         <div v-if="startStep === 1" class="step-body">
-          <div class="gender-row">
-            <button
-              type="button"
-              :class="['polaroid', 'boy', gender === 'boy' ? 'picked' : '']"
-              @click="gender = 'boy'"
-            >
+          <div class="gender-row single-hero">
+            <div class="polaroid boy picked">
               <span class="polaroid-tape" />
               <span class="polaroid-frame">
                 <CharacterAvatar character-id="player_boy" gender="boy" :stage="previewStage" variant="portrait" :size="132" />
-                <span class="polaroid-symbol male">♂</span>
               </span>
-              <strong class="polaroid-name">男生视角</strong>
-            </button>
-
-            <button
-              type="button"
-              :class="['polaroid', 'girl', gender === 'girl' ? 'picked' : '']"
-              @click="gender = 'girl'; playerName = playerName === '林致远' ? '林知夏' : playerName"
-            >
-              <span class="polaroid-tape" />
-              <span class="polaroid-frame">
-                <CharacterAvatar character-id="player_girl" gender="girl" :stage="previewStage" variant="portrait" :size="132" />
-                <span class="polaroid-symbol female">♀</span>
-              </span>
-              <strong class="polaroid-name">女生视角</strong>
-            </button>
+              <strong class="polaroid-name">{{ playerName.trim() || '周叙' }} · 入学照</strong>
+            </div>
           </div>
 
-          <p class="gender-note">性别只影响剧情差异与部分对话，不改变能力上限与职业走向。</p>
+          <p class="gender-note">滨河老街四十七号 · 周记小卖部楼上的十二年学生时代。</p>
 
           <div class="create-fields">
             <label class="field-row">
@@ -483,8 +463,8 @@ function onStart(): void {
           </div>
 
           <p class="start-summary">
-            {{ playerName.trim() || '林致远' }} · {{ birthYear }} 年生 · {{ birthYear + 18 }} 届高考 ·
-            {{ gender === 'boy' ? '男生' : '女生' }} · {{ currentPerk?.title }}
+            {{ playerName.trim() || '周叙' }} · {{ birthYear }} 年生 · {{ birthYear + 18 }} 届高考 ·
+            {{ currentPerk?.title }}
           </p>
         </div>
 
@@ -1166,12 +1146,21 @@ function onStart(): void {
   animation: fadeUp 0.24s ease-out both;
 }
 
-/* 两张拍立得 */
+/* 拍立得 */
 .gender-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 18px;
   padding: 4px 6px 0;
+}
+
+.gender-row.single-hero {
+  display: flex;
+  justify-content: center;
+}
+
+.gender-row.single-hero .polaroid {
+  width: 206px;
 }
 
 .polaroid {

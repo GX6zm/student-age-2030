@@ -4,14 +4,14 @@ export const BOOKS: BookDef[] = [
   // 小学
   {
     id: 'book_why',
-    title: '《十万个为什么（彩色少儿版）》',
+    title: '《十万个为什么（彩色插图本）》',
     author: '少年儿童出版社',
     theme: 'science',
     minStage: 'elementary',
     price: 32,
     totalChapters: 2,
     totalPages: 40,
-    desc: '从天空为什么蓝到蚂蚁怎么认路，激发最早的好奇心。',
+    desc: '书角被翻得起了毛边，从水壶为什么冒白气一直讲到蚂蚁搬家怎么认路。',
     perReadHint: '每节：智力 +4，科学综合 +2，压力 -2',
     finishHint: '读完：智力 +8，阅历 +6，心情 +8',
     perReadEffects: {
@@ -27,14 +27,14 @@ export const BOOKS: BookDef[] = [
   },
   {
     id: 'book_fairy',
-    title: '《安徒生与东方神话精选》',
+    title: '《安徒生与山海故事绘本》',
     author: '经典绘本馆',
     theme: 'literature',
     minStage: 'elementary',
     price: 28,
     totalChapters: 2,
     totalPages: 40,
-    desc: '睡前读半章故事，文字想象力和共情力悄悄发芽。',
+    desc: '小卖部打烊后趴在床头看半章，连看图写话都能多憋出两行词。',
     perReadHint: '每节：情商 +4，语文 +2，心情 +6',
     finishHint: '读完：情商 +8，语文 +3',
     perReadEffects: {
@@ -49,14 +49,14 @@ export const BOOKS: BookDef[] = [
   },
   {
     id: 'book_olympiad_elem',
-    title: '《生活中的趣味数学》',
+    title: '《切蛋糕与棋盘里的趣味数学》',
     author: '科普数学社',
     theme: 'science',
     minStage: 'elementary',
     price: 36,
     totalChapters: 2,
     totalPages: 45,
-    desc: '用切蛋糕与棋盘游戏讲透盈亏、鸡兔同笼与推理入门。',
+    desc: '拿火柴棍和分糖果讲明白鸡兔同笼和植树间隔，不用硬背公式。',
     perReadHint: '每节：智力 +5，数学 +2',
     finishHint: '读完：智力 +10，自律 +3',
     perReadEffects: {
@@ -72,16 +72,16 @@ export const BOOKS: BookDef[] = [
   // 初中
   {
     id: 'book_threebody',
-    title: '《三体（全集典藏）》',
+    title: '《三体（全三册合订）》',
     author: '刘慈欣',
     theme: 'science',
     minStage: 'middle',
     price: 68,
     totalChapters: 3,
     totalPages: 90,
-    desc: '从红岸基地到黑暗森林，无数中国理科生青春里的星辰震撼。',
+    desc: '班里男生轮着传阅的大厚本，晚自习偷看水滴撞舰队那章差点忘了下课铃。',
     perReadHint: '每节：智力 +6，抗压 +2，物理 +2，心情 +5',
-    finishHint: '读完：智力 +14，物理 +4，解锁珍视物「水滴金属书签」',
+    finishHint: '读完：智力 +14，物理 +4，解锁珍视物「水滴镜面金属书签」',
     perReadEffects: {
       logic: 6,
       grit: 2,
@@ -96,14 +96,14 @@ export const BOOKS: BookDef[] = [
   },
   {
     id: 'book_sapiens',
-    title: '《人类简史（青少年版）》',
+    title: '《人类简史（插图普及本）》',
     author: '尤瓦尔·赫拉利',
     theme: 'humanities',
     minStage: 'middle',
     price: 52,
     totalChapters: 3,
     totalPages: 75,
-    desc: '站在宏观视角回望农业革命、货币、文字与科技演变。',
+    desc: '从小麦驯化人类一直讲到银票和机器，背历史材料题时顺手就能借两句视角。',
     perReadHint: '每节：智力 +5，情商 +4，历史 +2',
     finishHint: '读完：情商 +10，历史 +4，信息素养 +3',
     perReadEffects: {
@@ -126,7 +126,7 @@ export const BOOKS: BookDef[] = [
     price: 46,
     totalChapters: 2,
     totalPages: 60,
-    desc: '看物理学顽童怎么把学习拆成好玩的“费曼讲解法”。',
+    desc: '一个爱撬保险柜的物理学家自传，看完才明白讲不出人话的题就是没真懂。',
     perReadHint: '每节：智力 +7，压力 -4，物理 +2.5',
     finishHint: '读完：智力 +12，心情 +10',
     perReadEffects: {
@@ -148,7 +148,7 @@ export const BOOKS: BookDef[] = [
     price: 44,
     totalChapters: 2,
     totalPages: 56,
-    desc: '长跑和考试其实一样：与其跟别人较劲，不如稳住自己的配速。',
+    desc: '薄薄一册随笔，跑一千米掉速想偷懒的时候翻两页，呼吸倒能慢下来。',
     perReadHint: '每节：体魄 +8，抗压 +2，体育 +2.5，压力 -5',
     finishHint: '读完：体魄 +14，自律 +4，抗压 +3',
     perReadEffects: {
@@ -174,7 +174,7 @@ export const BOOKS: BookDef[] = [
     price: 64,
     totalChapters: 3,
     totalPages: 105,
-    desc: '拆解直觉陷阱（系统1）与审慎推理（系统2），考场防粗心神书。',
+    desc: '专治考场选填题“一眼觉得选 C”的毛病，把直觉偷懒的坑拆得明明白白。',
     perReadHint: '每节：智力 +9，自律 +2，数学 +2.5',
     finishHint: '读完：智力 +18，数学 +4，抗压 +4',
     perReadEffects: {
@@ -190,14 +190,14 @@ export const BOOKS: BookDef[] = [
   },
   {
     id: 'book_ai_era',
-    title: '《智能时代简史与算法伦理》',
-    author: '2026 青年科技丛书',
+    title: '《大模型原理与算法边界读本》',
+    author: '青年科普文库',
     theme: 'tech',
     minStage: 'high',
     price: 58,
     totalChapters: 2,
     totalPages: 72,
-    desc: '写给第一批与生成式大模型共同长大的 2030 届高中生。',
+    desc: '把概率续写、幻觉成因和提示词拆解讲成了大白话，看完再也不迷信搜题生成的野路子。',
     perReadHint: '每节：信息素养 +4，智力 +7，英语 +2',
     finishHint: '读完：信息素养 +6，智力 +14，政治 +3',
     perReadEffects: {
@@ -220,7 +220,7 @@ export const BOOKS: BookDef[] = [
     price: 62,
     totalChapters: 3,
     totalPages: 120,
-    desc: '越是在高三喘不过气的黄昏，越能从中读出咬牙走下去的力量。',
+    desc: '从区图书馆借来的旧平装本，纸页泛黄，高三模考砸锅的夜里读完孙少平在揽工汉堆里看书那段，鼻子发酸。',
     perReadHint: '每节：情商 +8，抗压 +3，语文 +2.5，压力 -4',
     finishHint: '读完：情商 +16，抗压 +5，语文 +4',
     perReadEffects: {
@@ -255,81 +255,81 @@ export const BOOK_THEME_BONUSES: Record<
 export const KEEPSAKES: KeepsakeDef[] = [
   {
     id: 'ks_sticker',
-    name: '半张星空水豚贴纸',
+    name: '半板金色五角星贴纸',
     source: '林知夏个人线 · 第 1 幕',
-    desc: '小学时林知夏用美工刀小心裁开的金边闪卡贴纸，背面画着考满分的小星星。',
+    desc: '小学在老街文具店台阶上，林知夏拿小剪刀从贴纸板上分你的一半金星，边角还留着铅笔印。',
     perkHint: '常驻：每回合开始心情额外 +2',
     icon: 'sparkle'
   },
   {
     id: 'ks_old_watch',
-    name: '粉橘表带旧手表',
+    name: '表带磨毛的旧电话手表',
     source: '林知夏个人线 · 第 5 幕',
-    desc: '电池早已停走，却见证了十二年前校门口梧桐树下的第一次碰手表。',
+    desc: '早就充不进电的儿童手表，表壳背面还留着半颗褪了色的金星贴纸印。',
     perkHint: '常驻：精力上限 +10，语文/英语学习效率 +5%',
     icon: 'clock'
   },
   {
     id: 'ks_red_notebook',
-    name: '红黑双色错题笔记',
+    name: '红黑双色错题本',
     source: '陆沉舟个人线 · 第 1 幕',
-    desc: '初一同桌递过三八线半毫米的笔记本，用三种颜色标好了边界陷阱。',
+    desc: '初一同桌推过课桌三八线五厘米的硬壳本，红黑蓝三色水笔把绝对值零点坑标得清清楚楚。',
     perkHint: '常驻：数学/物理学习效率 +5%',
     icon: 'book'
   },
   {
     id: 'ks_final_notes',
-    name: '《2030 高考思想集》',
+    name: '长尾夹手订压轴题册',
     source: '陆沉舟个人线 · 第 5 幕',
-    desc: '精装封皮扉页写着：祝所有努力都在六月精确收敛。',
+    desc: '考前停课晚自习陆沉舟拍在你桌上的装订册，扉页黑笔写着一行小字：计算别跳步，考完老街吃面。',
     perkHint: '常驻：所有考试临场发挥 +1.5%，策略点 +2/回合',
     icon: 'award'
   },
   {
     id: 'ks_wristband_ran',
-    name: '操场橘色护腕',
+    name: '洗旧的橙色运动护腕',
     source: '陈燃个人线 · 第 1 幕',
-    desc: '体育摸底最后四百米后他塞给你的运动护腕，带着阳光晒过的味道。',
+    desc: '初一体测一千米冲过线后陈燃撸下来塞给你擦汗的棉护腕，洗过一回还带着皂角味。',
     perkHint: '常驻：精力上限 +8，每回合精力回复 +5',
     icon: 'flame'
   },
   {
     id: 'ks_radio_tape',
-    name: 'NFC 毕业声景卡带',
+    name: '贴芯片贴纸的旧磁带卡',
     source: '陈燃个人线 · 第 5 幕',
-    desc: '收录三十段校园声景与只属于你们的兄弟大笑录音。',
+    desc: '手机贴上去就能弹出陈燃偷录了三年的三十段校园杂音——跑操哨声、下课铃和架空层的大雨。',
     perkHint: '常驻：所有放松与社团减压收益额外 +12%',
     icon: 'heart'
   },
   {
     id: 'ks_lighthouse_mark',
-    name: '银色灯塔书签',
+    name: '银色镂空金属书签',
     source: '苏晚晴个人线 · 第 4 幕',
-    desc: '百日誓师前夜区图书馆四楼，她夹进你词典里的金属灯塔剪影。',
+    desc: '区图书馆四楼闭馆铃响前，苏晚晴顺手夹进你那本翻烂的牛津词典里的薄金属片。',
     perkHint: '常驻：考试发挥 +1.5%，大考翻格步数 +1',
     icon: 'shield'
   },
   {
     id: 'ks_letter_2030',
-    name: '写给 2030 的长信',
+    name: '三折淡蓝手写信笺',
     source: '苏晚晴个人线 · 第 5 幕',
-    desc: '淡蓝色信笺左边写着她的科研蓝图，右边留着给你的合作接口。',
+    desc: '考前广玉兰树下她没用平板、一笔一画手写的两页信纸，右边空了两行等你出分后填学校。',
     perkHint: '常驻：全科学习效率 +6%，智力获取率 +5%',
     icon: 'chat'
   },
   {
     id: 'ks_family_photo',
-    name: '暖光全家福相框',
+    name: '周记门前全家福',
     source: '亲子默契 ≥ 65 解锁',
-    desc: '周末散步时一家人在路口冲印店拍下的合影，提醒你身后永远有灯。',
+    desc: '在周记小卖部绿色卷帘门前拍的一家三口合照，周建国老花镜还没摘，梁慧芳围裙角露了一截。',
     perkHint: '常驻：每回合压力 -3，每回合精力回复 +5，信任获取 +10%',
     icon: 'home'
   },
   {
     id: 'ks_threebody_mark',
-    name: '水滴金属纪念书签',
-    source: '读完《三体》全集解锁',
-    desc: '镜面金属泛着冷冽星光——“给岁月以文明，而不是给文明以岁月。”',
+    name: '水滴镜面金属书签',
+    source: '读完《三体》合订本解锁',
+    desc: '买书附赠的一枚银亮水滴形铁书签，夹在物理练习册里摸起来凉丝丝的。',
     perkHint: '常驻：全科学习效率 +4%，大考翻格步数 +1',
     icon: 'trophy'
   }

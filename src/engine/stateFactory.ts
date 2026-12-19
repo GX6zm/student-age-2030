@@ -60,7 +60,7 @@ export function createInitialState(config: NewGameConfig): GameState {
   const firstTurn = calendar[0]
   const meta = getMetaProfile()
   const difficulty: DifficultyId = config.difficulty ?? 'normal'
-  const gender: Gender = config.gender ?? 'boy'
+  const gender: Gender = 'boy'
   const axes: PersonalityAxes = config.personalityAxes ?? { ...DEFAULT_AXES }
   const talents: Record<TalentId, number> = {
     ...DEFAULT_TALENTS,
@@ -159,7 +159,7 @@ export function createInitialState(config: NewGameConfig): GameState {
 
   const state: GameState = {
     version: 2,
-    playerName: config.playerName.trim() || '林致远',
+    playerName: config.playerName.trim() || '周叙',
     gender,
     birthYear: config.birthYear,
     difficulty,
@@ -249,7 +249,7 @@ export function createInitialState(config: NewGameConfig): GameState {
         authorName: '林知夏',
         channel: 'watch',
         tag: '开学第一天',
-        content: `新学期开始啦！@${config.playerName.trim() || '同学'} 一会儿放学门口集合，咱俩比比谁先走满五千步！`,
+        content: `放学老街石墩那儿等我！@${config.playerName.trim() || '周叙'} 我今天走了四千八百步，看谁先凑够五千！`,
         likes: 3,
         likedByPlayer: false,
         commentedByPlayer: false,
@@ -258,10 +258,10 @@ export function createInitialState(config: NewGameConfig): GameState {
     ],
     messages: startMsgs,
     turnLog: [
-      `${firstTurn.year}年9月，你背上新书包开启了小学生涯。未来 78 个回合，从电话手表到 2030 高考，故事正式出发！`
+      `九月开学第一天，周记小卖部的绿色卷帘门拉到一半，你背着新书包踏上老街的青石板路。`
     ],
     turnBrief: [
-      `第 1 回合开启：请通过城市地图前往不同城区，均衡锤炼三维并经营校园羁绊。`
+      `一年级上学期开始：在滨河小城的六个去处安排精力，写完作业也别忘了去老街和操场转转。`
     ],
     unlockedAchievements: [],
     aiMinigamesWon: 0,

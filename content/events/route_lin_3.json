@@ -1,8 +1,8 @@
 {
   "id": "route_lin_3",
-  "title": "林知夏 · 天台夜话",
+  "title": "林知夏 · 楼梯间耳机",
   "stage": "middle",
-  "sceneTag": "教学楼天台",
+  "sceneTag": "顶楼 · 楼梯间",
   "once": true,
   "priority": 30,
   "routeCharacterId": "lin_zhixia",
@@ -20,39 +20,77 @@
     {
       "speakerId": "narrator",
       "speakerName": "旁白",
-      "text": "初三一模成绩贴出来那天，傍晚六点的天空染成了紫红色。林知夏独自坐在天台楼梯间最上层的台阶上，手里捏着被风吹得沙沙响的试卷一角。"
+      "text": "初三一模红榜贴在宣传栏玻璃上，傍晚走廊里全是凑着算分的人。四楼往天台去的铁门锁着，林知夏一个人坐在最上面那级台阶上。"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "text": "（走上去，在她旁边隔半格坐下）找你半天。红皮本都没掏出来，考砸了？"
     },
     {
       "speakerId": "lin_zhixia",
       "speakerName": "林知夏",
       "mood": "tired",
-      "text": "数学压轴第三问差了一步没算完……刚才看重点高中预测线，突然好怕今年九月我们俩考不到同一所学校。"
+      "text": "……差四分。（把揉皱一角的数学卷摊在膝盖上，指甲掐着那道红叉）圆和相似三角形那道十多分，辅助线添反了。"
+    },
+    {
+      "speakerId": "lin_zhixia",
+      "speakerName": "林知夏",
+      "mood": "tired",
+      "text": "班主任刚找我谈话，说按这个名次报一中本部有点悬。"
     },
     {
       "speakerId": "player",
       "speakerName": "我",
-      "mood": "determined",
-      "text": "别光盯着那一道压轴题算账。你语文英语本来就稳在前列，剩下一百天我陪你把中档几何题型一块一块啃穿。"
+      "text": "（拿过她的卷子扫了一眼）你最后那道压轴题第一问不是拿到分了吗？前面选择填空也没扣。"
     },
     {
       "speakerId": "lin_zhixia",
       "speakerName": "林知夏",
       "mood": "normal",
-      "text": "你总是比我先稳住阵脚……来，把耳机分你一只。我昨晚偷录了电台里一首挺鼓舞人的歌，就当作咱们的百日冲刺 BGM 吧。"
+      "text": "那有什么用，总分还是差四分……（声音低下去）你要是进了一中，我去二中，放学连顺路都走不成了。"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "mood": "determined",
+      "text": "想哪儿去了。圆的切线证明就那四种套路，离中考还有三个月，我那本几何题集借你刷。"
     },
     {
       "speakerId": "lin_zhixia",
       "speakerName": "林知夏",
-      "mood": "happy",
-      "text": "不管中考最后去哪一所高中，我们都要记得小学铁盒里的约定——绝不能在关键时刻掉队！"
+      "mood": "normal",
+      "text": "（侧头看我两秒）你不嫌我烦啊？你自己理化不也得补实验题。"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "text": "那正好，我刷完理化抽你两道几何，省得你光盯着红叉发呆。"
+    },
+    {
+      "speakerId": "lin_zhixia",
+      "speakerName": "林知夏",
+      "mood": "normal",
+      "text": "……切。（从校服口袋摸出一团绕成结的白色有线耳机，解开塞给我左耳那只）"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "text": "（戴上耳机，里头传来旧MP3录的沙沙前奏）这什么歌，鼓点还挺响。"
+    },
+    {
+      "speakerId": "lin_zhixia",
+      "speakerName": "林知夏",
+      "mood": "determined",
+      "text": "昨晚电台里录的。听完这一首就下楼——四分而已，下回月考我连本带利拿回来。"
     }
   ],
   "choices": [
     {
       "id": "lin_3_pact",
-      "label": "“约好了，接下来每周五晚自习后互抽十道数学基础错题。”",
+      "label": "拿红笔把这道题圈上，每周五放学抽你五道同类的",
       "hint": "好感 +12 · 数学 +4 · 毅力 +4",
-      "resultText": "耳机里流淌着温柔的吉他旋律，林知夏用力点头，把眼角的疲惫擦干净重新打开了亮着微光的单词本。",
+      "resultText": "歌放到副歌，她把卷角折痕一点点抹平夹进改错夹，起身时顺手拍掉了校服裤子上的灰。",
       "effects": {
         "affinity": {
           "lin_zhixia": 12
@@ -77,9 +115,9 @@
     },
     {
       "id": "lin_3_comfort",
-      "label": "“就算万一没在同一校，公交四站地我周末也照样来找你。”",
+      "label": "就算隔四站公交，周末我也照样去校门口堵你",
       "hint": "好感 +14 · 压力 -10 · 情商 +4",
-      "resultText": "林知夏噗嗤一笑，小声嘀咕了一句“这可是你说的”，天台的风忽然也没那么冷了。",
+      "resultText": "她嘴角翘了一下，拽了拽耳机线把MP3按暂停：「省下你两块钱车费，我肯定考过去。」",
       "effects": {
         "affinity": {
           "lin_zhixia": 14

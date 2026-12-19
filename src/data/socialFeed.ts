@@ -12,16 +12,16 @@ export interface FeedTemplate {
 }
 
 export const SOCIAL_FEED_TEMPLATES: FeedTemplate[] = [
-  // 小学 - 电话手表
+  // 小学 - 电话手表主页
   {
     id: 'feed_elem_1',
     stage: 'elementary',
     channel: 'watch',
     authorId: 'lin_zhixia',
     authorName: '林知夏',
-    tag: '碰一碰步数榜',
-    content: '今天小区楼下跑了 9800 步差点破万！谁给我点个赞冲第一名？',
-    comments: [{ author: '妈妈', text: '别光跑，口算打卡写完了没？' }]
+    tag: '步数排行榜',
+    content: '今天放学绕河堤走了 9840 步！谁都不许把手表绑电风扇上作弊，说的就是陈燃！',
+    comments: [{ author: '陈燃', text: '我那是绑狗腿上遛了一圈，不算作弊！' }]
   },
   {
     id: 'feed_elem_2',
@@ -29,18 +29,18 @@ export const SOCIAL_FEED_TEMPLATES: FeedTemplate[] = [
     channel: 'watch',
     authorId: 'lin_zhixia',
     authorName: '林知夏',
-    tag: '语音动态',
-    content: '课后服务终于不用只写作业了，今天老师放了航模拼装视频！',
-    comments: [{ author: '同班同学', text: '我们班还教了编程猫小游戏。' }]
+    tag: '四点半动态',
+    content: '今天课后服务不用抄生字，科学老师带大家去操场放水火箭，溅了前排一身水。',
+    comments: [{ author: '同班同学', text: '许桃折的那架双翼纸飞机也飞到花坛里了！' }]
   },
   {
     id: 'feed_elem_3',
     stage: 'elementary',
     channel: 'watch',
     authorId: 'system_news',
-    authorName: '校园播报',
-    tag: '班级通知',
-    content: '本周五前记得带科学课小豆芽观察日记，别像上次那样半夜现画。',
+    authorName: '一（2）班通知',
+    tag: '科学课提醒',
+    content: '周五交绿豆发芽观察本。泡烂了没发芽的如实画，不许拿家里买的豆芽菜充数。',
     comments: []
   },
   {
@@ -49,8 +49,8 @@ export const SOCIAL_FEED_TEMPLATES: FeedTemplate[] = [
     channel: 'watch',
     authorId: 'lin_zhixia',
     authorName: '林知夏',
-    tag: '小学日常',
-    content: '小卖部新出的盲盒橡皮好好看，我抽到一只透明小鸭子！',
+    tag: '文具店情报',
+    content: '老街文具店新到的盲盒中性笔我拔开看了，居然抽到隐藏款金色小猫笔帽！',
     comments: []
   },
   {
@@ -58,22 +58,22 @@ export const SOCIAL_FEED_TEMPLATES: FeedTemplate[] = [
     stage: 'elementary',
     channel: 'watch',
     authorId: 'system_news',
-    authorName: '家庭群转发',
-    tag: '学习小贴士',
-    content: '小学生每天睡眠最好保证 10 小时，早睡才能长高高、记性好。',
+    authorName: '梁慧芳转发',
+    tag: '长辈必看',
+    content: '转：《紧急提醒！孩子晚上十点后还不睡，身高和记性竟会悄悄发生这种变化……》',
     comments: []
   },
 
-  // 初中 - 朋友圈 & 校园墙
+  // 初中 - 朋友圈 & 万能校园墙
   {
     id: 'feed_mid_1',
     stage: 'middle',
     channel: 'moments',
     authorId: 'lu_chenzhou',
     authorName: '陆沉舟',
-    tag: '刷题碎片',
-    content: '晚自习最后半小时终于把几何压轴辅助线做出来了，原来只要截长补短。',
-    comments: [{ author: '陈燃', text: '学霸说得轻巧，我连题干都没读完。' }]
+    tag: '草稿纸一角',
+    content: '晚自习最后二十分钟把那道动点几何压轴截长补短证出来了。题出得挺绕，答案就一行。',
+    comments: [{ author: '陈燃', text: '说人话行不行，我辅助线画得像蜘蛛网也没证出来' }]
   },
   {
     id: 'feed_mid_2',
@@ -81,19 +81,19 @@ export const SOCIAL_FEED_TEMPLATES: FeedTemplate[] = [
     channel: 'moments',
     authorId: 'chen_ran',
     authorName: '陈燃',
-    tag: '操场实拍',
-    content: '体测 1000 米跑完肺都要炸了，校门口 6 块钱柠檬水救我狗命！',
-    comments: [{ author: '林知夏', text: '你们男生跑完怎么还能笑得出来。' }]
+    tag: '西操场实况',
+    content: '体测一千米跑完嗓子眼全是铁锈味，后门六块钱大桶冰柠檬水救我一命！',
+    comments: [{ author: '林知夏', text: '刚路过看见你蹲垃圾桶旁边干呕，形象全没了' }]
   },
   {
     id: 'feed_mid_3',
     stage: 'middle',
     channel: 'wall',
     authorId: 'campus_wall',
-    authorName: '实验校园墙',
-    tag: '匿名投稿',
-    content: '求助！用某搜题软件抄物理大题，它推导过程写得头头是道结果单位全错，我被老师点名了……',
-    comments: [{ author: '热心学长', text: 'AI 幻觉懂不懂啊，自己不算一遍真敢抄？' }]
+    authorName: '滨河一中万能墙',
+    tag: '墙墙捞捞',
+    content: '墙墙捞捞，匿了！千万别照抄拍照搜题的步骤！今天物理大题抄了个初二根本没教过的洛必达，被老赵叫上黑板罚站了半节课，脚趾抠出三室一厅……',
+    comments: [{ author: '高一学长', text: '典，当年我也抄出过外积，当场社死' }]
   },
   {
     id: 'feed_mid_4',
@@ -101,18 +101,18 @@ export const SOCIAL_FEED_TEMPLATES: FeedTemplate[] = [
     channel: 'moments',
     authorId: 'lin_zhixia',
     authorName: '林知夏',
-    tag: '深夜碎碎念',
-    content: '刚背完《岳阳楼记》和《醉翁亭记》，感觉大脑已经变成了北宋古文生成器。',
-    comments: [{ author: '陆沉舟', text: '默写注意“朝晖夕阴”别写错字。' }]
+    tag: '背书崩溃中',
+    content: '连背两篇《岳阳楼记》和《醉翁亭记》，现在闭上眼满脑子都是太守喝醉了。',
+    comments: [{ author: '陆沉舟', text: '明天早读默写，“朝晖夕阴”的晖是日字旁，别写错。' }]
   },
   {
     id: 'feed_mid_5',
     stage: 'middle',
     channel: 'wall',
     authorId: 'campus_wall',
-    authorName: '校园万能墙',
-    tag: '吃瓜',
-    content: '听说这届地生小中考难度不大但细节点贼多，背地图的同学这两周千万别掉链子！',
+    authorName: '滨河一中万能墙',
+    tag: '小中考吐槽',
+    content: '地生小中考倒计时两周，把洋流图和心房心室流向背串了怎么办，在线等挺急的。',
     comments: []
   },
   {
@@ -121,8 +121,8 @@ export const SOCIAL_FEED_TEMPLATES: FeedTemplate[] = [
     channel: 'moments',
     authorId: 'chen_ran',
     authorName: '陈燃',
-    tag: '续火花',
-    content: '今天谁还没跟我续小火苗？考完试周六必须打一场球！',
+    tag: '十万火急',
+    content: '列表里谁还没回我消息？九十八天的金色小火苗今晚十二点前断了我要闹了啊！',
     comments: []
   },
   {
@@ -130,9 +130,9 @@ export const SOCIAL_FEED_TEMPLATES: FeedTemplate[] = [
     stage: 'middle',
     channel: 'wall',
     authorId: 'campus_wall',
-    authorName: '校园墙',
-    tag: '食堂测评',
-    content: '二楼窗口新出的番茄滑蛋盖饭居然还不错，就是晚去五分钟就卖空。',
+    authorName: '滨河一中万能墙',
+    tag: '食堂避雷与安利',
+    content: '实名安利二楼左边窗口新出的番茄滑蛋盖饭，八块五管饱，就是下课跑慢三十秒连汤都不剩。',
     comments: []
   },
   {
@@ -141,31 +141,31 @@ export const SOCIAL_FEED_TEMPLATES: FeedTemplate[] = [
     channel: 'moments',
     authorId: 'lu_chenzhou',
     authorName: '陆沉舟',
-    tag: '随手记',
-    content: 'B站找了个老师讲浮力压强专题，20 分钟讲透我之前卡了一周的题型。',
-    comments: [{ author: '陈燃', text: '求链接！我这就去一键三连。' }]
+    tag: '网课笔记',
+    content: '翻到一个讲浮力压强的二十分钟野生切片，开 1.5 倍速听完，比教辅书绕三页纸清楚多了。',
+    comments: [{ author: '陈燃', text: '好兄弟快把链接甩群里，考前去弹幕还愿！' }]
   },
 
-  // 高中 - 学习平板/手机朋友圈 & 校园墙
+  // 高中 - 朋友圈 & 高中部树洞墙
   {
     id: 'feed_high_1',
     stage: 'high',
     channel: 'moments',
     authorId: 'su_wanqing',
     authorName: '苏晚晴',
-    tag: '平板手记',
-    content: '用平板把函数导数和电磁感应错题按“隐零点/动量守恒”分完文件夹，终于看到一点秩序感了。',
-    comments: [{ author: '陆沉舟', text: '你这排版像要出教辅书。' }]
+    tag: '错题归档',
+    content: '把这学期的导数隐零点和电磁感应单双杆错题在平板上拆完标签了，笔尖磨平了一只。',
+    comments: [{ author: '陆沉舟', text: '你这文件夹套得跟系统注册表似的。' }]
   },
   {
     id: 'feed_high_2',
     stage: 'high',
     channel: 'wall',
     authorId: 'campus_wall',
-    authorName: '高年级匿名墙',
-    tag: '选科讨论',
-    content: '2028+ 届选物化真的是卷出天际，但看了一圈专业目录，不选物化好多工科和医学直接报不了，太难选了。',
-    comments: [{ author: '高三学姐', text: '物理稳得住就冲物化，稳不住赶紧靠政史地赋分保总分。' }]
+    authorName: '一中高中部树洞',
+    tag: '走班与选科',
+    content: '匿了，选了物化生之后走班换教室像搬家，下课十分钟抱着一摞卷子从二楼狂奔到五楼，腿都跑细了。',
+    comments: [{ author: '高三老油条', text: '知足吧，不选物化到时候翻招生目录更想哭' }]
   },
   {
     id: 'feed_high_3',
@@ -173,9 +173,9 @@ export const SOCIAL_FEED_TEMPLATES: FeedTemplate[] = [
     channel: 'moments',
     authorId: 'lin_zhixia',
     authorName: '林知夏',
-    tag: '晚自习间隙',
-    content: '抬头看见教学楼顶的晚霞是粉紫色的，突然觉得再熬几套卷子好像也没那么苦。',
-    comments: [{ author: '陈燃', text: '刚才操场好多人都在拍！' }]
+    tag: '晚自习前',
+    content: '去水房接水抬头看见西边天全是橘粉色的烧卖云，偷拍一张夹进周记本，赶紧回去刷完形。',
+    comments: [{ author: '陈燃', text: '烧卖云是什么吃货比喻哈哈哈哈饿了' }]
   },
   {
     id: 'feed_high_4',
@@ -183,18 +183,18 @@ export const SOCIAL_FEED_TEMPLATES: FeedTemplate[] = [
     channel: 'moments',
     authorId: 'chen_ran',
     authorName: '陈燃',
-    tag: '高二社团',
-    content: '科技节我们社团做了个能识别课堂打瞌睡的小模型，结果演示当天把我自己识别出来了（悲）。',
-    comments: [{ author: '苏晚晴', text: '真实数据集测试，准确率 100%。' }]
+    tag: '社团翻车实录',
+    content: '科技节我们组搓了个识别上课低头打瞌睡的摄像头小模型，上台演示第一秒就框住我自己报警了，绷不住了。',
+    comments: [{ author: '苏晚晴', text: '样本真值无误，召回率 100%。' }]
   },
   {
     id: 'feed_high_5',
     stage: 'high',
     channel: 'wall',
     authorId: 'campus_wall',
-    authorName: '高三树洞',
-    tag: '赋分玄学',
-    content: '本次联考化学原始分 76 赋到了 88，政治原始分 82 只赋到 84……这就是竞争群体的威力吗。',
+    authorName: '一中高中部树洞',
+    tag: '赋分悲喜',
+    content: '这次六校联考真是活久见：我化学原始分 76 硬生生赋到 88，隔壁桌政治考了 82 只赋到 84，俩人对视一眼谁也没敢吭声。',
     comments: []
   },
   {
@@ -203,18 +203,18 @@ export const SOCIAL_FEED_TEMPLATES: FeedTemplate[] = [
     channel: 'moments',
     authorId: 'lu_chenzhou',
     authorName: '陆沉舟',
-    tag: '模考复盘',
-    content: '选填最后两题贪快跳步，白丢 10 分。越到大考越不能迷信直觉。',
-    comments: [{ author: '苏晚晴', text: '稳健拿满会做的分，比硬刚压轴更难做到。' }]
+    tag: '错题备忘',
+    content: '选填倒数第二题心算跳了一步正负号，白扔五分。下次草稿纸不分行写工整算我输。',
+    comments: [{ author: '苏晚晴', text: '前十题慢两分钟，总分反而高十分。' }]
   },
   {
     id: 'feed_high_7',
     stage: 'high',
     channel: 'wall',
     authorId: 'campus_wall',
-    authorName: '冲刺墙',
-    tag: '2030届加油',
-    content: '距高考倒计时越来越近，走廊灯每晚十点半还亮着，愿我们合上笔盖时都觉得值。',
+    authorName: '高三夜归墙',
+    tag: '十点半走廊',
+    content: '十点二十五下晚自习，整栋高三楼的灯唰一下全亮着，校门口老街小卖部的关东煮还在冒白气，各位明早见。',
     comments: []
   }
 ]
@@ -227,83 +227,83 @@ export function getStageMessagesForTurn(
   if (turn === 1) {
     res.push({
       turn,
-      sender: '相亲相爱一家人',
+      sender: '周记一家三口',
       channel: 'family',
-      content: '宝贝今天第一天戴上新电话手表去上学啦！爸爸妈妈给你发了个开学小红包，注意安全哦。',
+      content: '周建国：儿子第一天背书包上学，爸发个彩头红包，买文具别抠搜！\n梁慧芳：少惯着他，铅笔丢一支回来找你算账。',
       redPacketAmount: 40,
       redPacketClaimed: false
     })
   } else if (turn === 6) {
     res.push({
       turn,
-      sender: '三年级家长群',
+      sender: '赵敏（班主任）',
       channel: 'class',
-      content: '各位家长好，本学期末将进行三年级学业质量抽测，请督促孩子整理错题、保持规律作息。'
+      content: '期末全区三年级质量抽测，今晚把数学错题本带回家签字。收到请按学号接龙，不用发表情包。'
     })
   } else if (turn === 13) {
     res.push({
       turn,
-      sender: '初一新生班群',
+      sender: '滨河一中·初一班群',
       channel: 'class',
-      content: '欢迎来到中学部！查分 App 已开通绑定，请同学们做好九门学科衔接准备。'
+      content: '通知：学籍号已绑定校内查分小程序，下周起新增晚间自主作业时段，请备齐各科改错本。'
     })
     res.push({
       turn,
-      sender: '老妈',
+      sender: '梁慧芳',
       channel: 'family',
-      content: '上初中啦，手机主要用来查资料和看通知，可别沉迷刷视频！开学红包收好。',
+      content: '上初中把旧手机给你装上卡了，放学到校发条消息，敢躲被窝里刷短视频刷到半夜我就把网线拔了。买书钱收着。',
       redPacketAmount: 80,
       redPacketClaimed: false
     })
   } else if (turn === 27) {
     res.push({
       turn,
-      sender: '初二班主任',
+      sender: '赵敏（班主任）',
       channel: 'class',
-      content: '提醒：本回合将进行地理、生物小中考，成绩直接计入中考总分档位，请务必重视！'
+      content: '地理、生物会考倒计时，成绩直接折算计入中考总档。地图册与实验题还没过关的同学抓紧到讲台领空白卷。'
     })
   } else if (turn === 33) {
     res.push({
       turn,
-      sender: '老爸',
+      sender: '周建国',
       channel: 'family',
-      content: '初三冲刺期别太紧绷，周末想买复习资料或去放松尽管说，给你转了点补给费。',
+      content: '臭小子初三跑操费鞋，给你转点私房补给，放学饿了去买两个肉夹馍垫垫，别让你妈知道我多给的。',
       redPacketAmount: 100,
       redPacketClaimed: false
     })
   } else if (turn === 37) {
     res.push({
       turn,
-      sender: '高一（1）班群',
+      sender: '滨河一中·高一班群',
       channel: 'class',
-      content: '新高中报道！本学期末统考后将正式开启【新高考 3+1+2 选科】，请提前思考自身优势学科。'
+      content: '高一新生报到完毕。本学期期末统考后将填报【3+1+2 选科意向表】，请结合各科平时卷面与志愿方向提前斟酌。'
     })
     res.push({
       turn,
-      sender: '老妈',
+      sender: '梁慧芳',
       channel: 'family',
-      content: '高中阶段给你配了学习平板，用来记笔记和网课，开学鼓励红包拿去买文具吧。',
+      content: '平板电脑给你买回来了，膜也找街口贴好了。用来存错题和听课的啊，电容笔替芯钱顺手转你了。',
       redPacketAmount: 120,
       redPacketClaimed: false
     })
   } else if (turn === 65) {
     res.push({
       turn,
-      sender: '相亲相爱一家人',
+      sender: '周记一家三口',
       channel: 'family',
-      content: '进入高三决战年了！不管模考排第几，家里永远是你后盾。营养加餐费查收~',
+      content: '梁慧芳：高三这一年家里小卖部晚上提早半小时关门，宵夜钱转你卡上了，晚自习下课买杯热牛奶喝。\n周建国：+1，加油儿子！',
       redPacketAmount: 150,
       redPacketClaimed: false
     })
   } else if (turn % 7 === 0 && stage !== 'elementary') {
     res.push({
       turn,
-      sender: stage === 'middle' ? '年级教务通知' : '高三备考助手',
+      sender: stage === 'middle' ? '菜鸟驿站·老街45号' : '一中年级教务组',
       channel: 'class',
       content:
         stage === 'middle'
-          ? '近期校内出现不少同学直接照抄 AI 搜题步骤导致大考失分的情况，提醒大家务必要吃透解题逻辑。'
-          : '距高考冲刺节奏加快，建议善用学习策略卡组合，注意压力值与睡眠状态平衡。'
+          ? '【老街驿站】您购买的《五年真题分类卷》已到老街45号门市，请凭取件码 3-2-1084 放学顺路取走。'
+          : '近期周测发现部分同学照搬模型生成的套话与跳步推导导致大题扣分，阅卷组提醒：过程分只看手写有效步骤。'
     })
   }
   return res

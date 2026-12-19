@@ -1,6 +1,6 @@
 {
   "id": "route_lu_5",
-  "title": "陆沉舟 · 终版笔记",
+  "title": "陆沉舟 · 手订压轴册",
   "stage": "high",
   "sceneTag": "考前自习夜",
   "once": true,
@@ -20,39 +20,74 @@
     {
       "speakerId": "narrator",
       "speakerName": "旁白",
-      "text": "考前停课前的最后一个晚自习，教室里只剩风扇嗡嗡转动的声音。陆沉舟将一本厚厚装订成册的《2030 高考高频思想集》放在你桌面上。"
+      "text": "停课放假前最后一节晚自习，教室头顶的老吊扇嗡嗡转着。大家都在往蛇皮袋和纸箱里装攒了三年的旧卷子。"
+    },
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "啪嗒一声，陆沉舟把一摞用黑胶带包边、两个银色长尾夹死死咬住的手订压轴题册拍在你桌角。"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "mood": "shock",
+      "text": "（拎起来掂了掂）这么沉？你这几天晚自习剪卷子贴纸条，就在糊这本？"
     },
     {
       "speakerId": "lu_chenzhou",
       "speakerName": "陆沉舟",
-      "mood": "happy",
-      "text": "里面每一类压轴题都只写了三条关键引理，没有废话，刚好够你考前翻一小时保持手感。"
+      "mood": "normal",
+      "text": "（把胶带卷塞回笔袋，眼下又是一圈淡青）近三年你老栽跟头的十二类导数和电磁压轴题，废话全裁了。"
+    },
+    {
+      "speakerId": "lu_chenzhou",
+      "speakerName": "陆沉舟",
+      "mood": "normal",
+      "text": "每道题底下我只留了三行破题切口。这两天在家别刷生题了，睡前翻半小时找找手感就行。"
     },
     {
       "speakerId": "player",
       "speakerName": "我",
       "mood": "happy",
-      "text": "从初一借你半本红黑笔记开始，到今天居然收到了精装终极版。第一页写着什么？"
+      "text": "初一那会儿借半本错题集还得隔夜抽查，到毕业总算混上一本免归还的手订版了。"
+    },
+    {
+      "speakerId": "lu_chenzhou",
+      "speakerName": "陆沉舟",
+      "mood": "normal",
+      "text": "（轻咳一声，推了下眼镜）再多嘴现在也能收回来。"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "mood": "happy",
+      "text": "（赶紧护进怀里，翻开牛皮纸扉页）等等，第一页还有一行字——“计算别跳步，草稿折整齐。考完老街面馆见。”"
     },
     {
       "speakerId": "lu_chenzhou",
       "speakerName": "陆沉舟",
       "mood": "determined",
-      "text": "写了句类似代码注释的话——“致我最信赖的并肩者：祝所有努力都在六月精确收敛。”"
+      "text": "最后那场交完卷直接过去，牛肉面加卤蛋，谁迟到谁买单。"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "mood": "determined",
+      "text": "行，多加一勺辣油。考场上你也稳着点，检查完边界再涂卡！"
     },
     {
       "speakerId": "lu_chenzhou",
       "speakerName": "陆沉舟",
       "mood": "happy",
-      "text": "考场别回头，往前冲。我们在考完后的那条大街上再碰头！"
+      "text": "（背起空了一半的书包，伸过拳头碰了下我的手背）走了同桌，后天考场见。"
     }
   ],
   "choices": [
     {
       "id": "lu_5_finale",
-      "label": "“收下终极秘籍！等出分那天一起请全组吃庆功宴！”",
+      "label": "手订册收好了，考完老街面馆不见不散",
       "hint": "个人线圆满完结 · 解锁成就《双星并肩》· 数/物 +4",
-      "resultText": "你把精装本收进考前必带资料袋，心底因那份清冽又坚定的陪伴而变得前所未有的沉稳。",
+      "resultText": "你把长尾夹压紧，将那本手订题册塞进透明文件袋最上层。走廊熄灯铃响起，两人并肩锁上了教室后门。",
       "effects": {
         "affinity": {
           "lu_chenzhou": 25
@@ -80,7 +115,7 @@
           "authorName": "陆沉舟",
           "channel": "moments",
           "tag": "解题合集",
-          "content": "装订完最后一版考前精简手册。所有推演已经完成，祝我们在六月考场精确收敛。"
+          "content": "最后一沓活页纸订完，黑胶带刚好用到底。草稿折齐，计算别跳步，后天考完去吃面。"
         }
       }
     }

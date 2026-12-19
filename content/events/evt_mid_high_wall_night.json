@@ -1,8 +1,8 @@
 {
   "id": "evt_mid_high_wall_night",
-  "title": "中考前最后一节晚自习",
+  "title": "天井飘纸的最后一晚",
   "stage": "middle",
-  "sceneTag": "初三九班灯火通明的教室",
+  "sceneTag": "初三教学楼 · 三楼走廊栏杆",
   "once": true,
   "priority": 10,
   "condition": {
@@ -11,18 +11,45 @@
   "speakerId": "lin_zhixia",
   "lines": [
     {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "中考前最后一节晚自习提前二十分钟放学，课桌抽屉清空了大半，露出刻着涂鸦的木头桌面。"
+    },
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "四楼不知哪个班先起哄往天井撒了一把碎草稿纸，白花花的纸片顺着夜风飘下来，挂在桂花树梢上。"
+    },
+    {
       "speakerId": "lin_zhixia",
       "speakerName": "林知夏",
       "mood": "normal",
-      "text": "刚下完雨的操场有股青草味。不管下个月中考分数线怎么划，咱小学初中的九年义务教育都要完美收官啦！"
+      "text": "（趴在走廊水磨石栏杆上数笔袋）透明袋、准考证、直尺圆规……{player}，涂卡 2B 铅笔你削了几支？"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "text": "两支双头削成扁鸭嘴的，我妈又往里塞了一盒备用替芯。"
+    },
+    {
+      "speakerId": "lu_chenzhou",
+      "speakerName": "陆沉舟",
+      "mood": "normal",
+      "text": "（拎着单肩包路过）圆规螺丝记得拿硬币拧紧一圈，去年有人画弧线滑丝了。"
+    },
+    {
+      "speakerId": "lin_zhixia",
+      "speakerName": "林知夏",
+      "mood": "happy",
+      "text": "记下了！走吧两位，九年同校可还没完呢，九月份咱们高中部教学楼接着见。"
     }
   ],
   "choices": [
     {
       "id": "zk_confidence",
-      "label": "“放心，我稳得住，咱们高中部见！”",
+      "label": "「稳得很，后天考完回老街喝冰汽水！」",
       "hint": "压力 -12，心情 +10，全科小幅提升",
-      "resultText": "卸下过度焦虑，你的临场手感调整到了最佳区间。",
+      "resultText": "教学楼一层层熄了灯，一片碎草稿纸落在我的透明文具袋上，上头还印着半道解出来的二次函数。",
       "effects": {
         "vitals": {
           "stress": -12,

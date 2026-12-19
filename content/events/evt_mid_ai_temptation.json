@@ -1,8 +1,8 @@
 {
   "id": "evt_mid_ai_temptation",
-  "title": "AI 搜题器的甜头与陷阱",
+  "title": "拍照搜题的超纲破绽",
   "stage": "middle",
-  "sceneTag": "周末书桌 · 手机屏幕微光",
+  "sceneTag": "小卖部二楼 · 周末书桌前",
   "once": true,
   "priority": 10,
   "condition": {
@@ -13,20 +13,42 @@
     {
       "speakerId": "narrator",
       "speakerName": "旁白",
-      "text": "初二起班里流行用大模型和拍照搜题 App 对付堆积如山的周末卷子。只要对着题目一拍，三秒钟就能生成工整解析。"
+      "text": "周日下午，书桌左边压着三张八开物理卷子，最后一面全是滑轮组和压强计算。"
     },
     {
       "speakerId": "narrator",
       "speakerName": "旁白",
-      "text": "陆沉舟在消息里提醒你：“别直接抄步骤，这些工具经常一本正经地算错系数。”"
+      "text": "周五班里刚闹过笑话——后排男生用拍照搜题软件秒抄答案，把高中才学的动量公式抄上卷子，被赵敏叫到黑板前站了半节课。"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "text": "（盯着手机相机取景框）拍一下三秒出结果，不抄超纲那一步，谁看得出来……"
+    },
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "屏幕上方震了一下，跳出同桌陆沉舟发来的语音转文字。"
+    },
+    {
+      "speakerId": "lu_chenzhou",
+      "speakerName": "陆沉舟",
+      "mood": "normal",
+      "text": "（消息）物理卷倒数第二题别信搜题软件给的解析，它把动滑轮股数数成四股了，算出小数全是错的。"
+    },
+    {
+      "speakerId": "lu_chenzhou",
+      "speakerName": "陆沉舟",
+      "mood": "normal",
+      "text": "（消息）实在卡壳就问它受力图怎么画，别直接抄得数。"
     }
   ],
   "choices": [
     {
       "id": "ai_use_smart",
-      "label": "只用来核对思路和反问“为什么这里不能这么做”",
+      "label": "遮住答案行，追问软件滑轮绳子股数怎么判",
       "hint": "信息素养 +5，自律 +4，解锁策略卡【AI 深度拆题】",
-      "resultText": "你摸索出用 AI 当免费助教的正确打开方式，思维速度明显提升。",
+      "resultText": "我先在草稿纸上画完拉力箭头再核对步骤，果然揪出软件一处移项笔误，顺手截屏发给了陆沉舟。",
       "effects": {
         "stats": {
           "tech": 5,
@@ -43,9 +65,9 @@
     },
     {
       "id": "ai_copy_fast",
-      "label": "作业实在太多了，先拍下来抄完赶紧去打游戏",
+      "label": "哪管得上股数，挑像初二写法的步骤先抄满",
       "hint": "压力 -12，心情 +10，解锁【拍照搜题快捷键】但累积 10 点水分！",
-      "resultText": "十分钟搞定两张卷子确实爽，但合上作业本时总觉得心里空落落的……",
+      "resultText": "不到一刻钟就把两面空白填得密密麻麻，合上笔盖抓起手机开游戏时，草稿纸上连一个数字都没留。",
       "effects": {
         "vitals": {
           "stress": -12,

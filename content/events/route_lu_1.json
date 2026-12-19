@@ -1,6 +1,6 @@
 {
   "id": "route_lu_1",
-  "title": "陆沉舟 · 错题本",
+  "title": "陆沉舟 · 三八线错题本",
   "stage": "middle",
   "sceneTag": "靠窗课桌",
   "once": true,
@@ -20,38 +20,68 @@
     {
       "speakerId": "narrator",
       "speakerName": "旁白",
-      "text": "刚分完座位不到两周，你的新同桌陆沉舟几乎只在讲题和翻奥数竞赛册时才开口，桌面收拾得像军工流水线一样一丝不苟。"
+      "text": "初一刚调完座位第二周。新同桌陆沉舟眼下挂着点熬夜的淡青，课桌那头连橡皮屑都扫得干干净净，一上午蹦不出三句话。"
     },
     {
       "speakerId": "lu_chenzhou",
       "speakerName": "陆沉舟",
       "mood": "normal",
-      "text": "你那道绝对值分类讨论又漏了零点边界。刚才老师在台上讲得太快，这题其实只要画一条数轴就很直观。"
+      "text": "（笔尖一顿，斜眼扫过我的草稿纸）第三行错了。绝对值拆括号又漏了零点。"
     },
     {
       "speakerId": "player",
       "speakerName": "我",
       "mood": "tired",
-      "text": "我也想直观啊，可一进考场计时我就总想着硬代数字，结果算着算着就乱了。"
-    },
-    {
-      "speakerId": "narrator",
-      "speakerName": "旁白",
-      "text": "陆沉舟没再继续说教，而是从抽屉最里层抽出一本用三种颜色标好思路拐点的精装笔记本，不动声色地越过三八线推了五厘米。"
+      "text": "（赶紧拿手捂住）……你属扫描仪的？隔着三八线都能看见。"
     },
     {
       "speakerId": "lu_chenzhou",
       "speakerName": "陆沉舟",
       "mood": "normal",
-      "text": "我整理了前八种最容易踩空的区间陷阱。别直接抄结论——今晚自己遮住右半页重推一遍，明天早读我抽查你第二题。"
+      "text": "你那个负号画得跟蚯蚓一样，想看不见都难。讲台刚才画过数轴，你硬代数字不乱才怪。"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "mood": "normal",
+      "text": "一掐表我就慌，总觉得代两个数蒙得快，结果越算越糊。"
+    },
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "他哼了一声没接话，弯腰从铁皮抽屉最底下抽出一本厚硬壳本。食指抵着封皮，往三八线这边推过来五厘米。"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "mood": "shock",
+      "text": "（低头翻开一角）红黑蓝三色批注……你自己的竞赛错题本？"
+    },
+    {
+      "speakerId": "lu_chenzhou",
+      "speakerName": "陆沉舟",
+      "mood": "normal",
+      "text": "（推了下黑框眼镜，视线挪回卷子上）前八页是区间分类的常踩坑。我字丑，别原样照抄。"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "mood": "happy",
+      "text": "你管这印刷体叫字丑？那我这草稿纸算甲骨文了。"
+    },
+    {
+      "speakerId": "lu_chenzhou",
+      "speakerName": "陆沉舟",
+      "mood": "determined",
+      "text": "少贫。今晚遮住右半页自己重推一遍，明早早读前我抽查第二题，卡壳就把本子收回来。"
     }
   ],
   "choices": [
     {
       "id": "lu_1_challenge",
-      "label": "“行，明天早读见！我要让你发现其实我也能一次推对。”",
+      "label": "遮就遮，明早第二题等着瞧",
       "hint": "好感 +10 · 数学 +4 · 思维 +3",
-      "resultText": "陆沉舟镜片后的目光微微亮了一下，嘴角似乎极轻地扬起半毫米：“有志气，那就拭目以待。”",
+      "resultText": "他鼻子里轻哼一声，笔尖在草稿纸角敲了两下：“行，错一个符号都不算过。”硬壳本留在你桌角没收回去。",
       "effects": {
         "affinity": {
           "lu_chenzhou": 10
@@ -72,9 +102,9 @@
     },
     {
       "id": "lu_1_thanks",
-      "label": "“谢谢陆大神！以后语文素材和作文提纲我也可以借你。”",
+      "label": "谢了同桌，下次拿作文素材抵账",
       "hint": "好感 +12 · 数学 +2 · 语文 +2 · 心情 +6",
-      "resultText": "陆沉舟耳尖微微泛红，清了清嗓子低头继续做题：“谁是大神……不过议论文范文确实可以换着看。”",
+      "resultText": "他推眼镜的手顿了一下，低头翻过一页卷子：“……行吧，议论文立意那本下周换着看。”",
       "effects": {
         "affinity": {
           "lu_chenzhou": 25

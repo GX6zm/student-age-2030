@@ -1,8 +1,8 @@
 {
   "id": "route_su_2",
-  "title": "苏晚晴 · 辩论后台",
+  "title": "苏晚晴 · 候场十五分",
   "stage": "high",
-  "sceneTag": "辩论赛候场区",
+  "sceneTag": "市赛礼堂 · 后台候场区",
   "once": true,
   "priority": 30,
   "routeCharacterId": "su_wanqing",
@@ -20,39 +20,77 @@
     {
       "speakerId": "narrator",
       "speakerName": "旁白",
-      "text": "市级英语与跨学科辩论半决赛开赛前二十分钟，原本担任攻辩的同学突发高烧送医。后台候场室瞬间凝固成一片冷空气。"
+      "text": "市高中英语辩论赛开场前十五分钟，后台候场室的空调冷气开得很足。带队老师刚陪急性肠胃炎的二辩去了急诊，桌上只剩半杯凉水。"
     },
     {
       "speakerId": "su_wanqing",
       "speakerName": "苏晚晴",
       "mood": "tired",
-      "text": "……只剩十五分钟重新拆立论框架。原本准备的数据接口全在三辩手里的提词板上，我一个人覆盖不了自由辩全部攻防。"
+      "text": "（低头看了一眼手表，迅速把一沓厚手卡摊开）弃权太亏了。{player}，你顶二辩，行不行？"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "text": "我本来只是替补记时员……只有十五分钟，二辩那套统计数据我背不完。"
+    },
+    {
+      "speakerId": "su_wanqing",
+      "speakerName": "苏晚晴",
+      "mood": "determined",
+      "text": "不用背他的。（哗啦抽出三张卡片拍进我手里，上面涂满红线）数据我挪进一辩立论里念。"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "text": "（翻看手卡上的英文关键词）那自由辩论和质询环节我接什么？"
+    },
+    {
+      "speakerId": "su_wanqing",
+      "speakerName": "苏晚晴",
+      "mood": "normal",
+      "text": "辩题是技术能不能抹平县城高中的教育落差。对面是省实验中学，肯定拿大城市的双语实验室压我们。"
+    },
+    {
+      "speakerId": "su_wanqing",
+      "speakerName": "苏晚晴",
+      "mood": "determined",
+      "text": "他们没在滨河待过。你就讲咱们学校上学期直播网课卡顿、还有走班抢不到机房的真事，把例子钉死。"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "text": "拿真事拆他们的空话？这个我熟，英语词卡壳了怎么办？"
+    },
+    {
+      "speakerId": "su_wanqing",
+      "speakerName": "苏晚晴",
+      "mood": "normal",
+      "text": "（拔开红笔帽，在我手卡空白处飞快写下四个短语）用短句，主谓宾说清就行。卡住了看我手势，我替你补后半句。"
+    },
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "催场工作人员推门探头喊了一声编号。苏晚晴合上平板锁屏，指尖因为冷气有些发白，声音却没抖。"
     },
     {
       "speakerId": "player",
       "speakerName": "我",
       "mood": "determined",
-      "text": "提纲给我看三分钟！我最近政史和英文综述背得熟，替补上去帮你把数据案例全兜住，你专心打核心立论！"
+      "text": "（把红线手卡攥紧）走吧，一辩同学。省实验也没长三头六臂。"
     },
     {
       "speakerId": "su_wanqing",
       "speakerName": "苏晚晴",
-      "mood": "shock",
-      "text": "可是这辩题是“生成式 AI 时代的公共教育公平性”，对方还是去年的冠亚军名校……你真的不紧张吗？"
-    },
-    {
-      "speakerId": "su_wanqing",
-      "speakerName": "苏晚晴",
-      "mood": "determined",
-      "text": "……算了，看你眼神我就稳了。来吧，我们现在只靠彼此把这轮反驳逻辑咬死！"
+      "mood": "normal",
+      "text": "（微微颔首，理平校服西装领口）嗯。跟紧我的节奏。"
     }
   ],
   "choices": [
     {
       "id": "su_2_debate",
-      "label": "“别怕！我负责抛真实乡村课堂调研反例，你负责一锤定音总结陈词。”",
+      "label": "上台后我先拿走班抢机房开刀，你留着底牌收尾",
       "hint": "好感 +14 · 英语/政治 +4 · 思维 +4",
-      "resultText": "十五分钟临阵配合竟打出了全场最漂亮的一记反杀。走下台时苏晚晴难得失态地握紧了你的笔：“刚刚那句临场反问太绝了！”",
+      "resultText": "自由辩最后一分钟你抛出晚自习断网的实情，对面一时语塞。退场到幕布后，她难得主动伸手和你击了下掌。",
       "effects": {
         "affinity": {
           "su_wanqing": 14
@@ -76,9 +114,9 @@
     },
     {
       "id": "su_2_calm",
-      "label": "“深呼吸，哪怕今天输半步也不算失败，先把你想表达的立场讲出来。”",
+      "label": "你手很凉，先喝口温水，输赢咱们俩一块儿担",
       "hint": "好感 +12 · 政治/历史 +3 · 压力 -8",
-      "resultText": "卸下必须完美的包袱后，苏晚晴在场上发挥得从容笃定，赛后特意向你分享了一直不敢告诉别人的真实想法。",
+      "resultText": "她接过纸杯抿了一口，指节慢慢松开。走下辩论席时，她把那张写着四个短语的红线手卡折齐递给你留着。",
       "effects": {
         "affinity": {
           "su_wanqing": 25

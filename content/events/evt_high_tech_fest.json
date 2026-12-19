@@ -1,8 +1,8 @@
 {
   "id": "evt_high_tech_fest",
-  "title": "高中科技节与社团高光时刻",
+  "title": "体育馆里的五米排插",
   "stage": "high",
-  "sceneTag": "体育馆创客展位",
+  "sceneTag": "高中体育馆 · 科技节三号展台",
   "once": true,
   "priority": 8,
   "condition": {
@@ -13,18 +13,46 @@
   "speakerId": "chen_ran",
   "lines": [
     {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "周五下午的体育馆地板上贴满黄黑警示胶带，二十几个社团正在搭一年一度的校园科技节展位。"
+    },
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "陈燃胳膊底下夹着块泡沫展板，脖子上挂着一圈五米长的排插线，满头大汗地把我拽到三号桌前。"
+    },
+    {
       "speakerId": "chen_ran",
       "speakerName": "陈燃",
       "mood": "happy",
-      "text": "今年学校科技节居然把“校园 AI 助手创意赛”放进主舞台了！陆沉舟负责算法，晚晴改展示英文稿，就差你来压阵！"
+      "text": "老周你可算来了！咱们报的『错题语音检索小助手』刚进决赛路演，就差个人上台控场演示！"
+    },
+    {
+      "speakerId": "lu_chenzhou",
+      "speakerName": "陆沉舟",
+      "mood": "normal",
+      "text": "（蹲在折叠桌旁敲笔记本键盘）语音转文字接口刚跑通，偶尔会把『辅助线』识别成『付主任』，今晚得再筛一遍词库。"
+    },
+    {
+      "speakerId": "su_wanqing",
+      "speakerName": "苏晚晴",
+      "mood": "normal",
+      "text": "（手里捏着一沓彩色索引卡）三分钟评委答辩的提词卡我改完两版了，演示环节归你接棒？"
+    },
+    {
+      "speakerId": "lin_zhixia",
+      "speakerName": "林知夏",
+      "mood": "happy",
+      "text": "（拎着两袋透明胶和马克笔跑过来）海报标题我还空着半边等你涂呢，入不入伙给句痛快话！"
     }
   ],
   "choices": [
     {
       "id": "fest_join",
-      "label": "熬两晚打磨演示项目，登台路演拿一等奖",
+      "label": "接过提词卡，留下来连盯两晚把路演磨顺",
       "hint": "竞赛积分 +10，信息素养 +6，思维 +4，全员好感 +6",
-      "resultText": "台下掌声炸开的时候，高中生活不再只有试卷的油墨味，还有并肩创造的炽热。",
+      "resultText": "决赛那天识别词库一次没翻车，捧回红皮一等奖证书时，陈燃把那盘五米排插当奖牌挂在了我脖子上。",
       "effects": {
         "competitionPoints": 10,
         "stats": {
@@ -46,9 +74,9 @@
     },
     {
       "id": "fest_support",
-      "label": "当好后勤和现场摄影师，留出精力主攻期末考",
+      "label": "帮着贴胶带拍花絮照，晚上回班守住周考复习",
       "hint": "情商 +4，全科 +2，心情 +8",
-      "resultText": "你拍下了大家最灿烂的合照，同时在紧接着的周考中稳住了阵脚。",
+      "resultText": "我借来相机把陆沉舟蹲地插网线的背影全拍了下来，洗出来贴在班务栏角上，周一数学周考也稳住了前十。",
       "effects": {
         "allActiveMastery": 2,
         "stats": {

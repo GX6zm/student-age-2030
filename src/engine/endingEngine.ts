@@ -228,7 +228,7 @@ export function resolveEnding(
         ? getMateSummary(def.id, affinity, relationMode, def.canRomance, cs?.intimacy ?? 0)
         : def.isPlaceholder
           ? '【预留女角色槽位】尚未开启剧情线。'
-          : '高中阶段你们处于不同生活轨迹，或许会在未来更广阔的世界各自闪光。'
+          : '高中三年不在一个圈子里转悠，毕业合照上隔了两排，过年回滨河偶尔能在老街碰上点个头。'
     }
   })
 
@@ -244,7 +244,7 @@ export function resolveEnding(
 
   const bestMate = scoredMates[0]
   let classmateEpilogue =
-    '毕业那天大家在教学楼前抛起校服合影，约定无论以后在哪个城市，过年回乡一定要约一顿烧烤。'
+    '拍完毕业照那天下午，一帮人把签满名字的蓝白校服塞进书包，蹲在老街烧烤摊塑料凳上喝完了最后一箱汽水，约好寒假谁先回滨河谁在群里喊一声。'
   let bestClassmateName: string | null = null
   let bestClassmateId: string | null = null
   let bestRelationMode: RelationMode = 'normal'

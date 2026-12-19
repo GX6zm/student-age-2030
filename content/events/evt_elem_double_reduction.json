@@ -1,8 +1,8 @@
 {
   "id": "evt_elem_double_reduction",
-  "title": "“双减”后的课后服务时光",
+  "title": "四点半的兴趣社团",
   "stage": "elementary",
-  "sceneTag": "学校创客教室",
+  "sceneTag": "周记小卖部 · 玻璃柜台边",
   "once": true,
   "priority": 8,
   "condition": {
@@ -13,15 +13,42 @@
     {
       "speakerId": "narrator",
       "speakerName": "旁白",
-      "text": "四年级起学校有了多彩的课后服务社团，放学不用急着赶往校外补习班，你终于拥有了整块自由挑兴趣班的时间。"
+      "text": "这学期起，街口二楼的奥数培训班摘了牌子，学校下午四点半多了一节自选社团课。"
+    },
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "我把油墨还没干的选课回执单摊在小卖部冰柜上，上面列着机房编程、图书角和田径队。"
+    },
+    {
+      "speakerId": "mom",
+      "speakerName": "梁慧芳",
+      "text": "学校管到五点半还不收钱？那敢情好，省得你天天放学趴在货箱上写字。"
+    },
+    {
+      "speakerId": "chen_ran",
+      "speakerName": "陈燃",
+      "mood": "happy",
+      "text": "（扒着店门框探头）{player}，去田径队呗！体育老师拿秒表掐双摇跳绳，跳赢了能免跑圈！"
+    },
+    {
+      "speakerId": "lin_zhixia",
+      "speakerName": "林知夏",
+      "mood": "normal",
+      "text": "（举着刚买的透明书皮路过）图书角新拆了一套旧版《上下五千年》，去晚了可抢不着靠窗座。"
+    },
+    {
+      "speakerId": "dad",
+      "speakerName": "周建国",
+      "text": "（扛着两箱汽水进屋）想报哪个自己打钩。我就一条，别再把新发的校服袖口磨出窟窿。"
     }
   ],
   "choices": [
     {
       "id": "after_coding",
-      "label": "报名少儿图形化编程与航模社团",
+      "label": "勾选机房创客社，去电脑上拖积木块编游戏",
       "hint": "信息素养 +7，思维 +4，科学综合 +6",
-      "resultText": "你亲手写出了第一个能躲避障碍的小球程序，对逻辑与科技产生了浓厚兴趣。",
+      "resultText": "我在老式台式机上拼了十几块彩色指令积木，屏幕上的小猫撞墙会自己拐弯，机房鼠标咔哒响了一下午。",
       "effects": {
         "stats": {
           "tech": 7,
@@ -36,9 +63,9 @@
     },
     {
       "id": "after_reading",
-      "label": "泡在校园图书角读科幻与历史故事",
+      "label": "勾选校园图书角，抢靠窗位翻那套旧历史书",
       "hint": "语文 +7，情商 +4，心情 +6",
-      "resultText": "整个下午都沉浸在《三体》青少年版和《上下五千年》里，写作语感悄然成型。",
+      "resultText": "《上下五千年》的书页卷了毛边，我垫着胳膊看到夕阳斜照进窗台，连放学铃响都没听见。",
       "effects": {
         "mastery": {
           "chinese": 7
@@ -54,9 +81,9 @@
     },
     {
       "id": "after_sports",
-      "label": "跟校队去田径场练短跑和跳绳",
+      "label": "跟陈燃报田径队，去操场练短跑和双摇跳绳",
       "hint": "体魄 +10，抗压 +4，零花钱消耗 ¥0",
-      "resultText": "操场晒黑了半圈，却换来一身吃嘛嘛香的好体格。",
+      "resultText": "钢丝跳绳抽在塑胶地上啪啪响，回家时我一口气扒完两大碗米饭，校服袖子倒真没磨破。",
       "effects": {
         "vitals": {
           "health": 10,

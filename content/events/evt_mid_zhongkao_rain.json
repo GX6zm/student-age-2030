@@ -1,8 +1,8 @@
 {
   "id": "evt_mid_zhongkao_rain",
-  "title": "初三百日誓师与雨天耐力跑",
+  "title": "春雨里的一千米模考",
   "stage": "middle",
-  "sceneTag": "初三操场红白跑道",
+  "sceneTag": "初三操场 · 湿滑起跑线",
   "once": true,
   "priority": 9,
   "condition": {
@@ -11,18 +11,44 @@
   "speakerId": "chen_ran",
   "lines": [
     {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "三月底的倒春寒飘着牛毛细雨，红白塑胶跑道反着一层薄薄的水光，起跑线前挤满了别着号码布的男生。"
+    },
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "体育老师举着电子发令器站在弯道口，大喇叭里报着一组组晶片计时背心的编号。"
+    },
+    {
       "speakerId": "chen_ran",
       "speakerName": "陈燃",
       "mood": "determined",
-      "text": "最后冲刺啦！体育中考 60 分也是实打实的中考分数，可不能在最后一圈掉链子。跟紧我的步频！"
+      "text": "（弯腰搓着小腿肚子）老周，鞋带系紧双扣没？雨天过弯道千万别踩白漆线，滑得很！"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "text": "（哈出一口白气）系死了。这风吸进嗓子眼跟吞冰碴似的。"
+    },
+    {
+      "speakerId": "chen_ran",
+      "speakerName": "陈燃",
+      "mood": "determined",
+      "text": "体育六十分可是实打实算进中考总分的！前两圈你盯死我后背，鼻子吸两下嘴呼一下，别被前头瞎冲的带乱节奏！"
+    },
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "「各就位——」清脆的电子枪声划破雨雾，十几双运动鞋同时踏起一片细碎的水花。"
     }
   ],
   "choices": [
     {
       "id": "pe_push",
-      "label": "咬牙咬住最后一圈冲刺线",
+      "label": "最后两百米直道甩开步子，跟陈燃并排冲线",
       "hint": "体育 +10，体魄 +8，抗压 +5",
-      "resultText": "冲过终点扶着膝盖大口喘气时，你第一次真切感受到自己能扛住高压。",
+      "resultText": "跨过终点红外感应垫时喉咙里一股铁锈味，体育老师低头看秒表：「三分三十四，满分过线！」",
       "effects": {
         "mastery": {
           "pe": 10
@@ -41,9 +67,9 @@
     },
     {
       "id": "pe_steady",
-      "label": "保持呼吸节奏稳健完赛，把精力留给晚上刷题",
+      "label": "全程两吸一呼压住配速，留力气应对晚自习",
       "hint": "体育 +6，全主科 +2，体魄 +4",
-      "resultText": "配速稳稳压在满分线附近，晚上回到书桌依然保持清醒。",
+      "resultText": "我踩着及格与满分之间的计时线稳稳收步，换下潮球衣去上晚自习，写完两篇英语完形手都没抖。",
       "effects": {
         "mastery": {
           "pe": 6,

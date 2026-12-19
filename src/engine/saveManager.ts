@@ -196,8 +196,8 @@ export function migrateSaveState(raw: GameState): GameState {
   }
   const s = raw as GameState
 
-  if (typeof s.playerName !== 'string' || !s.playerName.trim()) s.playerName = '林致远'
-  if (s.gender !== 'boy' && s.gender !== 'girl') s.gender = 'boy'
+  if (typeof s.playerName !== 'string' || !s.playerName.trim()) s.playerName = '周叙'
+  s.gender = 'boy'
   if (s.birthYear !== 2011 && s.birthYear !== 2012) s.birthYear = 2012
   if (s.difficulty !== 'story' && s.difficulty !== 'normal' && s.difficulty !== 'hardcore') {
     s.difficulty = 'normal'
@@ -568,7 +568,7 @@ export function buildSaveMeta(slotId: string, state: GameState): SaveSlotMeta {
   return {
     slotId,
     savedAt: new Date().toLocaleString('zh-CN', { hour12: false }),
-    playerName: state.playerName || '林致远',
+    playerName: state.playerName || '周叙',
     gradeLabel: t ? `${t.gradeLabel} · ${t.periodLabel}` : '已毕业',
     year: t?.year ?? state.birthYear + 18,
     turn,

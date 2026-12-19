@@ -19,24 +19,24 @@ export const STAGE_LABELS: Record<StageId, string> = {
 
 export const SCHOOL_TIER_LABELS: Record<SchoolTier, Record<StageId, string>> = {
   top: {
-    elementary: '实验小学（重点片区）',
-    middle: '市一中实验班',
-    high: '省重点示范高中 · 强基班'
+    elementary: '滨河实验小学（重点片区）',
+    middle: '滨河一中 · 奥赛实验班',
+    high: '滨河一中 · 强基实验班'
   },
   key: {
-    elementary: '育才中心小学',
-    middle: '区重点中学',
-    high: '市重点高中'
+    elementary: '滨河中心小学',
+    middle: '滨河一中 · 重点班',
+    high: '滨河一中 · 重点班'
   },
   normal: {
-    elementary: '朝阳路小学',
-    middle: '阳光路初级中学',
-    high: '区属普通高中'
+    elementary: '滨河小学',
+    middle: '滨河一中 · 平行班',
+    high: '滨河一中 · 平行班'
   },
   underdog: {
-    elementary: '阳光社区小学',
-    middle: '新星中学',
-    high: '民办/特色高中'
+    elementary: '河西社区小学',
+    middle: '滨河二中',
+    high: '滨河三中'
   }
 }
 

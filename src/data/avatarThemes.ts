@@ -39,21 +39,6 @@ export const CHARACTER_THEMES: Record<string, CharacterTheme> = {
     accent: '#3b82f6',
     hairKind: 'boy_fluffy'
   },
-  player_girl: {
-    id: 'player_girl',
-    bgTop: '#fff4ef',
-    bgBottom: '#fde3d8',
-    bgOrb: '#ffffff',
-    skinMain: '#ffece0',
-    skinShadow: '#f5ccb8',
-    hair: '#352726',
-    hairHighlight: '#6b4d4a',
-    irisTop: '#4a2c1d',
-    irisBottom: '#b45309',
-    blush: '#fb7185',
-    accent: '#f59e0b',
-    hairKind: 'girl_hairpin'
-  },
   lin_zhixia: {
     id: 'lin_zhixia',
     bgTop: '#fff1f4',

@@ -1,8 +1,8 @@
 {
   "id": "evt_high_orientation",
-  "title": "新高中军训与神秘转校生",
+  "title": "军训树荫下的转校生",
   "stage": "high",
-  "sceneTag": "高中部报告厅门前",
+  "sceneTag": "滨河一中高中部 · 操场香樟树下",
   "once": true,
   "priority": 10,
   "condition": {
@@ -13,21 +13,43 @@
     {
       "speakerId": "narrator",
       "speakerName": "旁白",
-      "text": "步入高中，你的学习主力工具多了一台学习平板。军训休息时，一位拿着英文原版杂志的女生走过来借充电宝。"
+      "text": "八月底的高一军训哨声刚歇，迷彩服后背湿透了一大片，一群人瘫在香樟树荫里灌大桶矿泉水。"
+    },
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "一个扎高马尾的女生抱着台深灰色学校定制学习平板走过来，平板壳右上角贴着一张机打编号标签。"
     },
     {
       "speakerId": "su_wanqing",
       "speakerName": "苏晚晴",
       "mood": "normal",
-      "text": "谢啦，我叫苏晚晴，刚转来咱们班。听说这届新高考 3+1+2 赋分竞争挺卷的，趁高一上学期，咱们一起把九科底子摸稳点？"
+      "text": "同学，打扰一下，有 Type-C 接口的充电线吗？刚导完九科预习包，电量掉到百分之三了。"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "text": "（从迷彩挎包里翻出充电宝和短线）有，刚充满的。军训休息你还在刷题？"
+    },
+    {
+      "speakerId": "su_wanqing",
+      "speakerName": "苏晚晴",
+      "mood": "normal",
+      "text": "谢啦。我叫苏晚晴，从外市转过来的。看教务通知下周返校就考九门衔接摸底，先把英语词根表过一遍。"
+    },
+    {
+      "speakerId": "su_wanqing",
+      "speakerName": "苏晚晴",
+      "mood": "happy",
+      "text": "（扫了一眼我书包上的滨河一中初中部校徽）你是本校直升的吧？正好向老地主取取经。"
     }
   ],
   "choices": [
     {
       "id": "su_exchange",
-      "label": "递上充电宝，顺便请教她的平板高效记笔记方法",
+      "label": "借线给她，顺便请教平板分屏记词根的窍门",
       "hint": "信息素养 +5，英语 +4，苏晚晴好感 +10",
-      "resultText": "苏晚晴顺手给你发了一份她整理的思维导图模板，干货密度惊人。",
+      "resultText": "苏晚晴点开触控笔分屏页演示了两分钟，顺手用蓝牙把她整理的四百个高频词根表传进了我的平板。",
       "effects": {
         "affinity": {
           "su_wanqing": 10
@@ -43,9 +65,9 @@
     },
     {
       "id": "su_welcome",
-      "label": "热情带她认一认食堂、操场和图书馆好座位",
+      "label": "给她指路二食堂糖醋排骨窗口和阅览室插座",
       "hint": "情商 +5，心情 +8，苏晚晴好感 +12",
-      "resultText": "高冷的外表下，苏晚晴笑起来其实很有亲和力：“谢啦，以后有好玩的地方记得叫我。”",
+      "resultText": "苏晚晴拔下触控笔，在备忘录里飞快记下「二楼东侧靠窗有插排」，抬头冲我弯了弯眼睛。",
       "effects": {
         "affinity": {
           "su_wanqing": 12

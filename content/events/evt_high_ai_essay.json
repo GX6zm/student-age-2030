@@ -1,8 +1,8 @@
 {
   "id": "evt_high_ai_essay",
-  "title": "AI 润色作文被老师一眼看穿",
+  "title": "周记本上的「人机味」",
   "stage": "high",
-  "sceneTag": "高二语文教研办公室",
+  "sceneTag": "高二教室 · 语文讲台前",
   "once": true,
   "priority": 8,
   "condition": {
@@ -15,21 +15,44 @@
     {
       "speakerId": "narrator",
       "speakerName": "旁白",
-      "text": "语文老师把一叠周记拍在桌上，叹了口气：“全班有七个人都在写‘在时代的浪潮中锚定精神坐标’，一看就是同一个模型生成的空话。”"
+      "text": "周三第一节课，赵敏抱着一摞牛皮纸周记本走上讲台，往黑板槽旁边重重一搁，粉笔灰震起老高。"
+    },
+    {
+      "speakerId": "teacher",
+      "speakerName": "赵敏",
+      "mood": "normal",
+      "text": "上周让写『老街的一天』，我批到半夜差点气笑了。来，大家欣赏三篇一模一样的开头——"
+    },
+    {
+      "speakerId": "teacher",
+      "speakerName": "赵敏",
+      "mood": "determined",
+      "text": "『在时代浪潮里锚定坐标、赋能未来』——连排比句标点都不带改的，一股人机味！这七本发下去全重写！"
+    },
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "后排陈燃赶紧把脑袋缩进立起来的《现代汉语词典》后面，林知夏在斜前排捂着嘴回头，拿笔杆轻轻戳了戳我手背。"
+    },
+    {
+      "speakerId": "lin_zhixia",
+      "speakerName": "林知夏",
+      "mood": "happy",
+      "text": "（小声）幸亏我写的是你爸蹬三轮拉冰棍箱子，机器想破头也编不出那股橘子汽水味。"
     },
     {
       "speakerId": "lin_zhixia",
       "speakerName": "林知夏",
       "mood": "normal",
-      "text": "幸好咱们写的都是真事！不过话说回来，你最近有用 AI 帮忙改结构吗？"
+      "text": "不过议论文写提纲的时候，你会不会也顺手拿软件润色两句？"
     }
   ],
   "choices": [
     {
       "id": "essay_authentic",
-      "label": "坚持自己动笔，只让 AI 挑病句不代写观点",
+      "label": "手写实打实的细节，顶多让软件查查错别字",
       "hint": "语文 +6，自律 +4，清除部分虚假掌握度",
-      "resultText": "老师在你的作文本上用红笔划出一行波浪线：“只有真实的观察才有打动阅卷人的力量。”",
+      "resultText": "我那篇写凌晨小卖部卸货声的周记发下来时，页眉多了一行赵敏批的红钢笔字：「有烟火气，贴后墙栏。」",
       "effects": {
         "mastery": {
           "chinese": 6
@@ -46,9 +69,9 @@
     },
     {
       "id": "essay_critique",
-      "label": "和同学一起给 AI 作文做“假大空词汇大扫除”",
+      "label": "课间跟林知夏搜集班里高频套话，列张避坑表",
       "hint": "信息素养 +4，语文 +4，情商 +3",
-      "resultText": "你们把 AI 常见的排比套话总结成避坑清单贴在黑板报，全班笑翻。",
+      "resultText": "俩人在草稿纸上凑齐了十二个高频假大空词贴在图书角墙上，陈燃路过一看，脸红着拿黑笔划掉了自己用过的三个。",
       "effects": {
         "mastery": {
           "chinese": 4

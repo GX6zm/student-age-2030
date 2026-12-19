@@ -1,8 +1,8 @@
 {
   "id": "route_su_5",
-  "title": "苏晚晴 · 致2030",
+  "title": "苏晚晴 · 手写蓝信笺",
   "stage": "high",
-  "sceneTag": "广玉兰花坛",
+  "sceneTag": "教学楼下 · 广玉兰树旁",
   "once": true,
   "priority": 30,
   "routeCharacterId": "su_wanqing",
@@ -20,39 +20,71 @@
     {
       "speakerId": "narrator",
       "speakerName": "旁白",
-      "text": "考前最后一周，校园里的广玉兰全开了。苏晚晴走到花坛长椅旁，递给你一份折叠成三层的淡蓝色信笺，没有用任何电子文档。"
-    },
-    {
-      "speakerId": "su_wanqing",
-      "speakerName": "苏晚晴",
-      "mood": "happy",
-      "text": "难得写一次纯手写长信，字数不多——左半边是我自己整理的 2030 大学四年愿景，右半边留给了你的交叉研究接口。"
+      "text": "高考前最后一周，高三教学楼开始清场布置考务。楼下花坛里的广玉兰开了满树白花，苏晚晴站在树影底下，手里罕见地没抱那台平板。"
     },
     {
       "speakerId": "player",
       "speakerName": "我",
-      "mood": "happy",
-      "text": "连未来跨学科合作都要提前写好“接口文档”吗？太有你的个人风格了。"
+      "text": "（拎着刚打包完的一摞课本走过去）今天太阳打西边出来了？你的编号平板居然锁柜子里了。"
+    },
+    {
+      "speakerId": "su_wanqing",
+      "speakerName": "苏晚晴",
+      "mood": "normal",
+      "text": "错题卡昨天全清零归档了，这几天不看屏幕。（从校服口袋摸出一张折成三折的淡蓝色信笺递过来）"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "text": "（接过来展开，上面是黑色钢笔写的工整小字）纯手写的？这可稀奇了。"
+    },
+    {
+      "speakerId": "su_wanqing",
+      "speakerName": "苏晚晴",
+      "mood": "normal",
+      "text": "左边三行是我定下来的志愿梯队，都是法学与人工智能双学位方向，按分数线从高到低排好了。"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "text": "（目光移到折痕右边）右边这两条横线怎么空着，只打了个括号写我的名字？"
     },
     {
       "speakerId": "su_wanqing",
       "speakerName": "苏晚晴",
       "mood": "determined",
-      "text": "因为高中这三年让我确定了一件事：好系统不仅需要严密逻辑，更需要一个让你始终相信明天的伙伴。"
+      "text": "留给你出分那天亲手填的。我想知道到时候隔着几站地铁，或者几站高铁。"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "text": "（晃了晃那张淡蓝信笺）连志愿表都做成左右对照栏，真有苏同学的作风。"
     },
     {
       "speakerId": "su_wanqing",
       "speakerName": "苏晚晴",
       "mood": "happy",
-      "text": "考场别慌，你走过的每一步扎实复盘都会在答卷上发光。九月的新风里见，{player}。"
+      "text": "（耳侧碎发被风吹起，她抬手别到紫色蝴蝶结后头）手写比电子表慢多了，昨晚挑信纸还废了两张。"
+    },
+    {
+      "speakerId": "su_wanqing",
+      "speakerName": "苏晚晴",
+      "mood": "normal",
+      "text": "高一刚转来的时候，我只打算闷头刷完三年题就走。没想到最后攒下最多字的，是跟你一块儿改过的卷子。"
+    },
+    {
+      "speakerId": "su_wanqing",
+      "speakerName": "苏晚晴",
+      "mood": "determined",
+      "text": "（朝我伸出右手）考场在三楼和四楼，进场前就不找你了。笔芯备双份，答题卡别涂串行——考完见，{player}。"
     }
   ],
   "choices": [
     {
       "id": "su_5_finale",
-      "label": "“这份 2030 接口文档我签收了！考完见，理想之城见！”",
+      "label": "握个手，右边那两行空位，出分那天我带钢笔来填",
       "hint": "个人线圆满完结 · 解锁成就《理性与微光》· 英/政 +4",
-      "resultText": "广玉兰清香扑鼻而来，苏晚晴向你伸出手轻轻一握，既是从容告别高中岁月，也是正式接通下一段星辰征途。",
+      "resultText": "她指尖干爽微凉，握了一下便松开。我把那张淡蓝信笺按原折痕收进准考证透明袋背面，广玉兰花瓣正落在脚边。",
       "effects": {
         "affinity": {
           "su_wanqing": 25
@@ -80,8 +112,8 @@
           "authorId": "su_wanqing",
           "authorName": "苏晚晴",
           "channel": "moments",
-          "tag": "2030 备忘",
-          "content": "写完给 2030 的两页纸。感谢这一程帮我校准过航向的同行者，考场见真章。"
+          "tag": "考前备忘",
+          "content": "楼下广玉兰开了。平板收进书箱，手写了一页志愿对照表，右半边留给同路的人填。考场见。"
         }
       }
     }

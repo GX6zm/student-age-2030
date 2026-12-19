@@ -1,8 +1,8 @@
 {
   "id": "evt_mid_biogeo_sprint",
-  "title": "初二地生小中考倒计时",
+  "title": "黑板角的小中考倒计时",
   "stage": "middle",
-  "sceneTag": "初二教室黑板旁",
+  "sceneTag": "初二教室 · 黑板报栏边",
   "once": true,
   "priority": 10,
   "condition": {
@@ -11,18 +11,45 @@
   "speakerId": "chen_ran",
   "lines": [
     {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "大课间刚过，宣传委员踩着凳子，用黄粉笔在黑板右上角写下「距地生会考仅剩 18 天」。"
+    },
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "陈燃从走廊风风火火冲进来，怀里揉着两张卷边的世界气候洋流图和洋葱表皮显微镜切片图。"
+    },
+    {
       "speakerId": "chen_ran",
       "speakerName": "陈燃",
       "mood": "tired",
-      "text": "下个回合就是地理和生物小中考了！我昨晚梦见世界气候分布图和细胞有丝分裂混在一起追着我跑……"
+      "text": "完了老周，没几天就要进正式考场涂卡了！我昨晚背着背着，把右心房和秘鲁寒流串一块儿去了！"
+    },
+    {
+      "speakerId": "lu_chenzhou",
+      "speakerName": "陆沉舟",
+      "mood": "normal",
+      "text": "（头也不抬）体循环从左心室出发，秘鲁寒流在南太平洋东岸，八竿子打不着。"
+    },
+    {
+      "speakerId": "chen_ran",
+      "speakerName": "陈燃",
+      "mood": "shock",
+      "text": "老陆你别念了，再念我连物镜调焦往哪拧都忘了！{player}，放学救我一命！"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "text": "（看着桌上那摞印满等高线和反射弧的提纲）我也还剩两章填图题没过完呢。"
     }
   ],
   "choices": [
     {
       "id": "biogeo_group",
-      "label": "拉上陈燃和陆沉舟一起过一遍高频错题图谱",
+      "label": "放学留半小时，拉陆沉舟在后黑板画图互考",
       "hint": "地理 +7，生物 +7，全员关系拉近",
-      "resultText": "三个人在黑板上互相出题抽考，经纬线和遗传规律居然一口气全记牢了。",
+      "resultText": "陈燃拿着半截白粉笔在黑板上画歪歪扭扭的心脏四腔图，画错一处就被陆沉舟拿板擦敲一下，擦了三遍终于全对。",
       "effects": {
         "mastery": {
           "geography": 7,
@@ -39,9 +66,9 @@
     },
     {
       "id": "biogeo_solo",
-      "label": "自己做一套冲刺思维导图并早点睡觉保状态",
+      "label": "把易混填图折成小卡带回家，十点半准时熄灯",
       "hint": "地理 +5，生物 +5，精力 +10",
-      "resultText": "思路清楚比熬夜硬背管用得多，你踏实地迎向第一场中考科目。",
+      "resultText": "我用红蓝两色笔把气候类型和消化酶筛在一张硬卡纸上，压进枕头边，睡醒背了一遍竟一处没卡。",
       "effects": {
         "mastery": {
           "geography": 5,

@@ -1,6 +1,6 @@
 {
   "id": "route_lu_3",
-  "title": "陆沉舟 · 算法夜",
+  "title": "陆沉舟 · 机房冷饮机",
   "stage": "high",
   "sceneTag": "竞赛机房外",
   "once": true,
@@ -20,39 +20,75 @@
     {
       "speakerId": "narrator",
       "speakerName": "旁白",
-      "text": "高一省队模拟赛榜发下来，向来稳坐第一梯队的陆沉舟因为边界数据溢出少拿了四十分。深夜机房走廊只有他一个人盯着冷风里的饮料机出神。"
+      "text": "高一省选模拟赛的评测榜贴出来时已经过了九点。机房走廊冷风直灌，陆沉舟蹲在自动贩卖机脚边，半天没投币。"
     },
     {
       "speakerId": "player",
       "speakerName": "我",
       "mood": "normal",
-      "text": "喏，给你带了杯热拿铁。省队选拔还有下轮，不至于站这儿跟自动贩卖机较劲吧？"
+      "text": "（走过去把一罐热铁罐咖啡贴他脸侧）冷饮机里全是冰的，喝了胃疼。拿着。"
     },
     {
       "speakerId": "lu_chenzhou",
       "speakerName": "陆沉舟",
       "mood": "tired",
-      "text": "明明核心状态转移方程十分钟就推出来了，最后却死在一个 `long long` 溢出上……太低级了。"
+      "text": "（被烫得缩了下脖子，接过去攥在手心）……你看榜了？"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "mood": "normal",
+      "text": "看了，第三题少了四十分。老赵刚才在办公室叹气说你状态转移全推对了。"
+    },
+    {
+      "speakerId": "lu_chenzhou",
+      "speakerName": "陆沉舟",
+      "mood": "tired",
+      "text": "十分钟推完主干，交卷前改了一版递归，忘了开 `long long`，连着栈空间一块爆了。"
     },
     {
       "speakerId": "lu_chenzhou",
       "speakerName": "陆沉舟",
       "mood": "normal",
-      "text": "连学校借的 AI 代码辅助我都习惯性关了，就想靠自己打穿，结果越着急越漏低级错。"
+      "text": "（低头抠着易拉罐拉环）低级得像刚学编程第一周犯的错。刚才坐在屏幕前，手都是木的。"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "mood": "normal",
+      "text": "（跟着蹲到贩卖机旁边，拉开自己那罐）你昨晚刷图论刷到两点吧？眼皮都打架了，神仙也漏边界。"
+    },
+    {
+      "speakerId": "lu_chenzhou",
+      "speakerName": "陆沉舟",
+      "mood": "normal",
+      "text": "……一点四十。"
     },
     {
       "speakerId": "player",
       "speakerName": "我",
       "mood": "determined",
-      "text": "越是神仙打架才越拼平常心。把这套出错用例写进咱们的高中避坑清单里，下回上场前一起默读一遍！"
+      "text": "那不就结了。机房十点半才拉闸，还剩四十分钟，钥匙在你兜里没？"
+    },
+    {
+      "speakerId": "lu_chenzhou",
+      "speakerName": "陆沉舟",
+      "mood": "shock",
+      "text": "（偏过头看我）在。你要干嘛？"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "mood": "happy",
+      "text": "给你当人工造数据机器啊，专挑极限大数往死里卡你。把这四十分的坑填平了再回寝室。"
     }
   ],
   "choices": [
     {
       "id": "lu_3_debug",
-      "label": "“进机房，我当你的‘人工对拍测试员’，今晚陪你重写完这三道题。”",
+      "label": "开门进机房，今晚造边界数据对拍到熄灯",
       "hint": "好感 +12 · 信息素养 +4 · 物理/数学 +3",
-      "resultText": "陆沉舟接过温热的纸杯喝了一大口，重新坐回屏幕前时眼神已恢复如刀般的清明。",
+      "resultText": "他灌了半罐热咖啡，掏钥匙拧开机房门。熄灯铃响时，屏幕上刷出了一整列绿色的通过标记。",
       "effects": {
         "affinity": {
           "lu_chenzhou": 25
@@ -77,9 +113,9 @@
     },
     {
       "id": "lu_3_walk",
-      "label": "“今晚封机！跟我去操场走两圈吹吹风，明天效率才能翻倍。”",
+      "label": "对拍完两轮就锁门，陪你去操场吹两圈风",
       "hint": "好感 +12 · 心情 +10 · 抗压 +4",
-      "resultText": "在跑道吹风的二十分钟里，陆沉舟第一次一口气讲了好多关于未来航空航天与智能系统的设想。",
+      "resultText": "敲完最后一组极限样例，他把空咖啡罐投进走廊垃圾桶，揣着手跟你下楼踩着夜风走了两圈。",
       "effects": {
         "affinity": {
           "lu_chenzhou": 25

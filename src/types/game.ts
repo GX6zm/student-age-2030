@@ -1,6 +1,6 @@
 export type StageId = 'elementary' | 'middle' | 'high'
 
-export type Gender = 'boy' | 'girl'
+export type Gender = 'boy'
 
 export type DifficultyId = 'story' | 'normal' | 'hardcore'
 

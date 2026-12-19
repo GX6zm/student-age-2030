@@ -1,8 +1,8 @@
 {
   "id": "evt_high_burnout_care",
-  "title": "班主任与家长的深夜谈心",
+  "title": "十一点半的荷包蛋挂面",
   "stage": "high",
-  "sceneTag": "家里客厅灯光下",
+  "sceneTag": "小卖部二楼 · 深夜台灯下",
   "once": true,
   "priority": 8,
   "condition": {
@@ -14,15 +14,45 @@
     {
       "speakerId": "narrator",
       "speakerName": "旁白",
-      "text": "连续的高压让你黑眼圈明显，父母端来一碗热汤，轻声说：“分数固然重要，但你健康快乐地走完高中才是最重要的。”"
+      "text": "墙上的挂钟咔哒走过十一点半，台灯罩烤得发烫，同一道导数分类讨论我在草稿纸上划掉了三遍，太阳穴突突直跳。"
+    },
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "木楼梯传来极轻的拖鞋声，房门推开半扇，梁慧芳端着一只青花瓷碗进来，顺手把桌角摞歪的卷子往旁边挪开一寸。"
+    },
+    {
+      "speakerId": "mom",
+      "speakerName": "梁慧芳",
+      "text": "先停笔。刚下的一把细挂面，底下卧了个溏心荷包蛋，再放就坨成饼了。"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "text": "妈，你跟我爸还没睡？我剩最后两问没算完。"
+    },
+    {
+      "speakerId": "dad",
+      "speakerName": "周建国",
+      "text": "（披着外套在门框边探了半个头）天塌下来明早再顶，少算两道题扣不了几块肉。"
+    },
+    {
+      "speakerId": "mom",
+      "speakerName": "梁慧芳",
+      "text": "（拿指背碰了碰我发凉的耳尖）油汤面趁热喝两口，喝完把灯拉了，碗放桌上明早我来收。"
+    },
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "白生生的热气从葱花猪油汤面上涌上来，在眼镜片上蒙了一层薄雾。"
     }
   ],
   "choices": [
     {
       "id": "burnout_rest",
-      "label": "听劝减压，喝完热汤休息半晚调整节奏",
+      "label": "搁下笔把热汤面吃见底，定好早起闹钟关灯上床",
       "hint": "压力 -24，体魄 +8，心情 +12",
-      "resultText": "绷到极限的弦松下来一点，思维反而重新清晰起来。",
+      "resultText": "咬破荷包蛋黄拌着细面一口气喝干热汤，胃里暖烘烘地钻进被窝，第二天早起再看那道导数题，一眼就找准了零点。",
       "effects": {
         "vitals": {
           "stress": -24,

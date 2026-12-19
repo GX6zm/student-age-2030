@@ -1,6 +1,6 @@
 {
   "id": "route_chen_1",
-  "title": "陈燃 · 最后400米",
+  "title": "陈燃 · 最后四百米",
   "stage": "middle",
   "sceneTag": "塑胶跑道",
   "once": true,
@@ -20,38 +20,67 @@
     {
       "speakerId": "narrator",
       "speakerName": "旁白",
-      "text": "初一第一次体能摸底 1000 米/800 米测试刚跑过第二圈，你小腿开始发沉、喉咙里一股铁锈味，速度眼看着掉了下来。"
+      "text": "初一体测一千米刚拐过第二圈弯道，你灌了一嘴秋风，嗓子眼泛起一股铁锈腥味，两条小腿沉得像灌了水泥。"
     },
     {
       "speakerId": "chen_ran",
       "speakerName": "陈燃",
       "mood": "determined",
-      "text": "喂喂！{bro}，别低头看脚尖，会岔气的！把步频拉起来，盯着我肩膀后面跟稳！"
-    },
-    {
-      "speakerId": "narrator",
-      "speakerName": "旁白",
-      "text": "刚轻松交卷完的陈燃居然折返回跑道外侧，一路倒退着挥舞校服袖子给你掐秒喊节奏：“三步一呼、两步一吸，最后半圈我喊冲你再冲！”"
+      "text": "（从内场草坪蹿到跑道白线外）喂！{player}！头抬起来盯着前面看，低头看鞋尖马上岔气！"
     },
     {
       "speakerId": "player",
       "speakerName": "我",
       "mood": "tired",
-      "text": "呼……你这家伙平时打球不累吗，跑完自己那组还能跟着喊这么响……"
+      "text": "呼……呼……你第一组不是早跑完了吗……怎么又折回来了……"
+    },
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "陈燃额头上的橙色发带还湿着。他倒退着小跑在最外道，把蓝白校服袖子抡得呼呼响，替你卡着步点。"
+    },
+    {
+      "speakerId": "chen_ran",
+      "speakerName": "陈燃",
+      "mood": "determined",
+      "text": "少说话，省着气！跟我拍子走——三步一呼、两步一吸，肩膀松下来别耸着！"
+    },
+    {
+      "speakerId": "player",
+      "speakerName": "我",
+      "mood": "tired",
+      "text": "（咬牙跟着他的拍子换气）还有……大半圈呢……"
     },
     {
       "speakerId": "chen_ran",
       "speakerName": "陈燃",
       "mood": "happy",
-      "text": "嘿嘿，全靠平时在社团跑出来的肺活量！走，最后一百米咬牙压线，我给你算过了肯定比上次快十秒！"
+      "text": "哪有大半圈，过完沙坑就剩最后两百米了！刚才体委掐表我偷瞄了一眼，你这把稳进四分十秒！"
+    },
+    {
+      "speakerId": "chen_ran",
+      "speakerName": "陈燃",
+      "mood": "determined",
+      "text": "来，摆臂加大！我陪你跑外道，数到三咱们一块提速——一、二、三，冲！"
+    },
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "耳边全是风声和体育老师的哨音。跨过终点白线的瞬间，你双手撑着膝盖大口喘气，汗珠顺着下巴直往下砸。"
+    },
+    {
+      "speakerId": "chen_ran",
+      "speakerName": "陈燃",
+      "mood": "happy",
+      "text": "（一把撸下左手腕上洗得发旧的橙色护腕塞进我手里）给，先擦擦脸！早晒干了，没汗味儿，下课去水房冲把冷水！"
     }
   ],
   "choices": [
     {
       "id": "chen_1_sprint",
-      "label": "“拼了！最后一百米我跟你一块加速冲线！”",
+      "label": "接过护腕擦把汗，约他放学加练半圈",
       "hint": "好感 +12 · 体育 +5 · 毅力 +3",
-      "resultText": "冲过终点线的瞬间你顺势靠在双杠上大笑，陈燃甩过来一瓶常温矿泉水，顺手把你写进了跑步搭子名单。",
+      "resultText": "你拿旧护腕抹掉额头汗水，陈燃一巴掌拍在你后背上：“够劲！以后晚饭前操场见，半个月保你跑进三分五。”",
       "effects": {
         "affinity": {
           "chen_ran": 25
@@ -75,9 +104,9 @@
     },
     {
       "id": "chen_1_pacing",
-      "label": "“谢了哥们！明天也教教我怎么分配长跑体能。”",
+      "label": "护腕明天洗干净还你，顺便教我换气",
       "hint": "好感 +10 · 体育 +3 · 心情 +8 · 压力 -5",
-      "resultText": "陈燃拍拍胸脯一口答应下来，还热心地拉你放学后去打半小时投篮放松。",
+      "resultText": "陈燃摆摆手往双杠上一坐：“急什么，这只归你戴着！走，先去你家小卖部赊两瓶冰矿泉水润润嗓子。”",
       "effects": {
         "affinity": {
           "chen_ran": 10

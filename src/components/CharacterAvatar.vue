@@ -8,7 +8,7 @@ const props = withDefaults(
   defineProps<{
     characterId?: string
     appearance?: AvatarAppearance
-    gender?: 'boy' | 'girl'
+    gender?: 'boy'
     stage?: StageId
     mood?: 'normal' | 'happy' | 'tired' | 'shock' | 'determined'
     size?: number
@@ -31,7 +31,7 @@ const resolvedId = computed(() => {
   if (props.characterId && CHARACTER_THEMES[props.characterId]) {
     return props.characterId
   }
-  return props.gender === 'girl' ? 'player_girl' : 'player_boy'
+  return 'player_boy'
 })
 
 const theme = computed(

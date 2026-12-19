@@ -30,37 +30,37 @@ export const UNIVERSITY_TIERS: UniversityTierSpec[] = [
     id: 'c9_top',
     name: '顶尖 C9 / 强基拔尖高校',
     minScore: 660,
-    desc: '站在全国前 0.5% 的金字塔尖，拥有最前沿的实验室与交叉培养资源。'
+    desc: '录取通知书寄到老街那天，周建国特意买了一挂鞭炮摆在小卖部门口，整条街的街坊都出来看热闹。'
   },
   {
     id: 'tier_985',
     name: '高水平 985 研究型大学',
     minScore: 615,
-    desc: '浓厚的学术氛围与广阔的保研、校企联合培养通道。'
+    desc: '大一报到拖着行李箱走进树影很深的老校区，图书馆自习室的灯跟高三一样亮到十一点。'
   },
   {
     id: 'tier_211',
     name: '重点 211 / 双一流名校',
     minScore: 565,
-    desc: '特色学科实力强劲，行业认可度极高，城市资源优越。'
+    desc: '王牌专业课排得满满当当，校门口地铁直通实习园区，四年下来攒了一厚本实打实的项目经历。'
   },
   {
     id: 'tier_key_uni',
     name: '省属重点一本高校',
     minScore: 515,
-    desc: '专业基础扎实，在区域产业与深造赛道上拥有良好口碑。'
+    desc: '离家坐城北高铁只要两个半钟头，导师管得严、学风实在，逢年过节还能拎两袋家里腌的菜回宿舍。'
   },
   {
     id: 'tier_regular_uni',
     name: '普通公办本科院校',
     minScore: 455,
-    desc: '平稳迈入大学校园，在自己擅长的实践领域仍有广阔发挥空间。'
+    desc: '江风吹过新建的大学城校区，没有高中那么紧的铃声，倒让你腾出手把真正喜欢的手艺磨了出来。'
   },
   {
     id: 'tier_college',
     name: '高等职业学院 / 特色专升本',
     minScore: 0,
-    desc: '以一技之长立足社会，或选择蓄力再战开启另一条成才路径。'
+    desc: '实训车间的机油味和焊锡味比课本直接得多，你一边跟着师傅练手艺考证，一边备考专升本。'
   }
 ]
 
@@ -69,7 +69,7 @@ export const MAJOR_GROUPS: MajorGroupSpec[] = [
     id: 'ai_cs',
     name: '人工智能与计算机科学专业组',
     requiresPhysicsAndChem: true,
-    requirementsDesc: '选科要求：物理 + 化学必选（2030热门）',
+    requirementsDesc: '选科要求：物理 + 化学必选',
     careerEndingId: 'ai_architect'
   },
   {
@@ -129,7 +129,7 @@ export const CAREER_ENDINGS: Record<string, CareerSpec> = {
     id: 'ai_architect',
     title: '多模态大模型系统架构师',
     summary:
-      '你没有被 AI 工具替代，反而成为驯服算力与模型的人。大学期间深耕算法与系统工程，2034 年加入前沿实验室，负责下一代教育与科学推理智能体研发。',
+      '当年在晚自习挑搜题软件漏洞的习惯带进了职场。你每天在机房风扇声和成排监控屏之间调推理底座，过年回滨河小卖部，还得顺手帮梁慧芳把进货语音记账小程序修一修。',
     weights: { logic: 2.2, eq: 1.0, health: 0.6 },
     scoreRate: 10,
     star3MinPotential: 2600,
@@ -139,7 +139,7 @@ export const CAREER_ENDINGS: Record<string, CareerSpec> = {
     id: 'robotics_engineer',
     title: '具身智能与芯片研发工程师',
     summary:
-      '从中学实验室焊电路板到大学参与机器人竞赛，你把数理功底化作了看得见、摸得着的精密机械与国产算力芯片。',
+      '办公桌抽屉里还留着中学时用惯的黄铜自动铅笔和万用表。从流片实验室熬完通宵出来买早点，看见街口送货的无人小车稳稳刹在斑马线前，里面跑着你们组写的控制模块。',
     weights: { logic: 2.0, eq: 0.8, health: 1.0 },
     scoreRate: 10,
     star3MinPotential: 2500,
@@ -149,7 +149,7 @@ export const CAREER_ENDINGS: Record<string, CareerSpec> = {
     id: 'clinical_doctor',
     title: '三甲医院青年主治医师 / 医学研究者',
     summary:
-      '熬过了医学院漫长而严谨的记忆与临床考验，如今站在无影灯与 AI 辅助诊断屏幕前，你始终记得当初选科时写下的那句“医者仁心”。',
+      '八年厚得像砖头的医学教材啃下来，白大褂口袋里常年揣着两支签字笔。每次下夜班接到梁慧芳问“吃早饭没”的电话，你总不忘反过来叮嘱老周少喝两口酒、按时查血压。',
     weights: { logic: 1.6, eq: 1.3, health: 1.1 },
     scoreRate: 12,
     star3MinPotential: 2700,
@@ -159,7 +159,7 @@ export const CAREER_ENDINGS: Record<string, CareerSpec> = {
     id: 'research_fellow',
     title: '国家实验室基础学科青年研究员',
     summary:
-      '拒绝短平快的浮躁，用十几年练就的专注与数理定力，你在基础数学与量子物理交叉前沿静静推进人类知识的边界。',
+      '研究所楼下的梧桐树跟滨河一中门口那排很像。你不怎么发朋友圈，一沓沓写满演算的黑板照片存在平板里，偶尔跟老同学吃夜宵，三句话不离最近刚跑通的一组实验数据。',
     weights: { logic: 2.4, eq: 0.6, health: 0.7 },
     scoreRate: 12,
     star3MinPotential: 2800,
@@ -169,7 +169,7 @@ export const CAREER_ENDINGS: Record<string, CareerSpec> = {
     id: 'quant_analyst',
     title: '绿色产业投研与数据策略分析师',
     summary:
-      '敏锐的逻辑直觉加上极佳的情商与沟通能力，让你在复杂的数据模型与真实产业决策之间游刃有余。',
+      '从小在小卖部柜台后头跟着算进货毛利的底子没白费。你常年背着电脑出差跑工厂与电站看真实账本，在一堆漂亮报表里一眼就能看出哪行数字掺了水。',
     weights: { logic: 1.5, eq: 1.7, health: 0.6 },
     scoreRate: 8,
     star3MinPotential: 2300,
@@ -179,7 +179,7 @@ export const CAREER_ENDINGS: Record<string, CareerSpec> = {
     id: 'digital_counsel',
     title: '涉外科技合规律师 / 公务骨干',
     summary:
-      '在 AI 版权、算法伦理与数字经济立法蓬勃发展的 2030 年代，你以扎实的法律条文功底与人文关怀守护规则与公平。',
+      '案头堆满了模型训练版权与数据合规的卷宗。开庭和谈判桌上你说话干脆、条理极清，老同学聚会时大家都笑你审合同的眼神跟当年赵敏拿绿点名册抓人一模一样。',
     weights: { logic: 1.2, eq: 2.0, health: 0.7 },
     scoreRate: 10,
     star3MinPotential: 2450,
@@ -189,7 +189,7 @@ export const CAREER_ENDINGS: Record<string, CareerSpec> = {
     id: 'indie_creator',
     title: '独立游戏制作人 / 互动内容主理人',
     summary:
-      '中学时在校园墙和社团里积攒的吐槽与脑洞最终开花结果——你亲手做出了让无数同龄人共鸣的数字作品。',
+      '租来的工作室白板上贴满了老商业街、青石板河堤和绿色卷帘门的手绘草图。你把那十二年攒下的零碎笑话和遗憾做成了游戏，评论区总有人问“作者是不是真在老街小卖部长大的”。',
     weights: { logic: 1.3, eq: 1.5, health: 1.0 },
     scoreRate: 6,
     star3MinPotential: 2100,
@@ -199,7 +199,7 @@ export const CAREER_ENDINGS: Record<string, CareerSpec> = {
     id: 'cultural_editor',
     title: '深度非虚构作家 / 青年文化出版人',
     summary:
-      '在信息爆炸的时代，你依然相信文字的温度与历史的纵深，用纪录片与长篇文字记录下 2010 后这一代人独特的青春。',
+      '你在大城市和县城之间来回跑采访，录音笔里存了几百个小时的普通人闲聊。第一本非虚构集子印出来那天，你先寄了两本回老街四十七号，周建国逢人进店买烟都要翻开显摆两页。',
     weights: { logic: 1.2, eq: 1.9, health: 0.7 },
     scoreRate: 10,
     star3MinPotential: 2400,

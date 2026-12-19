@@ -1,8 +1,8 @@
 {
   "id": "evt_mid_phone_confiscate",
-  "title": "自习课手机震动风波",
+  "title": "桌肚里的两声闷震",
   "stage": "middle",
-  "sceneTag": "初二教学楼走廊",
+  "sceneTag": "初二教室 · 晚自习日光灯下",
   "once": true,
   "priority": 7,
   "condition": {
@@ -15,15 +15,42 @@
     {
       "speakerId": "narrator",
       "speakerName": "旁白",
-      "text": "晚自习正安静刷物理浮力题，你抽屉里的手机忘了关静音，在班主任巡堂的瞬间“嗡嗡”响了两声。"
+      "text": "晚自习过半，头顶老式日光灯管嗡嗡轻响，全班只剩笔尖划过物理练习册的沙沙声。"
+    },
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "「嗡——嗡——」我桌肚深处的铁皮铅笔盒底下，忘关静音的手机突然贴着木板连震了两下。"
+    },
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "我借着捡橡皮低头瞄了一眼锁屏：一条是陈燃催着续聊天小火苗，一条是我妈梁慧芳在家庭群问留不留小馄饨。"
+    },
+    {
+      "speakerId": "narrator",
+      "speakerName": "旁白",
+      "text": "还没来得及伸手按电源键，过道里的皮鞋声停住了。赵敏夹着那本绿色点名册，指节在我的桌沿上叩了两下。"
+    },
+    {
+      "speakerId": "teacher",
+      "speakerName": "赵敏",
+      "mood": "normal",
+      "text": "（压低嗓子）{player}，桌肚里养蜜蜂了？拿出来看看。"
+    },
+    {
+      "speakerId": "lu_chenzhou",
+      "speakerName": "陆沉舟",
+      "mood": "normal",
+      "text": "（目不斜视地翻过一页卷子，脚尖在桌下轻轻碰了碰我鞋帮）"
     }
   ],
   "choices": [
     {
       "id": "phone_honest",
-      "label": "主动上交保管直到周末，写份诚恳说明",
+      "label": "双手把手机递上去，认领代管到周五放学",
       "hint": "自律 +5，抗压 +3，压力 +6",
-      "resultText": "班主任看你态度干脆，只收管了两天就发还了，还表扬你最近作业字迹工整。",
+      "resultText": "赵敏瞄了眼我写到一半的浮力受力图，把手机塞进点名册夹层：「周五放学来办公室拿，今晚这章写完。」",
       "effects": {
         "stats": {
           "discipline": 5,
@@ -39,9 +66,9 @@
     },
     {
       "id": "phone_explain",
-      "label": "“老师这是我妈在家庭群问我晚饭吃没吃，以后一定关机！”",
+      "label": "亮出锁屏家庭群消息：「我妈问馄饨下几碗」",
       "hint": "情商 +4，免于惩罚",
-      "resultText": "全班憋着笑，班主任哭笑不得地让你把手机塞进书包最底层。",
+      "resultText": "前排两个女生肩膀直抖，赵敏绷着脸瞥了眼「周记梁慧芳」的头像：「长按关机，塞进书包最底下。」",
       "effects": {
         "stats": {
           "eq": 12
